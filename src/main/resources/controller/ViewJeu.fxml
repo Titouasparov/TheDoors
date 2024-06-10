@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControllerJeu">
+    <children>
+        <ImageView fitHeight="800.0" fitWidth="1000.0" pickOnBounds="true">
+            <image>
+                <Image url="@../texture/imageNiveau.jpg" />
+            </image>
+        </ImageView>
+        <VBox prefHeight="800.0" prefWidth="1000.0">
+            <children>
+                <HBox prefHeight="55.0" prefWidth="600.0">
+                    <children>
+                        <Label prefHeight="100.0" text="Temps : XX:XX" textFill="#6ec1eb">
+                            <HBox.margin>
+                                <Insets left="20.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.73" />
+                            </effect>
+                        </Label>
+                        <Label id="LabelNiveau" prefHeight="100.0" text="Niveau 1" textFill="#6ec1eb">
+                            <HBox.margin>
+                                <Insets left="255.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.63" />
+                            </effect>
+                        </Label>
+                        <HBox prefHeight="75.0" prefWidth="431.0">
+                            <children>
+                                <ImageView id="imageJack" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+                                    <HBox.margin>
+                                        <Insets left="60.0" />
+                                    </HBox.margin>
+                                </ImageView>
+                                <ImageView id="imageGlue" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageLunette" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageShield" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageVie3" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+                                    <HBox.margin>
+                                        <Insets left="50.0" />
+                                    </HBox.margin>
+                                </ImageView>
+                                <ImageView id="ImageVie2" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageVie1" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                            </children>
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin>
+                        </HBox>
+                    </children>
+                </HBox>
+                <Separator prefHeight="0.0" prefWidth="600.0" />
+                <AnchorPane prefHeight="695.0" prefWidth="940.0">
+                    <VBox.margin>
+                        <Insets bottom="30.0" left="30.0" right="30.0" />
+                    </VBox.margin>
+                </AnchorPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

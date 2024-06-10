@@ -9,7 +9,7 @@ import model.Case;
 import model.Grille;
 
 
-public class ViewBoard extends AnchorPane {
+public class ViewBoard extends AnchorPane {/*
 
     private ControllerJeu controllerJeu;
 
@@ -57,5 +57,5 @@ public class ViewBoard extends AnchorPane {
         text.setFill(Color.BLACK);
         getChildren().add(text);
     }
-
+*/
 }

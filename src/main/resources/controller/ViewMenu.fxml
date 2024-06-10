@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="594.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControllerMenu">
+    <children>
+        <ImageView fitHeight="400.0" fitWidth="600.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../texture/MenuImage.jpg" />
+            </image>
+        </ImageView>
+        <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="400.0" prefWidth="594.0">
+            <children>
+                <Label prefHeight="122.0" prefWidth="241.0" text="Menu Principal" textAlignment="CENTER" textFill="#6ec1eb">
+                    <font>
+                        <Font name="Wide Latin" size="18.0" />
+                    </font>
+                    <effect>
+                        <Glow level="1.0" />
+                    </effect>
+                </Label>
+                <Button id="ButtonJouer" mnemonicParsing="false" opacity="0.7" prefHeight="55.0" prefWidth="350.0" text="Jouer" textAlignment="CENTER" textFill="#632772">
+                    <font>
+                        <Font name="Wide Latin" size="20.0" />
+                    </font>
+                    <effect>
+                        <Glow level="0.84" />
+                    </effect>
+                </Button>
+                <Button id="ButtonSkin" mnemonicParsing="false" opacity="0.7" prefHeight="55.0" prefWidth="350.0" text="Changer de Skin" textFill="#632772">
+                    <font>
+                        <Font name="Wide Latin" size="20.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets top="30.0" />
+                    </VBox.margin>
+                    <effect>
+                        <Glow level="0.9" />
+                    </effect>
+                </Button>
+                <VBox prefHeight="200.0" prefWidth="100.0">
+                    <children>
+                        <Label alignment="CENTER" layoutX="60.0" prefHeight="39.0" prefWidth="600.0" text="Choisir la difficulté :" textAlignment="CENTER" textFill="#6ec1eb">
+                            <font>
+                                <Font name="Wide Latin" size="20.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets top="20.0" />
+                            </VBox.margin>
+                            <effect>
+                                <Glow level="1.0" />
+                            </effect>
+                        </Label>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                            <children>
+                                <RadioButton id="ButtonFacile" mnemonicParsing="false" text="Facile" textFill="#6ec1eb">
+                                    <font>
+                                        <Font name="Wide Latin" size="14.0" />
+                                    </font>
+                                    <HBox.margin>
+                                        <Insets left="100.0" top="20.0" />
+                                    </HBox.margin>
+                                    <effect>
+                                        <Glow level="1.0" />
+                                    </effect>
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="diff" />
+                                    </toggleGroup>
+                                </RadioButton>
+                                <RadioButton id="ButtonMoyen" mnemonicParsing="false" text="Moyen" textFill="#6ec1eb" toggleGroup="$diff">
+                                    <font>
+                                        <Font name="Wide Latin" size="14.0" />
+                                    </font>
+                                    <HBox.margin>
+                                        <Insets left="30.0" top="20.0" />
+                                    </HBox.margin>
+                                    <effect>
+                                        <Glow level="1.0" />
+                                    </effect>
+                                </RadioButton>
+                                <RadioButton id="ButtonDIfficile" mnemonicParsing="false" text="Difficile" textFill="#6ec1eb" toggleGroup="$diff">
+                                    <font>
+                                        <Font name="Wide Latin" size="14.0" />
+                                    </font>
+                                    <HBox.margin>
+                                        <Insets left="30.0" top="20.0" />
+                                    </HBox.margin>
+                                    <effect>
+                                        <Glow level="1.0" />
+                                    </effect>
+                                </RadioButton>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

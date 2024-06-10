@@ -3,7 +3,7 @@ package controller;
 import java.util.ArrayList;
 
 public class ControllerJeu {
-    private model.Jeu modelJeu;
+    /*private model.Jeu modelJeu;
 
     public ControllerJeu(model.Jeu modelJeu){
         this.modelJeu = modelJeu;
@@ -23,5 +23,5 @@ public class ControllerJeu {
 
     public ArrayList<model.Grille> getGrilles() {
         return modelJeu.getGrilles();
-    }
+    }*/
 }
