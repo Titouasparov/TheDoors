@@ -30,4 +30,8 @@ public class Jeu {
     public int getLevel(){
         return level;
     }
+
+    public ArrayList<Grille> getGrilles() {
+        return grilles;
+    }
 }

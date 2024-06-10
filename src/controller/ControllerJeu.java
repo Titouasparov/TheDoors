@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.ArrayList;
+
 public class ControllerJeu {
     private model.Jeu modelJeu;
 
@@ -17,5 +19,9 @@ public class ControllerJeu {
 
     public int getLevel(){
         return modelJeu.getLevel();
+    }
+
+    public ArrayList<model.Grille> getGrilles() {
+        return modelJeu.getGrilles();
     }
 }

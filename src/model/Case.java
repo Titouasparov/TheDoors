@@ -4,17 +4,17 @@ import java.util.ArrayList;
 
 public class Case {
     private ArrayList<Item> items;
-    private boolean isWallN;
-    private boolean isWallS;
-    private boolean isWallE;
-    private boolean isWallW;
+    private boolean WallN;
+    private boolean WallS;
+    private boolean WallE;
+    private boolean WallW;
 
     public Case(){
         this.items = new ArrayList<Item>();
-        this.isWallN = false;
-        this.isWallS = false;
-        this.isWallE = false;
-        this.isWallW = false;
+        this.WallN = false;
+        this.WallS = false;
+        this.WallE = false;
+        this.WallW = false;
     }
 
     public void addItem(Item item){
@@ -22,5 +22,41 @@ public class Case {
     }
     public void removeItem(Item item){
         this.items.remove(item);
+    }
+
+    public void setItems(ArrayList<Item> items) {
+        this.items = items;
+    }
+
+    public void setWallN(boolean wallN) {
+        WallN = wallN;
+    }
+
+    public void setWallS(boolean wallS) {
+        WallS = wallS;
+    }
+
+    public void setWallE(boolean wallE) {
+        WallE = wallE;
+    }
+
+    public void setWallW(boolean wallW) {
+        WallW = wallW;
+    }
+
+    public boolean isWallN() {
+        return WallN;
+    }
+
+    public boolean isWallS() {
+        return WallS;
+    }
+
+    public boolean isWallE() {
+        return WallE;
+    }
+
+    public boolean isWallW() {
+        return WallW;
     }
 }
