@@ -11,11 +11,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControllerJeu">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <ImageView fitHeight="800.0" fitWidth="1000.0" pickOnBounds="true">
             <image>
-                <Image url="@../texture/imageNiveau.jpg" />
+                <Image url="@../../texture/imageNiveau.jpg" />
             </image>
         </ImageView>
         <VBox prefHeight="800.0" prefWidth="1000.0">
@@ -69,7 +69,7 @@
                     </children>
                 </HBox>
                 <Separator prefHeight="0.0" prefWidth="600.0" />
-                <AnchorPane prefHeight="695.0" prefWidth="940.0">
+                <AnchorPane fx:id="board" prefHeight="695.0" prefWidth="940.0">
                     <VBox.margin>
                         <Insets bottom="30.0" left="30.0" right="30.0" />
                     </VBox.margin>

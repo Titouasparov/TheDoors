@@ -1,4 +1,4 @@
-package model;
+package com.project.model;
 
 public class Player extends Entity {
     private String skinHat;

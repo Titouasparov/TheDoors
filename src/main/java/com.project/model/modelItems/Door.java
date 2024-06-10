@@ -1,6 +1,8 @@
-package model.modelItems;
+package com.project.model.modelItems;
 
-public class Key extends model.Item{
+import com.project.model.Item;
+
+public class Door extends Item {
     @Override
     public void trigger() {
 

@@ -1,4 +1,4 @@
-package model;
+package com.project.model;
 
 public class Mob extends Entity {
     private float speed;

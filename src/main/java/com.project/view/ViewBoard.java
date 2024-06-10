@@ -1,15 +1,19 @@
-package view;
+package com.project.view;
 
-import controller.ControllerJeu;
+import com.project.controller.ControllerJeu;
+import com.project.model.Case;
+import com.project.model.Grille;
+import javafx.geometry.Insets;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
-import model.Case;
-import model.Grille;
 
 
-public class ViewBoard extends AnchorPane {/*
+public class ViewBoard extends AnchorPane {
 
     private ControllerJeu controllerJeu;
 
@@ -18,11 +22,13 @@ public class ViewBoard extends AnchorPane {/*
         this.controllerJeu = controllerJeu;
         Grille grille = controllerJeu.getGrilles().get(controllerJeu.getLevel());
 
-        int taille = grille.getTaille();
+        int nbLignes = grille.getNbLignes();
+        int nbColonnes = grille.getNbColonnes();
         int caseSize =35; // Size of each cell in pixels
+        this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
 
-        for (int i = 0; i < taille; i++) {
-            for (int j = 0; j < taille; j++) {
+        for (int i = 0; i < nbLignes; i++) {
+            for (int j = 0; j < nbColonnes; j++) {
                 Case c = grille.getGrille().get(i).get(j);
                 double x = j * caseSize;
                 double y = i * caseSize;
@@ -57,5 +63,5 @@ public class ViewBoard extends AnchorPane {/*
         text.setFill(Color.BLACK);
         getChildren().add(text);
     }
-*/
+
 }

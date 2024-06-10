@@ -1,6 +1,8 @@
-package model.modelItems;
+package com.project.model.modelItems;
 
-public class SidedDoor extends model.Item{
+import com.project.model.Item;
+
+public class SidedDoor extends Item {
     @Override
     public void trigger() {
 

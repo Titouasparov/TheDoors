@@ -1,4 +1,4 @@
-package model;
+package com.project.model;
 
 public abstract class Entity {
     Case position;

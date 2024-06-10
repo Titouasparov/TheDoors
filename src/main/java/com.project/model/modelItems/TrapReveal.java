@@ -1,6 +1,8 @@
-package model.modelItems;
+package com.project.model.modelItems;
 
-public class Portal extends model.Item{
+import com.project.model.Item;
+
+public class TrapReveal extends Item {
     @Override
     public void trigger() {
 

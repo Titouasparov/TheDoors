@@ -1,6 +1,8 @@
-package model.modelItems;
+package com.project.model.modelItems;
 
-public class TrapReveal extends model.Item{
+import com.project.model.Item;
+
+public class Life extends Item {
     @Override
     public void trigger() {
 

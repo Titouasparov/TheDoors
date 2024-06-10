@@ -2,10 +2,9 @@ module azerty {
     requires javafx.controls;
     requires javafx.fxml;
 
+    opens com.project to javafx.fxml;
+    exports com.project;
 
-
-    opens controller to javafx.fxml;
-    exports controller;
-
-
+    opens com.project.controller to javafx.fxml;
+    exports com.project.controller;
 }

@@ -1,6 +1,8 @@
-package model.modelItems;
+package com.project.model.modelItems;
 
-public class Life extends model.Item{
+import com.project.model.Item;
+
+public class Portal extends Item {
     @Override
     public void trigger() {
 
