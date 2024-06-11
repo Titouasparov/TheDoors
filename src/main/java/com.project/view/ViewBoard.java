@@ -14,7 +14,7 @@ import javafx.scene.text.Text;
 
 
 public class ViewBoard extends AnchorPane {
-
+/*
     private ControllerJeu controllerJeu;
 
     public ViewBoard(ControllerJeu controllerJeu) {
@@ -63,5 +63,5 @@ public class ViewBoard extends AnchorPane {
         text.setFill(Color.BLACK);
         getChildren().add(text);
     }
-
+*/
 }

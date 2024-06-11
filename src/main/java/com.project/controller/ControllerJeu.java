@@ -10,7 +10,7 @@ import javafx.scene.layout.AnchorPane;
 import java.util.ArrayList;
 
 public class ControllerJeu {
-
+/*
     private Jeu modelJeu;
     @FXML
     private AnchorPane board;
@@ -42,5 +42,5 @@ public class ControllerJeu {
 
     public ArrayList<Grille> getGrilles() {
         return modelJeu.getGrilles();
-    }
+    }*/
 }
