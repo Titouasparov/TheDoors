@@ -1,12 +1,14 @@
 package com.project.model;
 
 public abstract class Entity {
-    Case position;
+    int x;
+    int y;
     int health;
     String skinBody;
 
-    public Entity(Case position, int health, String skinBody) {
-        this.position = position;
+    public Entity(int x,int y, int health, String skinBody) {
+        this.x = x;
+        this.y = y;
         this.health = health;
         this.skinBody = skinBody;
     }
@@ -19,4 +21,8 @@ public abstract class Entity {
     }
 
     public abstract void move (Direction direction);
+
+    public String getSkinBody() {
+        return skinBody;
+    }
 }

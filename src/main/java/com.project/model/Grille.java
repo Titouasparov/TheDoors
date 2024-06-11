@@ -31,6 +31,7 @@ public class Grille {
             }
             grille.add(row);
         }
+        buildGrille();
     }
 
     public void buildGrille() {
@@ -245,6 +246,10 @@ public class Grille {
                 }
             }
         }
+    }
+
+    public Case getCase(int x, int y){
+        return grille.get(x).get(y);
     }
 }
 

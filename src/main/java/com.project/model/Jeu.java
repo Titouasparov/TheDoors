@@ -34,4 +34,10 @@ public class Jeu {
     public ArrayList<Grille> getGrilles() {
         return grilles;
     }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+
 }

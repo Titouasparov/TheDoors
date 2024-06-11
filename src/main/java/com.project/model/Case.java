@@ -9,6 +9,7 @@ public class Case {
     private boolean WallE;
     private boolean WallW;
 
+
     public Case(){
         this.items = new ArrayList<Item>();
         this.WallN = false;

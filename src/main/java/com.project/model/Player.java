@@ -3,8 +3,8 @@ package com.project.model;
 public class Player extends Entity {
     private String skinHat;
 
-    public Player(Case position, int health, String skinBody) {
-        super(position, health, skinBody);
+    public Player(int x,int y, int health, String skinBody) {
+        super(x,y, health, skinBody);
     }
 
     @Override

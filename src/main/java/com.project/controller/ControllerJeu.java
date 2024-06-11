@@ -2,30 +2,43 @@ package com.project.controller;
 
 import com.project.model.Grille;
 import com.project.model.Jeu;
+import com.project.model.Mob;
+import com.project.model.Player;
 import com.project.view.ViewBoard;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
-
 import java.util.ArrayList;
 
 public class ControllerJeu {
-/*
+
     private Jeu modelJeu;
     @FXML
     private AnchorPane board;
 
     @FXML
     public void initialize() {
-        ViewBoard viewBoard = new ViewBoard(this);
+        initializeGame();
+        initializeView();
+    }
+
+    private void initializeGame() {
+        Grille niv1 = new Grille(20, 26);
+        Grille niv2 = new Grille(20, 26);
+        Grille niv3 = new Grille(20, 26);
+        ArrayList<Grille> grilles = new ArrayList<>();
+        grilles.add(niv1);
+        grilles.add(niv2);
+        grilles.add(niv3);
+
+        Player player = new Player(niv1.getCase(0, 0), 100, "texture/shrek.png");
+        ArrayList<Mob> mobs = new ArrayList<>();
+        modelJeu = new Jeu(grilles, player, mobs);
+    }
+
+    private void initializeView() {
+        ControllerViewBoard controllerViewBoard = new ControllerViewBoard(modelJeu);
+        ViewBoard viewBoard = new ViewBoard(controllerViewBoard);
         board.getChildren().add(viewBoard);
-    }
-
-    public ControllerJeu(){
-    }
-
-    public ControllerJeu(Jeu modelJeu){
-        this.modelJeu = modelJeu;
     }
 
     public void updateTimer() {
@@ -36,11 +49,9 @@ public class ControllerJeu {
         return modelJeu.getTime();
     }
 
-    public int getLevel(){
+    public int getLevel() {
         return modelJeu.getLevel();
     }
 
-    public ArrayList<Grille> getGrilles() {
-        return modelJeu.getGrilles();
-    }*/
+
 }

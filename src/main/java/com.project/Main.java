@@ -18,20 +18,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        /*Grille grille = new Grille(20,26);
-        grille.buildGrille();
-        ArrayList<Grille> grilles = new ArrayList<>();
-        grilles.add(grille);
-        grilles.add(grille);
-        grilles.add(grille);
-        Player player = new Player(grille.getGrille().get(0).get(0), 100, "");
-        ArrayList<Mob> mobs = new ArrayList<>();
-        Jeu jeu = new Jeu(grilles,player,mobs);
-
-        ControllerJeu controllerJeu = new ControllerJeu(jeu);*/
-
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
-        //fxmlLoader.setController(controllerJeu);
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
 
         Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
         stage.setTitle("TheDoors");

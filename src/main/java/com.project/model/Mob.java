@@ -4,8 +4,8 @@ public class Mob extends Entity {
     private float speed;
     private int damage;
 
-    public Mob(Case position, int health, String skinBody) {
-        super(position, health, skinBody);
+    public Mob(int x, int y, int health, String skinBody) {
+        super(x,y, health, skinBody);
     }
 
     @Override
