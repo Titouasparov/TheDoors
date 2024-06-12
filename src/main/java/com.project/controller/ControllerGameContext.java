@@ -56,9 +56,7 @@ public class ControllerGameContext {
         };
 
         modelJeu.getPlayer().addHealthListener(healthEvent -> {
-            System.out.println("est invincible : " + modelJeu.getPlayer().isInvincible()  );
             if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false){
-                System.out.println("Vie perdue");
                 switch (healthEvent.getNew_health()) {
                     case 2 -> retirerVie1();
                     case 1 -> retirerVie2();

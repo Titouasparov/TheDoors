@@ -8,16 +8,12 @@ public class InvicibilityEvent extends Event {
     private boolean new_invicibility;
     private boolean old_invicibility;
 
-    public InvicibilityEvent(Object source, boolean old_invicibility, boolean new_invicibility) {
+    public InvicibilityEvent(Object source, boolean is_invicible) {
         super(INVICIBILITY_CHANGED);
-        this.new_invicibility = new_invicibility;
-        this.old_invicibility = old_invicibility;
+        this.new_invicibility = is_invicible;
     }
 
-    public boolean getNew_invicibility() {
+    public boolean isInvincible() {
         return new_invicibility;
-    }
-    public boolean getOld_invicibility() {
-        return old_invicibility;
     }
 }

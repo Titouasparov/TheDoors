@@ -1,14 +1,19 @@
 package com.project.view;
 
 import com.project.controller.ControllerGame;
+import com.project.event.InvicibilityEvent;
+import com.project.event.InvicibilityListener;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 
-public class ViewPlayerWithHat extends Pane {
+public class ViewPlayerWithHat extends Pane implements InvicibilityListener {
     private ControllerGame controllerGame;
     private ImageView playerImage;
     private ImageView hatImage;
+    private Circle invincibleCircle;
 
     public ViewPlayerWithHat(ControllerGame controllerGame) {
         this.controllerGame = controllerGame;
@@ -25,8 +30,15 @@ public class ViewPlayerWithHat extends Pane {
         hatImage.setFitHeight(15); // Adjust the size as necessary
         hatImage.setLayoutY(-6); // Adjust the position as necessary to sit on top of the player's head
 
+        //Creation d'un cercle
+        invincibleCircle = new Circle(12); // Rayon du cercle (à ajuster selon vos besoins)
+        invincibleCircle.setFill(Color.rgb(255, 0, 0, 0.5)); // Rouge avec opacité 50%
+        invincibleCircle.setStroke(Color.RED); // Couleur de la bordure du cercle
+        invincibleCircle.setStrokeWidth(1.5); // Épaisseur de la bordure du cercle
+        invincibleCircle.setVisible(false); // Rendre le cercle invisible
+
         // Add both images to the Pane
-        getChildren().addAll(playerImage, hatImage);
+        getChildren().addAll(playerImage, hatImage, invincibleCircle);
     }
 
     public void setPlayerPosition(double x, double y) {
@@ -34,5 +46,17 @@ public class ViewPlayerWithHat extends Pane {
         playerImage.setY(y);
         hatImage.setX(x);
         hatImage.setY(y - 5); // Adjust the position as necessary to sit on top of the player's head
+        invincibleCircle.setCenterX(x + 12); // Position du cercle en x (à ajuster selon vos besoins)
+        invincibleCircle.setCenterY(y + 12); // Position du cercle en y (à ajuster selon vos besoins)
+    }
+
+    @Override
+    public void invicibilityChanged(InvicibilityEvent event) {
+        System.out.println("est invincible : " + event.isInvincible());
+        if(event.isInvincible()){
+            invincibleCircle.setVisible(true);
+        } else {
+            invincibleCircle.setVisible(false);
+        }
     }
 }

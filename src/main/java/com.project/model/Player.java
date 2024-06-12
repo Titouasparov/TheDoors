@@ -42,9 +42,14 @@ public class Player extends Entity {
 
     public void setInvincibilite(int seconds) {
         this.invincible = true;
-
+        if (invicibilityListener != null) {
+            invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, true));
+        }
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(seconds), event -> {
             this.invincible = false;
+            if (invicibilityListener != null) {
+                invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, false));
+            }
         }));
         timeline.setCycleCount(1);
         timeline.play();

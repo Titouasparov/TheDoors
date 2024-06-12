@@ -30,6 +30,7 @@ public class ViewGame extends AnchorPane {
 
         this.controllerGame = controllerGame;
         this.player = new ViewPlayerWithHat(controllerGame);
+        controllerGame.getPlayer().setInvicibilityListener(player);
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
 
