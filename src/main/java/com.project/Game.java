@@ -6,6 +6,7 @@ import com.project.model.Jeu;
 import com.project.model.Mob;
 import com.project.model.Player;
 import com.project.model.modelItems.Door;
+import com.project.model.modelItems.Portal;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -45,6 +46,32 @@ public class Game {
             grille.getCase(x3,y3).getItems().add(door3);
         }
 
+        // Création des portails
+        Random random1 = new Random();
+        boolean nord = random1.nextBoolean();
+        for (Grille grille : grilles) {
+            Portal portal1 = new Portal("texture/portail_pixel.png",true);
+            Portal portal2 = new Portal("texture/portail_pixel.png",true);
+            if (nord){
+                int x1 = random1.nextInt(15,20);
+                int y1 = random1.nextInt(0,24);
+                int x2 = random1.nextInt(0,5);
+                int y2 = random1.nextInt(0,24);
+                grille.getCase(x1, y1).getItems().add(portal1);
+                grille.getCase(x2, y2).getItems().add(portal2);
+            }
+            else {
+                int x1 = random1.nextInt(0, 19);
+                int y1 = random1.nextInt(0, 5);
+                int x2 = random1.nextInt(0, 19);
+                int y2 = random1.nextInt(21, 26);
+                grille.getCase(x1, y1).getItems().add(portal1);
+                grille.getCase(x2, y2).getItems().add(portal2);
+
+            }
+
+
+        }
         Jeu game = new Jeu(grilles, player);
         return game;
     }
@@ -75,6 +102,7 @@ public class Game {
         }
         game.setMobs(mobs);
     }
+
 
 
     private void addShields(int n){
