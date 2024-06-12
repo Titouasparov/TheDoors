@@ -25,7 +25,8 @@ public class Game {
         grilles.add(niv3);
 
         // Création du joueur
-        Player player = new Player(0,0, 100,"texture/shrek.png" );
+        Player player = new Player(0,0, 3,"texture/shrek.png" );
+
 
         // Création des portes
         Random random = new Random();

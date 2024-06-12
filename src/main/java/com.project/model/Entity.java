@@ -53,6 +53,9 @@ public abstract class Entity {
         this.x = x;
     }
 
+    public int getHealth() {
+        return health;
+    }
     public void setY(int y) {
         this.y = y;
     }

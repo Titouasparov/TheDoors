@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Game;
+import com.project.model.Case;
 import com.project.model.Jeu;
 import com.project.view.ViewGame;
 import javafx.animation.KeyFrame;
@@ -35,13 +36,30 @@ public class ControllerGameContext {
     public void initialize() {
         startTimer();
 
+
     }
     
     private void initializeView() {
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         board.getChildren().add(viewGame);
+        int nbrVies= modelJeu.getPlayer().getHealth();
+        switch (nbrVies){
+            case 1 -> afficherVie1();
+            case 2 -> {
+                afficherVie2();
+                afficherVie1();
+            }
+            case 3 -> {
+                afficherVie3();
+                afficherVie2();
+                afficherVie1();
+            }
+        };
     }
+
+
+
 
     public void updateTimer() {
         modelJeu.updateTimer();
@@ -66,6 +84,7 @@ public class ControllerGameContext {
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
+
     }
 
     private String formatTime(int seconds) {
