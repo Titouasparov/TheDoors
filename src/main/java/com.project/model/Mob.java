@@ -1,15 +1,37 @@
 package com.project.model;
 
+import com.project.event.PositionEvent;
+import com.project.event.PositionListener;
+
+import java.util.ArrayList;
+import java.util.Timer;
+import java.util.TimerTask;
+
 public class Mob extends Entity {
     private float speed;
     private int damage;
+    private PositionListener listener;
 
-    public Mob(int x, int y, int health, String skinBody) {
-        super(x,y, health, skinBody);
+    public Mob(int x, int y, int health, String skinBody,float speed, int damage) {
+        super(x, y, health, skinBody);
+        this.speed = speed;
+        this.damage = damage;
     }
+
 
     @Override
     public void move(Direction direction) {
-        // TODO Auto-generated method stub
+        super.move(direction);
+        listener.positionChanged(new PositionEvent(this, getX(), getY()));
+    }
+
+
+
+    public void setPositionListener(PositionListener listener) {
+        this.listener = listener;
+    }
+
+    public float getSpeed() {
+        return speed;
     }
 }

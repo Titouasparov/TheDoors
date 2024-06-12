@@ -1,9 +1,10 @@
 package com.project.view;
 
-import com.project.controller.ControllerJeu;
 import com.project.controller.ControllerViewBoard;
+import com.project.controller.ControllerMob;
 import com.project.model.Case;
 import com.project.model.Grille;
+import com.project.model.Mob;
 import javafx.geometry.Insets;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -13,23 +14,27 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
-import javafx.scene.text.Text;
+
+import java.util.ArrayList;
 
 
 public class ViewBoard extends AnchorPane {
 
     private ControllerViewBoard controllerViewBoard;
     private ImageView player;
+    private ArrayList<ViewMob> mobs = new ArrayList<>();
+    private Grille grille;
 
     public ViewBoard(ControllerViewBoard controllerViewBoard) {
 
         this.controllerViewBoard = controllerViewBoard;
         this.player = new ImageView("file:src/main/resources/" + controllerViewBoard.getPlayerSkin());
-        Grille grille = controllerViewBoard.getGrilles().get(controllerViewBoard.getLevel());
+        this.grille = controllerViewBoard.getGrilles().get(controllerViewBoard.getLevel()-1);
+
 
         int nbLignes = grille.getNbLignes();
         int nbColonnes = grille.getNbColonnes();
-        int caseSize =35; // Size of each cell in pixels
+        int caseSize = grille.getCaseSize(); // Size of each cell in pixels
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
 
         for (int i = 0; i < nbLignes; i++) {
@@ -55,11 +60,16 @@ public class ViewBoard extends AnchorPane {
 
         player.setFitHeight(25); // Set the height of the player
         player.setFitWidth(25);
+        getChildren().add(player);
         drawPlayer(0, 0);
 
+        initMobs();
+
+        this.setFocusTraversable(true);
         this.setOnKeyPressed(event ->{
             KeyCode code = event.getCode();
             controllerViewBoard.move(code);
+            drawPlayer(controllerViewBoard.getPlayerX(), controllerViewBoard.getPlayerY());
         });
     }
 
@@ -71,16 +81,19 @@ public class ViewBoard extends AnchorPane {
     }
 
     private void drawPlayer(double x, double y) {
-        player.setX(x+5);
-        player.setY(y+5);
-        getChildren().add(player);
+        player.setX(x*grille.getCaseSize());
+        player.setY(y*grille.getCaseSize());
     }
 
-    private void drawCoordinates(double x, double y, int row, int col) {
-        Text text = new Text("(" + row + ", " + col + ")");
-        text.setX(x);
-        text.setY(y);
-        text.setFill(Color.BLACK);
-        getChildren().add(text);
+
+
+    private void initMobs(){
+        for (Mob mob : controllerViewBoard.getMobs()) {
+            System.out.println("mob");
+            ControllerMob controllerMob = new ControllerMob(mob, controllerViewBoard.getModelJeu());
+            ViewMob viewMob = new ViewMob(controllerMob);
+            mobs.add(viewMob);
+            getChildren().add(viewMob);
+        }
     }
 }

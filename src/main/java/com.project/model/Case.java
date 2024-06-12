@@ -60,4 +60,14 @@ public class Case {
     public boolean isWallW() {
         return WallW;
     }
+
+    @Override
+    public String toString() {
+        return "Case{" +
+                ", WallN=" + WallN +
+                ", WallS=" + WallS +
+                ", WallE=" + WallE +
+                ", WallW=" + WallW +
+                '}';
+    }
 }

@@ -11,6 +11,8 @@ public class Grille {
     private ArrayList<ArrayList<Case>> grille;
     private int nbLignes;
     private int nbColonnes;
+    private int caseSize;
+
     public enum Direction {
         N,
         S,
@@ -18,10 +20,11 @@ public class Grille {
         W
     }
 
-    public Grille(int l, int c){
+    public Grille(int l, int c,int s){
         this.nbLignes = l;
         this.nbColonnes = c;
         this.grille = new ArrayList<ArrayList<Case>>();
+        this.caseSize = s;
 
         // Generate a new grille of size n
         for (int i = 0; i < nbLignes; i++) {
@@ -63,6 +66,10 @@ public class Grille {
             grille.get(nbLignes - 1).get(i).setWallS(true);
 
         }
+    }
+
+    public int getCaseSize() {
+        return caseSize;
     }
 
     public int getNbLignes() {
@@ -251,5 +258,6 @@ public class Grille {
     public Case getCase(int x, int y){
         return grille.get(x).get(y);
     }
+
 }
 

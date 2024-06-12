@@ -8,6 +8,7 @@ import com.project.view.ViewBoard;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
 import java.util.ArrayList;
+import java.util.Timer;
 
 public class ControllerJeu {
 
@@ -22,16 +23,18 @@ public class ControllerJeu {
     }
 
     private void initializeGame() {
-        Grille niv1 = new Grille(20, 26);
-        Grille niv2 = new Grille(20, 26);
-        Grille niv3 = new Grille(20, 26);
+        Grille niv1 = new Grille(20, 26,35);
+        Grille niv2 = new Grille(20, 26,35);
+        Grille niv3 = new Grille(20, 26,35);
         ArrayList<Grille> grilles = new ArrayList<>();
         grilles.add(niv1);
         grilles.add(niv2);
         grilles.add(niv3);
 
-        Player player = new Player(niv1.getCase(0, 0), 100, "texture/shrek.png");
+        Player player = new Player(0,0, 100, "texture/shrek.png");
         ArrayList<Mob> mobs = new ArrayList<>();
+        Mob mob1 = new Mob(15, 15, 100, "texture/mob1.png",500,1);
+        mobs.add(mob1);
         modelJeu = new Jeu(grilles, player, mobs);
     }
 
@@ -52,6 +55,5 @@ public class ControllerJeu {
     public int getLevel() {
         return modelJeu.getLevel();
     }
-
 
 }

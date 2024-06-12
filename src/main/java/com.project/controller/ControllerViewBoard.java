@@ -1,6 +1,5 @@
 package com.project.controller;
-import com.project.model.Grille;
-import com.project.model.Jeu;
+import com.project.model.*;
 import javafx.scene.input.KeyCode;
 
 
@@ -23,15 +22,37 @@ public class ControllerViewBoard {
     public String getPlayerSkin() {
         return modelJeu.getPlayer().getSkinBody();
     }
+    public int getPlayerX() {
+        return modelJeu.getPlayer().getX();
+    }
+    public int getPlayerY() {
+        return modelJeu.getPlayer().getY();
+    }
+
+    public Jeu getModelJeu() {
+        return modelJeu;
+    }
+
+    public ArrayList<Mob> getMobs() {
+        return modelJeu.getMobs();
+    }
+
     public void move(KeyCode code) {
-        if (code == KeyCode.UP) {
-            modelJeu.getPlayer().move(Direction.UP);
-        } else if (code == KeyCode.DOWN) {
-            modelJeu.getPlayer().move(Direction.DOWN);
-        } else if (code == KeyCode.LEFT) {
-            modelJeu.getPlayer().move(Direction.LEFT);
-        } else if (code == KeyCode.RIGHT) {
-            modelJeu.getPlayer().move(Direction.RIGHT);
+        int x = modelJeu.getPlayer().getX();
+        int y = modelJeu.getPlayer().getY();
+        Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel()-1);
+
+
+        Case casePlayer = grille.getCase(y, x);
+
+        if (code == KeyCode.UP && !casePlayer.isWallN()) {
+            modelJeu.getPlayer().move(Entity.Direction.UP);
+        } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
+            modelJeu.getPlayer().move(Entity.Direction.DOWN);
+        } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
+            modelJeu.getPlayer().move(Entity.Direction.LEFT);
+        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
+            modelJeu.getPlayer().move(Entity.Direction.RIGHT);
         }
     }
 }

@@ -38,6 +38,8 @@ public class Jeu {
     public Player getPlayer() {
         return player;
     }
-
+    public ArrayList<Mob> getMobs() {
+        return mobs;
+    }
 
 }

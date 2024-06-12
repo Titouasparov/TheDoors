@@ -7,8 +7,4 @@ public class Player extends Entity {
         super(x,y, health, skinBody);
     }
 
-    @Override
-    public void move(Direction direction) {
-
-    }
 }

@@ -20,9 +20,32 @@ public abstract class Entity {
         RIGHT
     }
 
-    public abstract void move (Direction direction);
+    public void move(Direction direction) {
+        switch (direction) {
+            case UP:
+                y--;
+                break;
+            case DOWN:
+                y++;
+                break;
+            case LEFT:
+                x--;
+                break;
+            case RIGHT:
+                x++;
+                break;
+        }
+    }
 
     public String getSkinBody() {
         return skinBody;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 }
