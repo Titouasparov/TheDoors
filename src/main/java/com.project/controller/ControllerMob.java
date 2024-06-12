@@ -35,6 +35,17 @@ public class ControllerMob {
         Entity.Direction direction = randomDirection();
         if (isValidMove(mob.getX(), mob.getY(), direction)) {
             mob.move(direction);
+            int newx = mob.getX();
+            int newy = mob.getY();
+            switch (direction) {
+                case UP -> newx--;
+                case DOWN -> newx++;
+                case LEFT -> newy--;
+                case RIGHT -> newy++;
+            }
+            if (isPlayer(newx, newy)) {
+                modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth()-1);
+            }
         }
     }
 
@@ -69,5 +80,9 @@ public class ControllerMob {
             case LEFT -> !currentCase.isWallW();
             case RIGHT -> !currentCase.isWallE();
         };
+    }
+
+    private boolean isPlayer(int x, int y) {
+        return modelJeu.getPlayer().getX() == x && modelJeu.getPlayer().getY() == y;
     }
 }

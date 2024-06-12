@@ -44,6 +44,20 @@ public class ControllerGame {
 
         Case casePlayer = grille.getCase(y, x);
 
+        int nextX = x;
+        int nextY = y;
+
+        switch (code) {
+            case UP -> nextY--;
+            case DOWN -> nextY++;
+            case LEFT -> nextX--;
+            case RIGHT -> nextX++;
+        }
+
+        if (isMob(nextX, nextY)) {
+            modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth()-1);
+        }
+
         if (code == KeyCode.UP && !casePlayer.isWallN()) {
             modelJeu.getPlayer().move(Entity.Direction.UP);
         } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
@@ -53,5 +67,14 @@ public class ControllerGame {
         } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
             modelJeu.getPlayer().move(Entity.Direction.RIGHT);
         }
+    }
+
+    private boolean isMob(int x, int y) {
+        for (Mob mob : modelJeu.getMobs()) {
+            if (mob.getX() == x && mob.getY() == y) {
+                return true;
+            }
+        }
+        return false;
     }
 }

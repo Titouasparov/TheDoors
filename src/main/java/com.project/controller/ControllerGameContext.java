@@ -35,16 +35,14 @@ public class ControllerGameContext {
     @FXML
     public void initialize() {
         startTimer();
-
-
     }
     
     private void initializeView() {
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         board.getChildren().add(viewGame);
-        int nbrVies= modelJeu.getPlayer().getHealth();
-        switch (nbrVies){
+        int nbrVies = modelJeu.getPlayer().getHealth();
+        switch (nbrVies) {
             case 1 -> afficherVie1();
             case 2 -> {
                 afficherVie2();
@@ -56,9 +54,27 @@ public class ControllerGameContext {
                 afficherVie1();
             }
         };
+
+        modelJeu.getPlayer().addHealthListener(healthEvent -> {
+            System.out.println("est invincible : " + modelJeu.getPlayer().isInvincible()  );
+            if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false){
+                System.out.println("Vie perdue");
+                switch (healthEvent.getNew_health()) {
+                    case 2 -> retirerVie1();
+                    case 1 -> retirerVie2();
+                    case 0 -> retirerVie3();
+                }
+                modelJeu.getPlayer().setInvincibilite(3);
+            } else if (healthEvent.getOld_health() < healthEvent.getNew_health()) {
+                switch (healthEvent.getNew_health()) {
+                    case 1 -> afficherVie1();
+                    case 2 -> afficherVie2();
+                    case 3 -> afficherVie3();
+                }
+            }
+        });
+
     }
-
-
 
 
     public void updateTimer() {
@@ -113,10 +129,10 @@ public class ControllerGameContext {
         imageVie3.setImage(null);
     }
     private void retirerVie2(){
-        imageVie3.setImage(null);
+        imageVie2.setImage(null);
     }
     private void retirerVie3(){
-        imageVie3.setImage(null);
+        imageVie1.setImage(null);
     }
 
 }
