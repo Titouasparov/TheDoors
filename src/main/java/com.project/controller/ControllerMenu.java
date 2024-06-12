@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.model.Entity;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -14,6 +15,9 @@ public class ControllerMenu {
     Button buttonJouer;
     @FXML
     Button buttonSkin;
+
+
+
 
     public void initialize() throws IOException {
         buttonJouer.setOnAction(e -> {
@@ -29,6 +33,15 @@ public class ControllerMenu {
         });
         buttonSkin.setOnAction(e -> {
             System.out.println("Skin");
+            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewSkin.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
+                Stage stage = (Stage) buttonJouer.getScene().getWindow();
+                stage.setScene(scene);
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
     }
 }

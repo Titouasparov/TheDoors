@@ -32,73 +32,91 @@
                 <Separator prefWidth="200.0" />
                 <HBox prefHeight="230.0" prefWidth="1000.0">
                     <children>
-                        <Button maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="45.0" prefWidth="120.0" text="← ">
+                        <Button id="ButtonLeft1" fx:id="ButtonLeft1" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" opacity="0.64" prefHeight="45.0" prefWidth="120.0" text="← " textFill="#632772">
                             <HBox.margin>
                                 <Insets left="170.0" top="92.5" />
                             </HBox.margin>
                             <font>
                                 <Font size="35.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
-                        <ImageView fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView id="imageHat" fx:id="imageHat" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
                             <HBox.margin>
                                 <Insets left="60.0" />
                             </HBox.margin>
                         </ImageView>
-                        <Button maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="45.0" prefWidth="120.0" text="→ ">
+                        <Button id="ButtonRight1" fx:id="ButtonRight1" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" opacity="0.64" prefHeight="45.0" prefWidth="120.0" text="→ " textFill="#632772">
                             <HBox.margin>
                                 <Insets left="60.0" top="92.5" />
                             </HBox.margin>
                             <font>
                                 <Font size="35.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
                     </children>
                 </HBox>
                 <Separator prefWidth="200.0" />
                 <HBox prefHeight="230.0" prefWidth="1000.0">
                     <children>
-                        <Button maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="45.0" prefWidth="120.0" text="←">
+                        <Button id="ButtonLeft2" fx:id="ButtonLeft2" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="120.0" text="←" textFill="#632772">
                             <HBox.margin>
                                 <Insets left="170.0" top="92.5" />
                             </HBox.margin>
                             <font>
                                 <Font size="35.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
-                        <ImageView fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView id="imageSkin" fx:id="imageSkin" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
                             <HBox.margin>
                                 <Insets left="60.0" />
                             </HBox.margin>
                         </ImageView>
-                        <Button maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="45.0" prefWidth="120.0" text="→ ">
+                        <Button id="ButtonRight2" fx:id="ButtonRight2" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" opacity="0.64" prefHeight="45.0" prefWidth="120.0" text="→ " textFill="#632772">
                             <HBox.margin>
                                 <Insets left="60.0" top="92.5" />
                             </HBox.margin>
                             <font>
                                 <Font size="35.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
                     </children>
                 </HBox>
                 <Separator prefWidth="200.0" />
                 <HBox prefHeight="175.0" prefWidth="1000.0">
                     <children>
-                        <Button mnemonicParsing="false" prefHeight="45.0" prefWidth="140.0" text="Valider">
+                        <Button id="ButtonValider" fx:id="ButtonValider" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="140.0" text="Valider" textFill="#632772">
                             <HBox.margin>
                                 <Insets left="325.0" top="65.0" />
                             </HBox.margin>
                             <font>
                                 <Font name="Wide Latin" size="14.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="45.0" prefWidth="140.0" text="Retour Menu">
+                        <Button id="ButtonMenu" fx:id="ButtonMenu" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="140.0" text="Menu" textFill="#632772">
                             <HBox.margin>
                                 <Insets left="60.0" top="65.0" />
                             </HBox.margin>
                             <font>
                                 <Font name="Wide Latin" size="14.0" />
                             </font>
+                     <effect>
+                        <Glow level="0.64" />
+                     </effect>
                         </Button>
                     </children>
                 </HBox>

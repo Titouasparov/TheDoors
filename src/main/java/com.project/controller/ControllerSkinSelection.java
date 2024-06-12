@@ -1,4 +1,130 @@
 package com.project.controller;
 
+import com.project.Main;
+import com.project.model.Player;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Objects;
+
 public class ControllerSkinSelection {
+
+    Player player = new Player(0,0, 100, "texture/shrek.png");
+    @FXML
+    private Button ButtonLeft1;
+
+    @FXML
+    private Button ButtonRight1;
+
+    @FXML
+    Button ButtonLeft2;
+
+    @FXML
+    Button ButtonRight2;
+
+    @FXML
+    private Button ButtonMenu;
+
+    @FXML
+    private Button ButtonValider;
+
+    @FXML
+    private ImageView imageHat;
+
+    @FXML
+    private ImageView imageSkin;
+
+    //private int currentHatIndex = 0;
+    private int currentSkinIndex = 0;
+
+    /*private String[] hats = {
+            "path/to/hat1.png",
+            "path/to/hat2.png",
+            "path/to/hat3.png"
+    };*/
+
+    private String[] skins = {
+            "src\\main\\resources\\texture\\shrek.png",
+            "src\\main\\resources\\texture\\toad.png",
+            "src\\main\\resources\\texture\\ours.png"
+    };
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    @FXML
+    public void initialize() {
+
+        //updateHat();
+        updateSkin();
+        /*
+        ButtonLeft1.setOnAction(e -> {
+            if (currentHatIndex > 0) {
+                currentHatIndex--;
+                updateHat();
+            }
+        });
+
+        ButtonRight1.setOnAction(e -> {
+            if (currentHatIndex < hats.length - 1) {
+                currentHatIndex++;
+                updateHat();
+            }
+        });
+        */
+        ButtonLeft2.setOnAction(e -> {
+            if (currentSkinIndex > 0) {
+                currentSkinIndex--;
+                updateSkin();
+            }
+        });
+
+        ButtonRight2.setOnAction(e -> {
+            if (currentSkinIndex < skins.length - 1) {
+                currentSkinIndex++;
+                updateSkin();
+            }
+        });
+
+        ButtonValider.setOnAction(e -> {
+            String newSkin = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
+            player.setSkinBody(newSkin); // Modifie skin joueur via setter
+
+            System.out.println("skin choisi " +skins[currentSkinIndex]);
+
+        });
+
+        ButtonMenu.setOnAction(e -> {
+            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
+            Scene scene = null;
+            try {
+                scene = new Scene(fxmlLoader.load(), 1000, 800);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+            Stage stage = (Stage) ButtonMenu.getScene().getWindow();
+            stage.setScene(scene);
+        });
+    }
+    /*
+    private void updateHat() {
+        imageHat.setImage(new Image(hats[currentHatIndex]));
+    }
+    */
+    private void updateSkin() {
+
+
+        String imagePath = skins[currentSkinIndex];
+        Image image = new Image(new File(imagePath).toURI().toString()); //converti string en image et modifie image du skin
+
+        imageSkin.setImage(image);
+    }
 }

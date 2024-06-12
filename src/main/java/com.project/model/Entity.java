@@ -48,4 +48,8 @@ public abstract class Entity {
     public int getY() {
         return y;
     }
+
+    public void setSkinBody(String skinBody) {
+        this.skinBody = skinBody;
+    }
 }
