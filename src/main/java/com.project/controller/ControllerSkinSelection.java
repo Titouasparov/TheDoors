@@ -43,14 +43,14 @@ public class ControllerSkinSelection {
     @FXML
     private ImageView imageSkin;
 
-    //private int currentHatIndex = 0;
+    private int currentHatIndex = 0;
     private int currentSkinIndex = 0;
 
-    /*private String[] hats = {
-            "path/to/hat1.png",
-            "path/to/hat2.png",
-            "path/to/hat3.png"
-    };*/
+    private String[] hats = {
+            "hatNoel.png",
+            "hatDetective.png",
+            "hatSam.png"
+    };
 
     private String[] skins = {
             "shrek.png",
@@ -66,9 +66,9 @@ public class ControllerSkinSelection {
     @FXML
     public void initialize() {
 
-        //updateHat();
+        updateHat();
         updateSkin();
-        /*
+
         ButtonLeft1.setOnAction(e -> {
             if (currentHatIndex > 0) {
                 currentHatIndex--;
@@ -82,7 +82,7 @@ public class ControllerSkinSelection {
                 updateHat();
             }
         });
-        */
+
         ButtonLeft2.setOnAction(e -> {
             if (currentSkinIndex > 0) {
                 currentSkinIndex--;
@@ -102,6 +102,10 @@ public class ControllerSkinSelection {
             player.setSkinBody("texture/"+newSkin); // Modifie skin joueur via setter
             System.out.println("skin choisi " +skins[currentSkinIndex]);
 
+            String newHat = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
+            player.setSkinHat("texture/"+newHat); // Modifie skin joueur via setter
+            System.out.println("chapeau choisi " +hats[currentSkinIndex]);
+
         });
 
         ButtonMenu.setOnAction(e -> {
@@ -118,11 +122,14 @@ public class ControllerSkinSelection {
             stage.setScene(scene);
         });
     }
-    /*
+
     private void updateHat() {
-        imageHat.setImage(new Image(hats[currentHatIndex]));
+        String imagePath = "src\\main\\resources\\texture\\"+hats[currentSkinIndex];
+        Image image = new Image(new File(imagePath).toURI().toString()); //converti string en image et modifie image du skin
+
+        imageHat.setImage(image);
     }
-    */
+
     private void updateSkin() {
 
 
