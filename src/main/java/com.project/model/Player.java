@@ -1,9 +1,6 @@
 package com.project.model;
 
-import com.project.event.HealthEvent;
-import com.project.event.HealthListener;
-import com.project.event.InvicibilityEvent;
-import com.project.event.InvicibilityListener;
+import com.project.event.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -12,6 +9,7 @@ public class Player extends Entity {
     private String skinHat;
     private HealthListener healthListener;
     private InvicibilityListener invicibilityListener;
+    private PositionListener positionListener;
     private boolean invincible = false;
 
     public void setSkinHat(String skinHat) {
@@ -65,6 +63,7 @@ public class Player extends Entity {
     public void setInvicibilityListener(InvicibilityListener invicibilityListener) {
         this.invicibilityListener = invicibilityListener;
     }
+
 
     public boolean isInvincible() {
         return invincible;

@@ -3,13 +3,16 @@ package com.project.view;
 import com.project.controller.ControllerGame;
 import com.project.event.InvicibilityEvent;
 import com.project.event.InvicibilityListener;
+import com.project.event.PositionEvent;
+import com.project.event.PositionListener;
+import com.project.model.Grille;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
-public class ViewPlayerWithHat extends Pane implements InvicibilityListener {
+public class ViewPlayerWithHat extends Pane implements InvicibilityListener, PositionListener {
     private ControllerGame controllerGame;
     private ImageView playerImage;
     private ImageView hatImage;
@@ -52,11 +55,17 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener {
 
     @Override
     public void invicibilityChanged(InvicibilityEvent event) {
-        System.out.println("est invincible : " + event.isInvincible());
         if(event.isInvincible()){
             invincibleCircle.setVisible(true);
         } else {
             invincibleCircle.setVisible(false);
         }
+    }
+
+    @Override
+    public void positionChanged(PositionEvent event) {
+        Grille grille = controllerGame.getGrilles().get(controllerGame.getLevel() - 1);
+        int caseSize = grille.getCaseSize();
+        setPlayerPosition(event.getNew_x() * caseSize, event.getNew_y() * caseSize);
     }
 }

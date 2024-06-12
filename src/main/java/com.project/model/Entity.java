@@ -1,10 +1,14 @@
 package com.project.model;
 
+import com.project.event.PositionEvent;
+import com.project.event.PositionListener;
+
 public abstract class Entity {
     int x;
     int y;
     int health;
     String skinBody;
+    private PositionListener positionListener;
 
     public Entity(int x,int y, int health, String skinBody) {
         this.x = x;
@@ -23,19 +27,20 @@ public abstract class Entity {
     public void move(Direction direction) {
         switch (direction) {
             case UP:
-                y--;
+                setY(y - 1);  // Move up
                 break;
             case DOWN:
-                y++;
+                setY(y + 1);  // Move down
                 break;
             case LEFT:
-                x--;
+                setX(x - 1);  // Move left
                 break;
             case RIGHT:
-                x++;
+                setX(x + 1);  // Move right
                 break;
         }
     }
+
 
     public String getSkinBody() {
         return skinBody;
@@ -51,6 +56,9 @@ public abstract class Entity {
 
     public void setX(int x) {
         this.x = x;
+        if (positionListener != null){
+            positionListener.positionChanged(new PositionEvent(this, x, y));
+        }
     }
 
     public int getHealth() {
@@ -58,10 +66,17 @@ public abstract class Entity {
     }
     public void setY(int y) {
         this.y = y;
+        if (positionListener != null){
+            positionListener.positionChanged(new PositionEvent(this, x, y));
+        }
     }
 
     public void setSkinBody(String skinBody){
         this.skinBody = skinBody;
+    }
+
+    public void setPositionListener(PositionListener listener) {
+        this.positionListener = listener;
     }
 
 }

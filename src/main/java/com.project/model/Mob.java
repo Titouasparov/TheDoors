@@ -10,7 +10,6 @@ import java.util.TimerTask;
 public class Mob extends Entity {
     private float speed;
     private int damage;
-    private PositionListener listener;
 
     public Mob(int x, int y, int health, String skinBody,float speed, int damage) {
         super(x, y, health, skinBody);
@@ -18,18 +17,6 @@ public class Mob extends Entity {
         this.damage = damage;
     }
 
-
-    @Override
-    public void move(Direction direction) {
-        super.move(direction);
-        listener.positionChanged(new PositionEvent(this, getX(), getY()));
-    }
-
-
-
-    public void setPositionListener(PositionListener listener) {
-        this.listener = listener;
-    }
 
     public float getSpeed() {
         return speed;

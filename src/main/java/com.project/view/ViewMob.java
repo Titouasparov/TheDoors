@@ -20,8 +20,6 @@ public class ViewMob extends ImageView implements PositionListener {
         this.setX(mob.getX()*controllerMob.getGrille().getCaseSize());
         this.setY(mob.getY()*controllerMob.getGrille().getCaseSize());
         this.controllerMob = controllerMob;
-        this.mob.setPositionListener(this);
-
         controllerMob.startMovement();
     }
 

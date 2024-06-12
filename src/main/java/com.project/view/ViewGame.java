@@ -31,6 +31,7 @@ public class ViewGame extends AnchorPane {
         this.controllerGame = controllerGame;
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
+        controllerGame.getPlayer().setPositionListener(player);
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
 
@@ -80,7 +81,6 @@ public class ViewGame extends AnchorPane {
         this.setOnKeyPressed(event ->{
             KeyCode code = event.getCode();
             controllerGame.move(code);
-            drawPlayer(controllerGame.getPlayerX(), controllerGame.getPlayerY());
         });
     }
 
@@ -109,6 +109,7 @@ public class ViewGame extends AnchorPane {
         for (Mob mob : controllerGame.getMobs()) {
             ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
             ViewMob viewMob = new ViewMob(controllerMob);
+            mob.setPositionListener(viewMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);
         }
