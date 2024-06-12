@@ -61,6 +61,10 @@ public class Case {
         return WallW;
     }
 
+    public ArrayList<Item> getItems() {
+        return items;
+    }
+
     @Override
     public String toString() {
         return "Case{" +

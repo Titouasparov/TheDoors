@@ -4,11 +4,13 @@ import com.project.model.Grille;
 import com.project.model.Jeu;
 import com.project.model.Mob;
 import com.project.model.Player;
+import com.project.model.modelItems.Door;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Game {
-    private Jeu game;
+    private static Jeu game;
     
 
     public static Jeu makeGame() {
@@ -24,6 +26,22 @@ public class Game {
         // Création du joueur
         Player player = new Player(0,0, 100,"texture/shrek.png" );
 
+        // Création des portes
+        Random random = new Random();
+        for (Grille grille : grilles) {
+            Door door1 = new Door("texture/porte_bleue_1.png",true);
+            Door door2 = new Door("texture/porte_rouge.png",true);
+            Door door3 = new Door("texture/porte_violette_1.png",true);
+            int x1 = random.nextInt(15,19);
+            int y1 = random.nextInt(0,5);
+            int x2 = random.nextInt(15,19);
+            int y2 = random.nextInt(20,26);
+            int x3 = random.nextInt(0,4);
+            int y3 = random.nextInt(20,26);
+            grille.getCase(x1,y1).getItems().add(door1);
+            grille.getCase(x2,y2).getItems().add(door2);
+            grille.getCase(x3,y3).getItems().add(door3);
+        }
 
         Jeu game = new Jeu(grilles, player);
         return game;
@@ -55,6 +73,8 @@ public class Game {
         }
         game.setMobs(mobs);
     }
+
+
     private void addShields(int n){
         for (int i = 0; i < n; i++) {
             //TODO
@@ -64,10 +84,7 @@ public class Game {
     private void addJacks(int n){
         
     }
-    
-    private void addDoors(){
-        
-    }
+
     
     private void addKeys(){
         

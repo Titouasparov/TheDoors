@@ -6,6 +6,7 @@ import com.project.model.Case;
 import com.project.model.Grille;
 import com.project.model.Mob;
 import javafx.geometry.Insets;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
@@ -35,8 +36,11 @@ public class ViewGame extends AnchorPane {
         int nbLignes = grille.getNbLignes();
         int nbColonnes = grille.getNbColonnes();
         int caseSize = grille.getCaseSize(); // Size of each cell in pixels
+
+        //Met le fond en noir
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
 
+        //Dessine la grille
         for (int i = 0; i < nbLignes; i++) {
             for (int j = 0; j < nbColonnes; j++) {
                 Case c = grille.getGrille().get(i).get(j);
@@ -55,11 +59,20 @@ public class ViewGame extends AnchorPane {
                 if (c.isWallE()) {
                     drawWall(x + caseSize, y, x + caseSize, y + caseSize); // East wall
                 }
+                for (int k = 0; k < c.getItems().size(); k++) {
+                    ImageView item = new ImageView(new Image("file:src/main/resources/" + c.getItems().get(k).getTexture()));
+                    item.setX(j* caseSize);
+                    item.setY(i* caseSize);
+                    item.setFitWidth(caseSize);
+                    item.setFitHeight(caseSize);
+                    getChildren().add(item);
+                }
             }
         }
 
+        //Dessine le joueur
         getChildren().add(player);
-
+        //Lance les mobs
         initMobs();
 
         this.setFocusTraversable(true);
@@ -77,6 +90,15 @@ public class ViewGame extends AnchorPane {
         getChildren().add(line);
     }
 
+    private void drawItem(double x, double y) {
+        ImageView item = new ImageView(new Image("file:src/main/resources/item.png"));
+        item.setFitWidth(grille.getCaseSize());
+        item.setFitHeight(grille.getCaseSize());
+        item.setX(x * grille.getCaseSize());
+        item.setY(y * grille.getCaseSize());
+        getChildren().add(item);
+    }
+
     private void drawPlayer(double x, double y) {
         player.setPlayerPosition(x * grille.getCaseSize(), y * grille.getCaseSize());
     }
@@ -84,7 +106,6 @@ public class ViewGame extends AnchorPane {
 
     private void initMobs(){
         for (Mob mob : controllerGame.getMobs()) {
-            System.out.println("mob");
             ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
             ViewMob viewMob = new ViewMob(controllerMob);
             mobs.add(viewMob);
