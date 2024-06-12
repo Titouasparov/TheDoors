@@ -57,4 +57,8 @@ public abstract class Entity {
         this.y = y;
     }
 
+    public void setSkinBody(String skinBody){
+        this.skinBody = skinBody;
+    }
+
 }

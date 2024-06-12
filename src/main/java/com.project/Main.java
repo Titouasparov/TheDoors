@@ -1,5 +1,6 @@
 package com.project;
 
+import com.project.controller.ControllerMenu;
 import com.project.model.Jeu;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +15,10 @@ public class Main extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
 
         Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
+        ControllerMenu controllerMenu = fxmlLoader.getController();
+        Jeu modelJeu = Game.makeGame();
+        Game.generateMobs(modelJeu);
+        controllerMenu.setModel(modelJeu);
         stage.setTitle("TheDoors");
         stage.setScene(scene);
         stage.show();

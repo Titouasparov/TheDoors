@@ -16,13 +16,10 @@ public class ControllerMenu {
     Button buttonJouer;
     @FXML
     Button buttonSkin;
+    private Jeu modelJeu;
 
     public void initialize() throws IOException {
         buttonJouer.setOnAction(e -> {
-
-            Jeu modelJeu = Game.makeGame();
-            Game.generateMobs(modelJeu);
-
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
@@ -36,7 +33,22 @@ public class ControllerMenu {
             stage.setScene(scene);
         });
         buttonSkin.setOnAction(e -> {
-            System.out.println("Skin");
+            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewSkin.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
+                ControllerSkinSelection controllerSkinSelection = fxmlLoader.getController();
+                controllerSkinSelection.setModelJeu(modelJeu);
+                Stage stage = (Stage) buttonJouer.getScene().getWindow();
+                stage.setScene(scene);
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
     }
+
+    public void setModel(Jeu modelJeu) {
+        this.modelJeu = modelJeu;
+    }
 }
+

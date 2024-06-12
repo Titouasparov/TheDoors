@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.model.Jeu;
 import com.project.model.Player;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,7 +17,8 @@ import java.util.Objects;
 
 public class ControllerSkinSelection {
 
-    Player player = new Player(0,0, 100, "texture/shrek.png");
+    private Player player;
+    private Jeu modelJeu;
     @FXML
     private Button ButtonLeft1;
 
@@ -51,13 +53,14 @@ public class ControllerSkinSelection {
     };*/
 
     private String[] skins = {
-            "src\\main\\resources\\texture\\shrek.png",
-            "src\\main\\resources\\texture\\toad.png",
-            "src\\main\\resources\\texture\\ours.png"
+            "shrek.png",
+            "toad.png",
+            "ours.png"
     };
 
-    public void setPlayer(Player player) {
-        this.player = player;
+    public void setModelJeu(Jeu modelJeu) {
+        this.modelJeu = modelJeu;
+        this.player = modelJeu.getPlayer();
     }
 
     @FXML
@@ -96,8 +99,7 @@ public class ControllerSkinSelection {
 
         ButtonValider.setOnAction(e -> {
             String newSkin = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
-            player.setSkinBody(newSkin); // Modifie skin joueur via setter
-
+            player.setSkinBody("texture/"+newSkin); // Modifie skin joueur via setter
             System.out.println("skin choisi " +skins[currentSkinIndex]);
 
         });
@@ -107,6 +109,8 @@ public class ControllerSkinSelection {
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
+                ControllerMenu controllerMenu = fxmlLoader.getController();
+                controllerMenu.setModel(modelJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -122,7 +126,7 @@ public class ControllerSkinSelection {
     private void updateSkin() {
 
 
-        String imagePath = skins[currentSkinIndex];
+        String imagePath = "src\\main\\resources\\texture\\"+skins[currentSkinIndex];
         Image image = new Image(new File(imagePath).toURI().toString()); //converti string en image et modifie image du skin
 
         imageSkin.setImage(image);
