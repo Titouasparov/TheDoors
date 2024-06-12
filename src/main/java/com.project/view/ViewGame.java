@@ -1,6 +1,6 @@
 package com.project.view;
 
-import com.project.controller.ControllerViewBoard;
+import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
 import com.project.model.Case;
 import com.project.model.Grille;
@@ -18,18 +18,18 @@ import javafx.scene.shape.Line;
 import java.util.ArrayList;
 
 
-public class ViewBoard extends AnchorPane {
+public class ViewGame extends AnchorPane {
 
-    private ControllerViewBoard controllerViewBoard;
+    private ControllerGame controllerGame;
     private ImageView player;
     private ArrayList<ViewMob> mobs = new ArrayList<>();
     private Grille grille;
 
-    public ViewBoard(ControllerViewBoard controllerViewBoard) {
+    public ViewGame(ControllerGame controllerGame) {
 
-        this.controllerViewBoard = controllerViewBoard;
-        this.player = new ImageView("file:src/main/resources/" + controllerViewBoard.getPlayerSkin());
-        this.grille = controllerViewBoard.getGrilles().get(controllerViewBoard.getLevel()-1);
+        this.controllerGame = controllerGame;
+        this.player = new ViewPlayer(controllerGame);
+        this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
 
         int nbLignes = grille.getNbLignes();
@@ -58,18 +58,15 @@ public class ViewBoard extends AnchorPane {
             }
         }
 
-        player.setFitHeight(25); // Set the height of the player
-        player.setFitWidth(25);
         getChildren().add(player);
-        drawPlayer(0, 0);
 
         initMobs();
 
         this.setFocusTraversable(true);
         this.setOnKeyPressed(event ->{
             KeyCode code = event.getCode();
-            controllerViewBoard.move(code);
-            drawPlayer(controllerViewBoard.getPlayerX(), controllerViewBoard.getPlayerY());
+            controllerGame.move(code);
+            drawPlayer(controllerGame.getPlayerX(), controllerGame.getPlayerY());
         });
     }
 
@@ -86,11 +83,10 @@ public class ViewBoard extends AnchorPane {
     }
 
 
-
     private void initMobs(){
-        for (Mob mob : controllerViewBoard.getMobs()) {
+        for (Mob mob : controllerGame.getMobs()) {
             System.out.println("mob");
-            ControllerMob controllerMob = new ControllerMob(mob, controllerViewBoard.getModelJeu());
+            ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
             ViewMob viewMob = new ViewMob(controllerMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);

@@ -5,10 +5,10 @@ import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
 
-public class ControllerViewBoard {
+public class ControllerGame {
     private Jeu modelJeu;
 
-    public ControllerViewBoard(Jeu modelJeu) {
+    public ControllerGame(Jeu modelJeu) {
         this.modelJeu = modelJeu;
     }
 
@@ -28,11 +28,10 @@ public class ControllerViewBoard {
     public int getPlayerY() {
         return modelJeu.getPlayer().getY();
     }
-
+    public Player getPlayer(){return modelJeu.getPlayer();}
     public Jeu getModelJeu() {
         return modelJeu;
     }
-
     public ArrayList<Mob> getMobs() {
         return modelJeu.getMobs();
     }

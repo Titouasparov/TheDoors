@@ -34,4 +34,15 @@ public class Mob extends Entity {
     public float getSpeed() {
         return speed;
     }
+
+    public void setRandomPosition(int minx, int maxx, int miny, int maxy) {
+        int x = (int) (Math.random() * (maxx - minx) + minx);
+        int y = (int) (Math.random() * (maxy - miny) + miny);
+        super.setX(x);
+        super.setY(y);
+    }
+
+    public int distance(Entity mob){
+        return Math.abs(mob.getX()-getX())+Math.abs(mob.getY()-getY());
+    }
 }

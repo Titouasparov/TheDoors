@@ -1,6 +1,8 @@
 package com.project.controller;
 
+import com.project.Game;
 import com.project.Main;
+import com.project.model.Jeu;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -17,10 +19,16 @@ public class ControllerMenu {
 
     public void initialize() throws IOException {
         buttonJouer.setOnAction(e -> {
-            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewJeu.fxml"));
+
+            Jeu modelJeu = Game.makeGame();
+            Game.generateMobs(modelJeu);
+
+            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
+                ControllerGameContext controllerGameContext = fxmlLoader.getController();
+                controllerGameContext.setModel(modelJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }

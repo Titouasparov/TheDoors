@@ -8,13 +8,23 @@ public class Jeu {
     private ArrayList<Mob> mobs;
     private int secondsElapsed;
     private int level;
+    private Difficulty difficulty;
 
-    public Jeu(ArrayList<Grille> grilles, Player player, ArrayList<Mob> mobs) {
+    public void setMobs(ArrayList<Mob> mobs) {
+        this.mobs = mobs;
+    }
+
+    public enum Difficulty {
+        EASY, MEDIUM, HARD
+    }
+
+    public Jeu(ArrayList<Grille> grilles, Player player) {
         this.grilles = grilles;
         this.player = player;
-        this.mobs = mobs;
+        this.mobs = new ArrayList<>();
         this.secondsElapsed = 0;
         this.level = 1;
+        this.difficulty = Difficulty.EASY;
     }
 
     public void updateTimer() {
