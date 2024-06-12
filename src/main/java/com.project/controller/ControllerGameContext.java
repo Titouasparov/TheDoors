@@ -36,7 +36,12 @@ public class ControllerGameContext {
     public void initialize() {
         startTimer();
     }
-    
+
+    public void setModel (Jeu modelJeu){
+        this.modelJeu = modelJeu;
+        initializeView();
+    }
+
     private void initializeView() {
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
@@ -87,10 +92,6 @@ public class ControllerGameContext {
         return modelJeu.getLevel();
     }
 
-    public void setModel (Jeu modelJeu){
-        this.modelJeu = modelJeu;
-        initializeView();
-    }
     private void startTimer() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             timeSeconds++;
