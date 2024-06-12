@@ -124,7 +124,7 @@ public class ControllerSkinSelection {
     }
 
     private void updateHat() {
-        String imagePath = "src\\main\\resources\\texture\\"+hats[currentSkinIndex];
+        String imagePath = "src\\main\\resources\\texture\\"+hats[currentHatIndex];
         Image image = new Image(new File(imagePath).toURI().toString()); //converti string en image et modifie image du skin
 
         imageHat.setImage(image);
