@@ -42,17 +42,24 @@ public class Player extends Entity {
 
     public void setInvincibilite(int seconds) {
         this.invincible = true;
+
+        // Informer les auditeurs que l'invincibilité a changé
         if (invicibilityListener != null) {
             invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, true));
         }
+
+        // Créer une Timeline pour gérer la durée de l'invincibilité
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(seconds), event -> {
             this.invincible = false;
+
+            // Informer les auditeurs que l'invincibilité a changé
             if (invicibilityListener != null) {
                 invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, false));
             }
         }));
-        timeline.setCycleCount(1);
-        timeline.play();
+
+        timeline.setCycleCount(1); // Exécuter une seule fois
+        timeline.play(); // Démarrer la timeline
     }
 
     public void setInvicibilityListener(InvicibilityListener invicibilityListener) {

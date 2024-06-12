@@ -1,34 +1,35 @@
 package com.project.controller;
 
 import com.project.model.*;
-
-import java.util.Timer;
-import java.util.TimerTask;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.util.Duration;
 
 public class ControllerMob {
     private Mob mob;
-    private Timer timer;
+    private Timeline timeline;
     private Jeu modelJeu;
 
     public ControllerMob(Mob mob, Jeu modelJeu) {
         this.mob = mob;
-        this.timer = new Timer();
         this.modelJeu = modelJeu;
+
+        // Création de la Timeline avec un KeyFrame
+        timeline = new Timeline(new KeyFrame(Duration.ZERO, e -> moveMob()),
+                new KeyFrame(Duration.millis(mob.getSpeed())));
+        timeline.setCycleCount(Animation.INDEFINITE); // Pour une répétition indéfinie
     }
 
     // Méthode pour démarrer le mouvement du mob
     public void startMovement() {
-        timer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                moveMob();
-            }
-        }, 0, (long) mob.getSpeed());
+        timeline.playFromStart();
     }
 
     // Méthode pour arrêter le mouvement du mob
     public void stopMovement() {
-        timer.cancel();
+        timeline.stop();
     }
 
     private void moveMob() {
@@ -37,14 +38,8 @@ public class ControllerMob {
             mob.move(direction);
             int newx = mob.getX();
             int newy = mob.getY();
-            switch (direction) {
-                case UP -> newx--;
-                case DOWN -> newx++;
-                case LEFT -> newy--;
-                case RIGHT -> newy++;
-            }
             if (isPlayer(newx, newy)) {
-                modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth()-1);
+                modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth() - 1);
             }
         }
     }
