@@ -7,10 +7,21 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.Duration;
 
+import java.io.File;
+
 public class ControllerGameContext {
+
+    @FXML
+    public ImageView imageVie3;
+    @FXML
+    public ImageView imageVie2;
+    @FXML
+    public ImageView imageVie1;
 
     private Jeu modelJeu;
     @FXML
@@ -61,6 +72,32 @@ public class ControllerGameContext {
         int minutes = seconds / 60;
         int secs = seconds % 60;
         return String.format("%02d:%02d", minutes, secs);
+    }
+
+    private void afficherVie1(){
+        String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
+        Image image = new Image(new File(imagePath).toURI().toString());
+        imageVie1.setImage(image);
+    }
+    private void afficherVie2(){
+        String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
+        Image image = new Image(new File(imagePath).toURI().toString());
+        imageVie2.setImage(image);
+    }
+    private void afficherVie3(){
+        String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
+        Image image = new Image(new File(imagePath).toURI().toString());
+        imageVie3.setImage(image);
+    }
+
+    private void retirerVie1(){
+        imageVie3.setImage(null);
+    }
+    private void retirerVie2(){
+        imageVie3.setImage(null);
+    }
+    private void retirerVie3(){
+        imageVie3.setImage(null);
     }
 
 }

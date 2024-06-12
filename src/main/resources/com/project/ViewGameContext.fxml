@@ -54,13 +54,13 @@
                                 <ImageView id="imageGlue" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
                                 <ImageView id="imageLunette" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
                                 <ImageView id="imageShield" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
-                                <ImageView id="imageVie3" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+                                <ImageView id="imageVie3" fx:id="imageVie3" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
                                     <HBox.margin>
                                         <Insets left="50.0" />
                                     </HBox.margin>
                                 </ImageView>
-                                <ImageView id="ImageVie2" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
-                                <ImageView id="imageVie1" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="ImageVie2" fx:id="imageVie2" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageVie1" fx:id="imageVie1" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
                             </children>
                      <HBox.margin>
                         <Insets left="30.0" />
