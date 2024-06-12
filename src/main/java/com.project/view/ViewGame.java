@@ -21,14 +21,14 @@ import java.util.ArrayList;
 public class ViewGame extends AnchorPane {
 
     private ControllerGame controllerGame;
-    private ImageView player;
+    private ViewPlayerWithHat player;
     private ArrayList<ViewMob> mobs = new ArrayList<>();
     private Grille grille;
 
     public ViewGame(ControllerGame controllerGame) {
 
         this.controllerGame = controllerGame;
-        this.player = new ViewPlayer(controllerGame);
+        this.player = new ViewPlayerWithHat(controllerGame);
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
 
@@ -78,8 +78,7 @@ public class ViewGame extends AnchorPane {
     }
 
     private void drawPlayer(double x, double y) {
-        player.setX(x*grille.getCaseSize());
-        player.setY(y*grille.getCaseSize());
+        player.setPlayerPosition(x * grille.getCaseSize(), y * grille.getCaseSize());
     }
 
 

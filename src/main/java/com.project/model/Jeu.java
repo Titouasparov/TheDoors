@@ -14,6 +14,10 @@ public class Jeu {
         this.mobs = mobs;
     }
 
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
     public enum Difficulty {
         EASY, MEDIUM, HARD
     }
@@ -54,5 +58,8 @@ public class Jeu {
 
     public void setPlayer(Player player) {
         this.player = player;
+    }
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
     }
 }

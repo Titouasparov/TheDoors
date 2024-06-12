@@ -31,9 +31,16 @@ public class Game {
 
 
     public static void generateMobs(Jeu game){
+        int nbMobs = 0;
+        Jeu.Difficulty difficulty = game.getDifficulty();
+        switch (difficulty) {
+            case EASY -> nbMobs = 8;
+            case MEDIUM -> nbMobs = 12;
+            case HARD -> nbMobs = 16;
+        };
         // Création des mobs
         ArrayList<Mob> mobs = new ArrayList<>();
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < nbMobs; i++) {
             Mob mob = new Mob(0,0, 100, "texture/mob1.png",500,1);
             mob.setRandomPosition(1,19,1,19);
             for (int j = 0; i < mobs.size(); i++) {

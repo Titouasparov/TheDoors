@@ -102,7 +102,7 @@ public class ControllerSkinSelection {
             player.setSkinBody("texture/"+newSkin); // Modifie skin joueur via setter
             System.out.println("skin choisi " +skins[currentSkinIndex]);
 
-            String newHat = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
+            String newHat = hats[currentHatIndex]; // Obtenez le nouveau skin à partir du tableau skins
             player.setSkinHat("texture/"+newHat); // Modifie skin joueur via setter
             System.out.println("chapeau choisi " +hats[currentSkinIndex]);
 

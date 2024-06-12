@@ -11,4 +11,8 @@ public class Player extends Entity {
         super(x,y, health, skinBody);
     }
 
+    public String getSkinHat() {
+        return skinHat;
+    }
+
 }

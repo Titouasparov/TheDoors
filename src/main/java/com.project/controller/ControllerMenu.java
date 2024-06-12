@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -16,10 +18,22 @@ public class ControllerMenu {
     Button buttonJouer;
     @FXML
     Button buttonSkin;
+    @FXML
+    ToggleGroup diff;
     private Jeu modelJeu;
 
     public void initialize() throws IOException {
         buttonJouer.setOnAction(e -> {
+            if (diff.getSelectedToggle() != null) {
+                RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
+                String diffString = selectedRadioButton.getText();
+                switch (diffString) {
+                    case "Facile" -> modelJeu.setDifficulty(Jeu.Difficulty.EASY);
+                    case "Moyen" -> modelJeu.setDifficulty(Jeu.Difficulty.MEDIUM);
+                    case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
+                }
+            }
+            Game.generateMobs(modelJeu);
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {

@@ -70,7 +70,7 @@
                         </Label>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                             <children>
-                                <RadioButton id="ButtonFacile" mnemonicParsing="false" text="Facile" textFill="#6ec1eb">
+                                <RadioButton id="ButtonFacile" fx:id="buttonFacile" mnemonicParsing="false" selected="true" text="Facile" textFill="#6ec1eb">
                                     <font>
                                         <Font name="Wide Latin" size="20.0" />
                                     </font>
@@ -84,7 +84,7 @@
                                         <ToggleGroup fx:id="diff" />
                                     </toggleGroup>
                                 </RadioButton>
-                                <RadioButton id="ButtonMoyen" mnemonicParsing="false" text="Moyen" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonMoyen" fx:id="buttonMoyen" mnemonicParsing="false" text="Moyen" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
                                         <Font name="Wide Latin" size="20.0" />
                                     </font>
@@ -95,7 +95,7 @@
                                         <Glow level="1.0" />
                                     </effect>
                                 </RadioButton>
-                                <RadioButton id="ButtonDIfficile" mnemonicParsing="false" text="Difficile" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonDIfficile" fx:id="buttonDifficile" mnemonicParsing="false" text="Difficile" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
                                         <Font name="Wide Latin" size="20.0" />
                                     </font>
