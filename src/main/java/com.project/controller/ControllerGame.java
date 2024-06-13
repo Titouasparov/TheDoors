@@ -3,13 +3,17 @@ package com.project.controller;
 import com.project.model.*;
 import com.project.model.modelItems.Key;
 import com.project.model.modelItems.Portal;
+import com.project.view.ViewGame;
+import com.project.view.ViewMob;
 import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class ControllerGame {
     private Jeu modelJeu;
+    private ViewGame viewGame;
 
     public ControllerGame(Jeu modelJeu) {
         this.modelJeu = modelJeu;
@@ -27,13 +31,6 @@ public class ControllerGame {
         return modelJeu.getPlayer().getSkinBody();
     }
 
-    public int getPlayerX() {
-        return modelJeu.getPlayer().getX();
-    }
-
-    public int getPlayerY() {
-        return modelJeu.getPlayer().getY();
-    }
 
     public Player getPlayer() {
         return modelJeu.getPlayer();
@@ -47,6 +44,7 @@ public class ControllerGame {
         return modelJeu.getMobs();
     }
 
+
     public void move(KeyCode code) {
         int x = modelJeu.getPlayer().getX();
         int y = modelJeu.getPlayer().getY();
@@ -55,17 +53,17 @@ public class ControllerGame {
         Case casePlayer = grille.getCase(y, x);
 
         if (code == KeyCode.UP && !casePlayer.isWallN()) {
-            checkCollision(x, y, code);
             modelJeu.getPlayer().move(Entity.Direction.UP);
+            checkCollision(x, y, code);
         } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
-            checkCollision(x, y, code);
             modelJeu.getPlayer().move(Entity.Direction.DOWN);
+            checkCollision(x, y, code);
         } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
-            checkCollision(x, y, code);
             modelJeu.getPlayer().move(Entity.Direction.LEFT);
-        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
             checkCollision(x, y, code);
+        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
             modelJeu.getPlayer().move(Entity.Direction.RIGHT);
+            checkCollision(x, y, code);
         }
     }
 
@@ -88,27 +86,42 @@ public class ControllerGame {
         int nextY = y;
 
         switch (code) {
-            case UP -> nextY--;
-            case DOWN -> nextY++;
-            case LEFT -> nextX--;
-            case RIGHT -> nextX++;
+            case UP:
+                nextY--;
+                break;
+            case DOWN:
+                nextY++;
+                break;
+            case LEFT:
+                nextX--;
+                break;
+            case RIGHT:
+                nextX++;
+                break;
         }
 
         if (isMob(nextX, nextY)) {
             modelJeu.getPlayer().retirerVie();
         }
+
         if (isItem(nextX, nextY)) {
-            Case c = modelJeu.getGrilles().get(modelJeu.getLevel() - 1).getCase(nextY, nextX);
-            ArrayList<Item> itemsToRemove = new ArrayList<>();
-            for (Item item : c.getItems()) {
+            Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
+            Case c = grille.getCase(nextY, nextX);
+
+            // Utilisation d'une copie sécurisée des items à supprimer
+            List<Item> itemsToTrigger = new ArrayList<>(c.getItems());
+
+            // Parcourir et traiter les items
+            for (Item item : itemsToTrigger) {
                 item.trigger(modelJeu);
-                itemsToRemove.add(item);
             }
-            /*for (Item item : itemsToRemove) {
-                if (!(item instanceof Portal)) {
-                    c.removeItems(itemsToRemove);
-                }
-            }*/
         }
+    }
+    public void stopMobs() {
+        viewGame.stopMobs();
+    }
+
+    public void setVuew(ViewGame viewGame) {
+        this.viewGame = viewGame;
     }
 }

@@ -82,4 +82,7 @@ public abstract class Entity {
         this.positionListeners.add(listener);
     }
 
+    public void removePositionListeners(){
+        this.positionListeners.clear();
+    }
 }

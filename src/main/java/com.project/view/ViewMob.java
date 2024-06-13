@@ -23,6 +23,10 @@ public class ViewMob extends ImageView implements PositionListener {
         controllerMob.startMovement();
     }
 
+    public ControllerMob getControllerMob(){
+        return controllerMob;
+    }
+
 
     @Override
     public void positionChanged(PositionEvent event) {

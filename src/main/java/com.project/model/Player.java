@@ -104,4 +104,12 @@ public class Player extends Entity {
     public void setHasKey(boolean hasKey) {
         this.hasKey = hasKey;
     }
+
+    public void removeInvicibilityListeners(){
+        invicibilityListeners.clear();
+    }
+
+    public void removeHealthListeners(){
+        healthListeners.clear();
+    }
 }

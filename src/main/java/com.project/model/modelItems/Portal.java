@@ -33,12 +33,8 @@ public class Portal extends Item {
         Grille grille = game.getGrilles().get(game.getLevel() - 1);
         game.getPlayer().setX(portal2.getX());
         game.getPlayer().setY(portal2.getY());
-        removePortal(grille);
+        //removePortal(grille);
     }
 
 
-    private void removePortal(Grille grille) {
-        grille.getCase(super.getX(), super.getY()).removeItem(this);
-        grille.getCase(portal2.getX(), portal2.getY()).removeItem(portal2);
-    }
 }

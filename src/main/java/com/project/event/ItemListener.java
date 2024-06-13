@@ -1,5 +1,7 @@
 package com.project.event;
 
-public interface ItemListener extends java.util.EventListener{
-    void itemTriggered(ItemEvent e);
+import java.util.EventListener;
+
+public interface ItemListener extends EventListener {
+    public void itemTriggered(ItemEvent event);
 }

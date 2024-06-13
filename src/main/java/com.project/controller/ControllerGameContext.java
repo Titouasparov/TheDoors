@@ -57,6 +57,7 @@ public class ControllerGameContext {
     private void initializeView() {
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
+        controllerGame.setVuew(viewGame);
         board.getChildren().add(viewGame);
         int nbrVies = modelJeu.getPlayer().getHealth();
         switch (nbrVies) {
@@ -80,6 +81,7 @@ public class ControllerGameContext {
                     case 0 -> {retirerVie3();
                         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                         try {
+                            controllerGame.stopMobs();
                             Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                             ControllerEnd controllerEnd = fxmlLoader.getController();
                             controllerEnd.setModelJeu(modelJeu);

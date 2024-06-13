@@ -127,5 +127,9 @@ public class Case {
         this.itemListeners.remove(listener);
     }
 
+    public void removeItemListeners(){
+        this.itemListeners.clear();
+    }
+
 
 }

@@ -29,6 +29,7 @@ public class ControllerMob {
     // Méthode pour arrêter le mouvement du mob
     public void stopMovement() {
         timeline.stop();
+        System.out.println("Mob stopped");
     }
 
     private void moveMob() {
@@ -79,4 +80,5 @@ public class ControllerMob {
     private boolean isPlayer(int x, int y) {
         return modelJeu.getPlayer().getX() == x && modelJeu.getPlayer().getY() == y;
     }
+
 }

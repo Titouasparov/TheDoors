@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class Game {
     private static Jeu game;
-    
+
 
     public static Jeu makeGame() {
         Jeu game = new Jeu();
@@ -51,12 +51,14 @@ public class Game {
         grilles.add(niv3);
         game.setGrilles(grilles);
     }
+
     public static void createPlayer(Jeu game) {
         // Création du joueur
 
         Player player = new Player(0, 0, 3, "texture/shrek.png");
         game.setPlayer(player);
     }
+
     public static void createPortes(Jeu game) {
         // Création des portes
         Random random = new Random();
@@ -76,13 +78,14 @@ public class Game {
             grille.getCase(x3, y3).getItems().add(door3);
         }
     }
+
     public static void createPortails(Jeu game) {
         // Création des portails
         Random random1 = new Random();
         ArrayList<Grille> grilles = game.getGrilles();
         boolean nord = random1.nextBoolean();
         for (Grille grille : grilles) {
-            Portal portal1 = new Portal( true);
+            Portal portal1 = new Portal(true);
             Portal portal2 = new Portal(true);
             portal1.setPortal2(portal2);
             portal2.setPortal2(portal1);
@@ -113,24 +116,25 @@ public class Game {
         }
     }
 
-    public static void generateMobs(Jeu game){
+    public static void generateMobs(Jeu game) {
         int nbMobs = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
             case EASY -> nbMobs = 8;
             case MEDIUM -> nbMobs = 12;
             case HARD -> nbMobs = 16;
-        };
+        }
+        ;
         // Création des mobs
         ArrayList<Mob> mobs = new ArrayList<>();
         for (int i = 0; i < nbMobs; i++) {
-            Mob mob = new Mob(0,0, 100, "texture/mob1.png",500,1);
-            mob.setRandomPosition(1,19,1,19);
+            Mob mob = new Mob(0, 0, 100, "texture/mob1.png", 500, 1);
+            mob.setRandomPosition(1, 19, 1, 19);
             for (int j = 0; i < mobs.size(); i++) {
                 Mob mob2 = mobs.get(j);
                 while (mob.distance(mob2) < 15 && mob.distance(game.getPlayer()) < 5) {
-                    mob.setRandomPosition(1,19,1,19);
-                    j=0;
+                    mob.setRandomPosition(1, 19, 1, 19);
+                    j = 0;
                 }
                 j++;
             }
@@ -138,6 +142,7 @@ public class Game {
         }
         game.setMobs(mobs);
     }
+
     public static void createKey(Jeu game) {
         // Création de lma clé
         Random random = new Random();
@@ -146,19 +151,19 @@ public class Game {
         ArrayList<Grille> grilles = game.getGrilles();
         for (Grille grille : grilles) {
             switch (randomNumber) {
-                case 0->{
+                case 0 -> {
                     KeyBlue keyBlue = new KeyBlue(true);
                     int x1 = random.nextInt(0, 19);
                     int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyBlue);
                 }
-                case 1->{
+                case 1 -> {
                     KeyRed keyRed = new KeyRed(true);
                     int x1 = random.nextInt(0, 19);
                     int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyRed);
                 }
-                case 2->{
+                case 2 -> {
                     KeyPurple keyPurple = new KeyPurple(true);
                     int x1 = random.nextInt(0, 19);
                     int y1 = random.nextInt(0, 26);
@@ -167,28 +172,31 @@ public class Game {
             }
         }
     }
+
     public static void createLife(Jeu game) {
         // Création de la vie
         Random random = new Random();
         ArrayList<Grille> grilles = game.getGrilles();
         for (Grille grille : grilles) {
-                    Life Vie = new Life(true);
-                    int x1 = random.nextInt(0, 19);
-                    int y1 = random.nextInt(0, 26);
-                    grille.getCase(x1, y1).getItems().add(Vie);
-                    Vie.setX(y1);
-                    Vie.setY(x1);
+            Life Vie = new Life(true);
+            int x1 = random.nextInt(0, 19);
+            int y1 = random.nextInt(0, 26);
+            grille.getCase(x1, y1).getItems().add(Vie);
+            Vie.setX(y1);
+            Vie.setY(x1);
 
         }
     }
-    public static void createGlue(Jeu game){
+
+    public static void createGlue(Jeu game) {
         int nbGlues = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
             case EASY -> nbGlues = 6;
             case MEDIUM -> nbGlues = 9;
             case HARD -> nbGlues = 12;
-        };
+        }
+        ;
         // Création des mobs
         ArrayList<Glue> Glues = new ArrayList<>();
         ArrayList<Grille> grilles = game.getGrilles();
@@ -206,14 +214,15 @@ public class Game {
         }
     }
 
-    public static void createlunnette(Jeu game){
+    public static void createlunnette(Jeu game) {
         int nblunnettes = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
             case EASY -> nblunnettes = 6;
             case MEDIUM -> nblunnettes = 4;
             case HARD -> nblunnettes = 2;
-        };
+        }
+        ;
         // Création des mobs
         ArrayList<TrapReveal> lunnettes = new ArrayList<>();
         ArrayList<Grille> grilles = game.getGrilles();
@@ -231,14 +240,15 @@ public class Game {
         }
     }
 
-    public static void createShield(Jeu game){
+    public static void createShield(Jeu game) {
         int nbshields = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
             case EASY -> nbshields = 6;
             case MEDIUM -> nbshields = 4;
             case HARD -> nbshields = 2;
-        };
+        }
+        ;
         // Création des mobs
         ArrayList<Shield> Shields = new ArrayList<>();
         ArrayList<Grille> grilles = game.getGrilles();
@@ -255,14 +265,16 @@ public class Game {
             }
         }
     }
-    public static void createJack(Jeu game){
+
+    public static void createJack(Jeu game) {
         int nbrJacks = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
             case EASY -> nbrJacks = 6;
             case MEDIUM -> nbrJacks = 9;
             case HARD -> nbrJacks = 12;
-        };
+        }
+        ;
         // Création des mobs
         ArrayList<Jack> Jacks = new ArrayList<>();
         ArrayList<Grille> grilles = game.getGrilles();
@@ -280,29 +292,48 @@ public class Game {
         }
     }
 
+    public static void removeListeners(Jeu game){
+        removePlayerListeners(game);
+        removeMobListeners(game);
+        removeItemListeners(game);
+    }
 
+    public static void removePlayerListeners(Jeu game){
+        game.getPlayer().removeInvicibilityListeners();
+        game.getPlayer().removePositionListeners();
+        game.getPlayer().removeHealthListeners();
+    }
 
-    private void addShields(int n){
-        for (int i = 0; i < n; i++) {
-            //TODO
+    public static void removeMobListeners(Jeu game){
+        for (Mob mob : game.getMobs()) {
+            mob.removePositionListeners();
         }
     }
-    
-    private void addJacks(int n){
-        
+
+    public static void removeItemListeners(Jeu game){
+        for (Grille grille : game.getGrilles()) {
+            for (int i = 0; i < grille.getNbLignes(); i++) {
+                for (int j = 0; j < grille.getNbColonnes(); j++) {
+                    Case c = grille.getGrille().get(i).get(j);
+                    c.removeItemListeners();
+                }
+            }
+        }
     }
 
-    
-    private void addKeys(){
-        
+    public static void resetGame(Jeu game){
+        game.getPlayer().setVie(3);
+        createGrille(game);
+        createPortes(game);
+        createPortails(game);
+        createKey(game);
+        createLife(game);
+        createGlue(game);
+        createJack(game);
+        createlunnette(game);
+        createShield(game);
+        game.getPlayer().resetPosition();
+        removeListeners(game);
     }
-    private void addLife(int n){
-        
-    }
-    private void addPortals(){
-        
-    }
-    private void addSidedDoors(int n){
-        
-    }
+
 }
