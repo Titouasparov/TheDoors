@@ -17,6 +17,7 @@ public class Game {
         createPlayer(game);
         createPortes(game);
         createPortails(game);
+        createKey(game);
         /*// Création des clés
         for (Grille grille : grilles) {
             Key key = null;
@@ -120,6 +121,35 @@ public class Game {
             mobs.add(mob);
         }
         game.setMobs(mobs);
+    }
+    public static void createKey(Jeu game) {
+        // Création de lma clé
+        Random random = new Random();
+        int randomNumber = random.nextInt(3); // Génère un nombre entre 0 et 2 (inclus)
+
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (Grille grille : grilles) {
+            switch (randomNumber) {
+                case 0->{
+                    KeyBlue keyBlue = new KeyBlue(true);
+                    int x1 = random.nextInt(0, 19);
+                    int y1 = random.nextInt(0, 26);
+                    grille.getCase(x1, y1).getItems().add(keyBlue);
+                }
+                case 1->{
+                    KeyRed keyRed = new KeyRed(true);
+                    int x1 = random.nextInt(0, 19);
+                    int y1 = random.nextInt(0, 26);
+                    grille.getCase(x1, y1).getItems().add(keyRed);
+                }
+                case 2->{
+                    KeyPurple keyPurple = new KeyPurple(true);
+                    int x1 = random.nextInt(0, 19);
+                    int y1 = random.nextInt(0, 26);
+                    grille.getCase(x1, y1).getItems().add(keyPurple);
+                }
+            }
+        }
     }
 
 
