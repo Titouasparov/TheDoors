@@ -2,6 +2,8 @@ package com.project.view;
 
 import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
+import com.project.event.ItemEvent;
+import com.project.event.ItemListener;
 import com.project.model.Case;
 import com.project.model.Grille;
 import com.project.model.Item;
@@ -20,7 +22,7 @@ import javafx.scene.shape.Line;
 import java.util.ArrayList;
 
 
-public class ViewGame extends AnchorPane {
+public class ViewGame extends AnchorPane implements ItemListener{
 
     private ControllerGame controllerGame;
     private ViewPlayerWithHat player;
@@ -47,6 +49,8 @@ public class ViewGame extends AnchorPane {
         for (int i = 0; i < nbLignes; i++) {
             for (int j = 0; j < nbColonnes; j++) {
                 Case c = grille.getGrille().get(i).get(j);
+                c.setX(i);
+                c.setY(j);
                 double x = j * caseSize;
                 double y = i * caseSize;
 
@@ -97,6 +101,20 @@ public class ViewGame extends AnchorPane {
         getChildren().add(itemImage);
     }
 
+    private void drawItems(){
+        for (Grille grille : controllerGame.getGrilles()) {
+            for (int i = 0; i < grille.getNbLignes(); i++) {
+                for (int j = 0; j < grille.getNbColonnes(); j++) {
+                    Case c = grille.getGrille().get(i).get(j);
+                    for (int k = 0; k < c.getItems().size(); k++) {
+                        Item item = c.getItems().get(k);
+                        drawItem(item,j, i);
+                    }
+                }
+            }
+        }
+    }
+
     private void drawPlayer(double x, double y) {
         player.setPlayerPosition(x * grille.getCaseSize(), y * grille.getCaseSize());
     }
@@ -109,6 +127,21 @@ public class ViewGame extends AnchorPane {
             mob.setPositionListener(viewMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);
+        }
+    }
+
+    @Override
+    public void itemTriggered(ItemEvent e) {
+        System.out.println("Item triggered");
+        Object o = e.getSource();
+        Case c = (Case) o;
+        drawItems(c);
+    }
+
+    private void drawItems(Case c){
+        for (int k = 0; k < c.getItems().size(); k++) {
+            Item item = c.getItems().get(k);
+            drawItem(item, c.getX(), c.getY());
         }
     }
 }
