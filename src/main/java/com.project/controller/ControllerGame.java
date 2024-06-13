@@ -1,5 +1,6 @@
 package com.project.controller;
 import com.project.model.*;
+import com.project.model.modelItems.Key;
 import javafx.scene.input.KeyCode;
 
 
@@ -44,6 +45,41 @@ public class ControllerGame {
 
         Case casePlayer = grille.getCase(y, x);
 
+        if (code == KeyCode.UP && !casePlayer.isWallN()) {
+            checkCollision(x, y, code);
+            modelJeu.getPlayer().move(Entity.Direction.UP);
+        } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
+            checkCollision(x, y, code);
+            modelJeu.getPlayer().move(Entity.Direction.DOWN);
+        } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
+            checkCollision(x, y, code);
+            modelJeu.getPlayer().move(Entity.Direction.LEFT);
+        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
+            checkCollision(x, y, code);
+            modelJeu.getPlayer().move(Entity.Direction.RIGHT);
+        }
+    }
+
+    private boolean isMob(int x, int y) {
+        for (Mob mob : modelJeu.getMobs()) {
+            if (mob.getX() == x && mob.getY() == y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isKey(int x, int y) {
+        Case c = modelJeu.getGrilles().get(modelJeu.getLevel()-1).getCase(y, x);
+        for (Item item : c.getItems()) {
+            if (item instanceof Key) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void checkCollision(int x, int y, KeyCode code){
         int nextX = x;
         int nextY = y;
 
@@ -57,24 +93,15 @@ public class ControllerGame {
         if (isMob(nextX, nextY)) {
             modelJeu.getPlayer().retirerVie();
         }
-
-        if (code == KeyCode.UP && !casePlayer.isWallN()) {
-            modelJeu.getPlayer().move(Entity.Direction.UP);
-        } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
-            modelJeu.getPlayer().move(Entity.Direction.DOWN);
-        } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
-            modelJeu.getPlayer().move(Entity.Direction.LEFT);
-        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
-            modelJeu.getPlayer().move(Entity.Direction.RIGHT);
-        }
-    }
-
-    private boolean isMob(int x, int y) {
-        for (Mob mob : modelJeu.getMobs()) {
-            if (mob.getX() == x && mob.getY() == y) {
-                return true;
+        if (isKey(nextX, nextY)) {
+            Case c = modelJeu.getGrilles().get(modelJeu.getLevel()-1).getCase(nextY, nextX);
+            for (Item item : c.getItems()) {
+                if (item instanceof Key) {
+                    modelJeu.getPlayer().setHasKey(true);
+                    c.getItems().remove(item);
+                    break;
+                }
             }
         }
-        return false;
     }
 }

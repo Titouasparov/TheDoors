@@ -1,5 +1,8 @@
 package com.project.model;
 
+import com.project.event.ItemEvent;
+import com.project.event.ItemListener;
+
 import java.util.ArrayList;
 
 public class Case {
@@ -8,6 +11,9 @@ public class Case {
     private boolean WallS;
     private boolean WallE;
     private boolean WallW;
+    private int x;
+    private int y;
+    private ArrayList<ItemListener> itemListeners;
 
 
     public Case(){
@@ -16,17 +22,28 @@ public class Case {
         this.WallS = false;
         this.WallE = false;
         this.WallW = false;
+        int x = 0;
+        int y = 0;
     }
 
     public void addItem(Item item){
         this.items.add(item);
+        for (ItemListener listener : itemListeners) {
+            listener.itemTriggered(new ItemEvent(this, this.items));
+        }
     }
     public void removeItem(Item item){
         this.items.remove(item);
+        for (ItemListener listener : itemListeners) {
+            listener.itemTriggered(new ItemEvent(this, this.items));
+        }
     }
 
     public void setItems(ArrayList<Item> items) {
         this.items = items;
+        for (ItemListener listener : itemListeners) {
+            listener.itemTriggered(new ItemEvent(this, this.items));
+        }
     }
 
     public void setWallN(boolean wallN) {
@@ -61,9 +78,26 @@ public class Case {
         return WallW;
     }
 
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
     public ArrayList<Item> getItems() {
         return items;
     }
+
 
     @Override
     public String toString() {
@@ -73,5 +107,12 @@ public class Case {
                 ", WallE=" + WallE +
                 ", WallW=" + WallW +
                 '}';
+    }
+
+    public void addIemsListener(ItemListener listener){
+        this.itemListeners.add(listener);
+    }
+    public void removeItemsListener(ItemListener listener){
+        this.itemListeners.remove(listener);
     }
 }

@@ -12,6 +12,7 @@ public class Player extends Entity {
     private ArrayList<HealthListener> healthListeners;
     private ArrayList<InvicibilityListener> invicibilityListeners;
     private boolean invincible = false;
+    private boolean hasKey;
 
     public void setSkinHat(String skinHat) {
         this.skinHat = skinHat;
@@ -94,5 +95,13 @@ public class Player extends Entity {
 
     public boolean isInvincible() {
         return invincible;
+    }
+
+    public boolean isHasKey() {
+        return hasKey;
+    }
+
+    public void setHasKey(boolean hasKey) {
+        this.hasKey = hasKey;
     }
 }
