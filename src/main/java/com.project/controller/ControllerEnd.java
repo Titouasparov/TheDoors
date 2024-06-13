@@ -47,6 +47,13 @@ public class ControllerEnd {
                 createGrille(modelJeu);
                 createPortes(modelJeu);
                 createPortails(modelJeu);
+                createKey(modelJeu);
+                createLife(modelJeu);
+                createGlue(modelJeu);
+                createJack(modelJeu);
+                createlunnette(modelJeu);
+                createShield(modelJeu);
+
                 modelJeu.getPlayer().resetPosition();
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
                 controllerGameContext.setModel(modelJeu);
@@ -63,6 +70,13 @@ public class ControllerEnd {
             createGrille(modelJeu);
             createPortes(modelJeu);
             createPortails(modelJeu);
+            createKey(modelJeu);
+            createLife(modelJeu);
+            createGlue(modelJeu);
+            createJack(modelJeu);
+            createlunnette(modelJeu);
+            createShield(modelJeu);
+
             modelJeu.getPlayer().resetPosition();
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
