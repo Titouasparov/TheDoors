@@ -47,7 +47,10 @@ public class Player extends Entity {
             }
         }
     }
-
+    public void resetPosition(){
+        x=0;
+        y=0;
+    }
     public void setVie(int health) {
         int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
         this.health = health; // Mise à jour de la santé avec la nouvelle valeur

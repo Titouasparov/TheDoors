@@ -47,6 +47,7 @@ public class ControllerEnd {
                 createGrille(modelJeu);
                 createPortes(modelJeu);
                 createPortails(modelJeu);
+                modelJeu.getPlayer().resetPosition();
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
                 controllerGameContext.setModel(modelJeu);
             } catch (IOException ex) {
@@ -58,6 +59,11 @@ public class ControllerEnd {
         buttonMenu.setOnAction(e -> {
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
+            modelJeu.getPlayer().setVie(3);
+            createGrille(modelJeu);
+            createPortes(modelJeu);
+            createPortails(modelJeu);
+            modelJeu.getPlayer().resetPosition();
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerMenu controllerMenu = fxmlLoader.getController();

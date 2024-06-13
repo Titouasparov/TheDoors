@@ -13,6 +13,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import static com.project.Game.*;
+
 public class ControllerMenu {
     @FXML
     Button buttonJouer;
@@ -23,6 +25,7 @@ public class ControllerMenu {
     private Jeu modelJeu;
 
     public void initialize() throws IOException {
+
         buttonJouer.setOnAction(e -> {
             if (diff.getSelectedToggle() != null) {
                 RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
