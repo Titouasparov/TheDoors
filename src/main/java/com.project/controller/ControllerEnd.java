@@ -47,6 +47,7 @@ public class ControllerEnd {
                 createGrille(modelJeu);
                 createPortes(modelJeu);
                 createPortails(modelJeu);
+                modelJeu.getPlayer().resetPosition();
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
                 controllerGameContext.setModel(modelJeu);
             } catch (IOException ex) {
