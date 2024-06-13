@@ -9,13 +9,19 @@ import java.util.ArrayList;
 public class ItemEvent extends Event{
     public static final EventType<ItemEvent> ITEM_TRIGGERED = new EventType<>("ITEM_TRIGGERED");
     private ArrayList<Item> newItemsList;
+    private ArrayList<Item> oldItemsList;
 
-    public ItemEvent(Object source, ArrayList<Item> items) {
+    public ItemEvent(Object source, ArrayList<Item> OldItemsList,ArrayList<Item> items) {
         super(ITEM_TRIGGERED);
         this.newItemsList =items;
+        this.oldItemsList = OldItemsList;
     }
 
     public ArrayList<Item> getNewItems() {
         return newItemsList;
+    }
+
+    public ArrayList<Item> getOldItems() {
+        return oldItemsList;
     }
 }

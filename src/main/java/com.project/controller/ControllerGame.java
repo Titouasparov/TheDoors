@@ -99,16 +99,15 @@ public class ControllerGame {
         }
         if (isItem(nextX, nextY)) {
             Case c = modelJeu.getGrilles().get(modelJeu.getLevel() - 1).getCase(nextY, nextX);
-            List<Item> itemsToRemove = new ArrayList<>();
+            ArrayList<Item> itemsToRemove = new ArrayList<>();
             for (Item item : c.getItems()) {
                 item.trigger(modelJeu);
                 itemsToRemove.add(item);
             }
             for (Item item : itemsToRemove) {
                 if (!(item instanceof Portal)) {
-                    c.getItems().removeAll(itemsToRemove);
-                }
-            }
+                    c.removeItems(itemsToRemove);                }
+            };
         }
     }
 }

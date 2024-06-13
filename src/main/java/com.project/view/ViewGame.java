@@ -35,6 +35,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
+
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
 
@@ -83,6 +84,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
             KeyCode code = event.getCode();
             controllerGame.move(code);
         });
+
     }
 
     private void drawWall(double startX, double startY, double endX, double endY) {
@@ -101,23 +103,6 @@ public class ViewGame extends AnchorPane implements ItemListener{
         getChildren().add(itemImage);
     }
 
-    private void drawItems(){
-        for (Grille grille : controllerGame.getGrilles()) {
-            for (int i = 0; i < grille.getNbLignes(); i++) {
-                for (int j = 0; j < grille.getNbColonnes(); j++) {
-                    Case c = grille.getGrille().get(i).get(j);
-                    for (int k = 0; k < c.getItems().size(); k++) {
-                        Item item = c.getItems().get(k);
-                        drawItem(item,j, i);
-                    }
-                }
-            }
-        }
-    }
-
-    private void drawPlayer(double x, double y) {
-        player.setPlayerPosition(x * grille.getCaseSize(), y * grille.getCaseSize());
-    }
 
 
     private void initMobs(){
@@ -137,10 +122,35 @@ public class ViewGame extends AnchorPane implements ItemListener{
         drawItems(c);
     }
 
-    private void drawItems(Case c){
-        for (int k = 0; k < c.getItems().size(); k++) {
-            Item item = c.getItems().get(k);
-            drawItem(item, c.getX(), c.getY());
+    private void drawItems(Case c) {
+        int caseSize = grille.getCaseSize(); // Size of each cell in pixels
+        int xIndex = c.getX();
+        int yIndex = c.getY();
+        double x = yIndex * caseSize;
+        double y = xIndex * caseSize;
+
+        // Clear previous items at the specified case coordinates
+        getChildren().removeIf(node -> {
+            if (node instanceof ImageView) {
+                ImageView imageView = (ImageView) node;
+                double nodeX = imageView.getX();
+                double nodeY = imageView.getY();
+                // Check if the node's position matches the case coordinates
+                return nodeX == x && nodeY == y;
+            }
+            return false;
+        });
+
+        // Draw new items in the case
+        for (Item item : c.getItems()) {
+            ImageView itemImage = new ImageView(new Image("file:src/main/resources/" + item.getTexture()));
+            itemImage.setFitWidth(caseSize);
+            itemImage.setFitHeight(caseSize);
+            itemImage.setX(yIndex * caseSize);
+            itemImage.setY(xIndex * caseSize);
+            getChildren().add(itemImage);
         }
     }
+
+
 }

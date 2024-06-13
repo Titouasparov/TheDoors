@@ -2,6 +2,7 @@ package com.project.model;
 
 import com.project.event.ItemEvent;
 import com.project.event.ItemListener;
+import com.project.model.modelItems.Portal;
 
 import java.util.ArrayList;
 
@@ -30,20 +31,29 @@ public class Case {
     public void addItem(Item item){
         this.items.add(item);
         for (ItemListener listener : itemListeners) {
-            listener.itemTriggered(new ItemEvent(this, this.items));
+            listener.itemTriggered(new ItemEvent(this, this.items,items));
         }
     }
-    public void removeItem(Item item){
+
+    public void removeItems(ArrayList<Item> items){
+        for (ItemListener listener : itemListeners) {
+            listener.itemTriggered(new ItemEvent(this, this.items, items));
+        }
+        this.items.removeAll(items);
+    }
+
+    public void removeItem(Item item) {
+        ArrayList<Item> oldItems = items;
         this.items.remove(item);
         for (ItemListener listener : itemListeners) {
-            listener.itemTriggered(new ItemEvent(this, this.items));
+            listener.itemTriggered(new ItemEvent(this, oldItems,items));
         }
     }
 
     public void setItems(ArrayList<Item> items) {
         this.items = items;
         for (ItemListener listener : itemListeners) {
-            listener.itemTriggered(new ItemEvent(this, this.items));
+            listener.itemTriggered(new ItemEvent(this, this.items,items));
         }
     }
 
@@ -116,4 +126,6 @@ public class Case {
     public void removeItemsListener(ItemListener listener){
         this.itemListeners.remove(listener);
     }
+
+
 }
