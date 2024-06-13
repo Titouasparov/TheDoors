@@ -18,6 +18,11 @@ public class Game {
         createPortes(game);
         createPortails(game);
         createKey(game);
+        createLife(game);
+        createGlue(game);
+        createJack(game);
+        createlunnette(game);
+        createShield(game);
         /*// Création des clés
         for (Grille grille : grilles) {
             Key key = null;
@@ -148,6 +153,107 @@ public class Game {
                     int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyPurple);
                 }
+            }
+        }
+    }
+    public static void createLife(Jeu game) {
+        // Création de la vie
+        Random random = new Random();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (Grille grille : grilles) {
+                    Life Vie = new Life(true);
+                    int x1 = random.nextInt(0, 19);
+                    int y1 = random.nextInt(0, 26);
+                    grille.getCase(x1, y1).getItems().add(Vie);
+
+        }
+    }
+    public static void createGlue(Jeu game){
+        int nbGlues = 0;
+        Jeu.Difficulty difficulty = game.getDifficulty();
+        switch (difficulty) {
+            case EASY -> nbGlues = 2;
+            case MEDIUM -> nbGlues = 3;
+            case HARD -> nbGlues = 4;
+        };
+        // Création des mobs
+        ArrayList<Glue> Glues = new ArrayList<>();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (int i = 0; i < nbGlues; i++) {
+            for (Grille grille : grilles) {
+                Glue glue = new Glue(true);
+                Random random = new Random();
+                int x1 = random.nextInt(0, 19);
+                int y1 = random.nextInt(0, 26);
+                grille.getCase(x1, y1).getItems().add(glue);
+                Glues.add(glue);
+            }
+        }
+    }
+
+    public static void createlunnette(Jeu game){
+        int nblunnettes = 0;
+        Jeu.Difficulty difficulty = game.getDifficulty();
+        switch (difficulty) {
+            case EASY -> nblunnettes = 4;
+            case MEDIUM -> nblunnettes = 3;
+            case HARD -> nblunnettes = 2;
+        };
+        // Création des mobs
+        ArrayList<TrapReveal> lunnettes = new ArrayList<>();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (int i = 0; i < nblunnettes; i++) {
+            for (Grille grille : grilles) {
+                TrapReveal lunnette = new TrapReveal(true);
+                Random random = new Random();
+                int x1 = random.nextInt(0, 19);
+                int y1 = random.nextInt(0, 26);
+                grille.getCase(x1, y1).getItems().add(lunnette);
+                lunnettes.add(lunnette);
+            }
+        }
+    }
+    public static void createShield(Jeu game){
+        int nbshields = 0;
+        Jeu.Difficulty difficulty = game.getDifficulty();
+        switch (difficulty) {
+            case EASY -> nbshields = 4;
+            case MEDIUM -> nbshields = 3;
+            case HARD -> nbshields = 2;
+        };
+        // Création des mobs
+        ArrayList<Shield> Shields = new ArrayList<>();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (int i = 0; i < nbshields; i++) {
+            for (Grille grille : grilles) {
+                Shield Shield = new Shield(true);
+                Random random = new Random();
+                int x1 = random.nextInt(0, 19);
+                int y1 = random.nextInt(0, 26);
+                grille.getCase(x1, y1).getItems().add(Shield);
+                Shields.add(Shield);
+            }
+        }
+    }
+    public static void createJack(Jeu game){
+        int nbrJacks = 0;
+        Jeu.Difficulty difficulty = game.getDifficulty();
+        switch (difficulty) {
+            case EASY -> nbrJacks = 2;
+            case MEDIUM -> nbrJacks = 3;
+            case HARD -> nbrJacks = 4;
+        };
+        // Création des mobs
+        ArrayList<Jack> Jacks = new ArrayList<>();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (int i = 0; i < nbrJacks; i++) {
+            for (Grille grille : grilles) {
+                Jack Jack = new Jack(true);
+                Random random = new Random();
+                int x1 = random.nextInt(0, 19);
+                int y1 = random.nextInt(0, 26);
+                grille.getCase(x1, y1).getItems().add(Jack);
+                Jacks.add(Jack);
             }
         }
     }

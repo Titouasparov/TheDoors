@@ -3,8 +3,8 @@ package com.project.model.modelItems;
 import com.project.model.Item;
 
 public class TrapReveal extends Item {
-    public TrapReveal(String texture, Boolean isVisible) {
-        super(texture, isVisible);
+    public TrapReveal( Boolean isVisible) {
+        super("lunnette.png", isVisible);
     }
     @Override
     public void trigger() {

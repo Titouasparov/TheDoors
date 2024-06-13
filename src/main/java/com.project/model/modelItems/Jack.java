@@ -3,8 +3,8 @@ package com.project.model.modelItems;
 import com.project.model.Item;
 
 public class Jack extends Item {
-    public Jack(String texture, Boolean isVisible) {
-        super(texture, isVisible);
+    public Jack( Boolean isVisible) {
+        super("Jack-Daniels-PNG-Isolated-Photo.png", isVisible);
     }
     @Override
     public void trigger() {
