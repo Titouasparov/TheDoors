@@ -1,6 +1,5 @@
 package com.project.controller;
 
-import com.project.Game;
 import com.project.Main;
 import com.project.model.Jeu;
 import com.project.view.ViewGame;
@@ -122,7 +121,7 @@ public class ControllerGameContext {
             }
             controllerGame.stopMobs();
             modelJeu.goToNextLevel();
-            Game.generateMobs(modelJeu);
+            modelJeu.generateMobs();
             updateBoard();
         });
 

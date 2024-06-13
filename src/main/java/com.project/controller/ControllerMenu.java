@@ -1,6 +1,5 @@
 package com.project.controller;
 
-import com.project.Game;
 import com.project.Main;
 import com.project.model.Jeu;
 import javafx.fxml.FXML;
@@ -13,8 +12,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-import static com.project.Game.*;
-
 public class ControllerMenu {
     @FXML
     Button buttonJouer;
@@ -25,7 +22,10 @@ public class ControllerMenu {
     private Jeu modelJeu;
 
     public void initialize() throws IOException {
+        System.out.println("Menu initialized");
+    }
 
+    private void init(){
         buttonJouer.setOnAction(e -> {
             if (diff.getSelectedToggle() != null) {
                 RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
@@ -36,7 +36,7 @@ public class ControllerMenu {
                     case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
                 }
             }
-            Game.generateMobs(modelJeu);
+            modelJeu.generateMobs();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
@@ -66,6 +66,7 @@ public class ControllerMenu {
 
     public void setModel(Jeu modelJeu) {
         this.modelJeu = modelJeu;
+        init();
     }
 }
 

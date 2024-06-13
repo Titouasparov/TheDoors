@@ -100,11 +100,9 @@ public class ControllerSkinSelection {
         ButtonValider.setOnAction(e -> {
             String newSkin = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
             player.setSkinBody("texture/"+newSkin); // Modifie skin joueur via setter
-            System.out.println("skin choisi " +skins[currentSkinIndex]);
 
             String newHat = hats[currentHatIndex]; // Obtenez le nouveau skin à partir du tableau skins
             player.setSkinHat("texture/"+newHat); // Modifie skin joueur via setter
-            System.out.println("chapeau choisi " +hats[currentSkinIndex]);
 
         });
 

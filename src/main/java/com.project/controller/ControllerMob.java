@@ -29,7 +29,6 @@ public class ControllerMob {
     // Méthode pour arrêter le mouvement du mob
     public void stopMovement() {
         timeline.stop();
-        System.out.println("Mob stopped");
     }
 
     private void moveMob() {
