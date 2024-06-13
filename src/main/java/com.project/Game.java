@@ -120,9 +120,9 @@ public class Game {
         int nbMobs = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbMobs = 8;
-            case MEDIUM -> nbMobs = 12;
-            case HARD -> nbMobs = 16;
+            case EASY -> nbMobs = 8 + game.getLevel() * 3;
+            case MEDIUM -> nbMobs = 12 + game.getLevel() * 3;
+            case HARD -> nbMobs = 16 + game.getLevel() * 4;
         }
         ;
         // Création des mobs
@@ -304,6 +304,15 @@ public class Game {
         game.getPlayer().removeHealthListeners();
     }
 
+    public static void removeHealthListeners(Jeu game){
+        game.getPlayer().removeHealthListeners();
+    }
+
+    public static void removeInvicibilityListeners(Jeu game){
+        game.getPlayer().removeInvicibilityListeners();
+    }
+
+
     public static void removeMobListeners(Jeu game){
         for (Mob mob : game.getMobs()) {
             mob.removePositionListeners();
@@ -323,6 +332,7 @@ public class Game {
 
     public static void resetGame(Jeu game){
         game.getPlayer().setVie(3);
+        game.setLevel(1);
         createGrille(game);
         createPortes(game);
         createPortails(game);

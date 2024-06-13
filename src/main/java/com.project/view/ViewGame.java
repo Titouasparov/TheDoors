@@ -36,7 +36,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
-
+        System.out.println("level : " + controllerGame.getLevel());
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
         int nbLignes = grille.getNbLignes();
@@ -126,6 +126,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         for (Mob mob : controllerGame.getMobs()) {
             ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
             ViewMob viewMob = new ViewMob(controllerMob);
+            viewMob.toFront();
             mob.setPositionListener(viewMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);
