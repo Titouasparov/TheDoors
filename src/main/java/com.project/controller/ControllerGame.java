@@ -1,10 +1,12 @@
 package com.project.controller;
+
 import com.project.model.*;
 import com.project.model.modelItems.Key;
+import com.project.model.modelItems.Portal;
 import javafx.scene.input.KeyCode;
 
-
 import java.util.ArrayList;
+import java.util.List;
 
 public class ControllerGame {
     private Jeu modelJeu;
@@ -20,19 +22,27 @@ public class ControllerGame {
     public int getLevel() {
         return modelJeu.getLevel();
     }
+
     public String getPlayerSkin() {
         return modelJeu.getPlayer().getSkinBody();
     }
+
     public int getPlayerX() {
         return modelJeu.getPlayer().getX();
     }
+
     public int getPlayerY() {
         return modelJeu.getPlayer().getY();
     }
-    public Player getPlayer(){return modelJeu.getPlayer();}
+
+    public Player getPlayer() {
+        return modelJeu.getPlayer();
+    }
+
     public Jeu getModelJeu() {
         return modelJeu;
     }
+
     public ArrayList<Mob> getMobs() {
         return modelJeu.getMobs();
     }
@@ -40,8 +50,7 @@ public class ControllerGame {
     public void move(KeyCode code) {
         int x = modelJeu.getPlayer().getX();
         int y = modelJeu.getPlayer().getY();
-        Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel()-1);
-
+        Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
 
         Case casePlayer = grille.getCase(y, x);
 
@@ -69,17 +78,12 @@ public class ControllerGame {
         return false;
     }
 
-    private boolean isKey(int x, int y) {
-        Case c = modelJeu.getGrilles().get(modelJeu.getLevel()-1).getCase(y, x);
-        for (Item item : c.getItems()) {
-            if (item instanceof Key) {
-                return true;
-            }
-        }
-        return false;
+    private boolean isItem(int x, int y) {
+        Case c = modelJeu.getGrilles().get(modelJeu.getLevel() - 1).getCase(y, x);
+        return c.getItems().size() > 0;
     }
 
-    private void checkCollision(int x, int y, KeyCode code){
+    private void checkCollision(int x, int y, KeyCode code) {
         int nextX = x;
         int nextY = y;
 
@@ -93,13 +97,16 @@ public class ControllerGame {
         if (isMob(nextX, nextY)) {
             modelJeu.getPlayer().retirerVie();
         }
-        if (isKey(nextX, nextY)) {
-            Case c = modelJeu.getGrilles().get(modelJeu.getLevel()-1).getCase(nextY, nextX);
+        if (isItem(nextX, nextY)) {
+            Case c = modelJeu.getGrilles().get(modelJeu.getLevel() - 1).getCase(nextY, nextX);
+            List<Item> itemsToRemove = new ArrayList<>();
             for (Item item : c.getItems()) {
-                if (item instanceof Key) {
-                    modelJeu.getPlayer().setHasKey(true);
-                    c.getItems().remove(item);
-                    break;
+                item.trigger(modelJeu);
+                itemsToRemove.add(item);
+            }
+            for (Item item : itemsToRemove) {
+                if (!(item instanceof Portal)) {
+                    c.getItems().removeAll(itemsToRemove);
                 }
             }
         }

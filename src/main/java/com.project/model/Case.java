@@ -24,6 +24,7 @@ public class Case {
         this.WallW = false;
         int x = 0;
         int y = 0;
+        this.itemListeners = new ArrayList<>();
     }
 
     public void addItem(Item item){

@@ -1,6 +1,6 @@
 package com.project.model.modelItems;
 
-import com.project.model.Item;
+import com.project.model.Jeu;
 
 public class DoorRed extends Door {
     public DoorRed(Boolean isVisible) {
@@ -9,7 +9,7 @@ public class DoorRed extends Door {
 
     ;
     @Override
-    public void trigger() {
+    public void trigger(Jeu game) {
 
     }
 
