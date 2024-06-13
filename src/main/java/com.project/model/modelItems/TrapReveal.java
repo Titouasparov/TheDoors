@@ -5,7 +5,7 @@ import com.project.model.Jeu;
 
 public class TrapReveal extends Item {
     public TrapReveal( Boolean isVisible) {
-        super("lunnette.png", isVisible);
+        super("texture/lunette.png", isVisible);
     }
     @Override
     public void trigger(Jeu game) {

@@ -5,7 +5,7 @@ import com.project.model.Jeu;
 
 public class Jack extends Item {
     public Jack( Boolean isVisible) {
-        super("Jack-Daniels-PNG-Isolated-Photo.png", isVisible);
+        super("texture/Jack-Daniels-PNG-Isolated-Photo.png", isVisible);
     }
     @Override
     public void trigger(Jeu game) {

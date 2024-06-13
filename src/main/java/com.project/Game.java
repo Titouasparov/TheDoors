@@ -23,6 +23,7 @@ public class Game {
         createJack(game);
         createlunnette(game);
         createShield(game);
+
         /*// Création des clés
         for (Grille grille : grilles) {
             Key key = null;
@@ -175,6 +176,8 @@ public class Game {
                     int x1 = random.nextInt(0, 19);
                     int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(Vie);
+                    Vie.setX(y1);
+                    Vie.setY(x1);
 
         }
     }
@@ -182,9 +185,9 @@ public class Game {
         int nbGlues = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbGlues = 2;
-            case MEDIUM -> nbGlues = 3;
-            case HARD -> nbGlues = 4;
+            case EASY -> nbGlues = 6;
+            case MEDIUM -> nbGlues = 9;
+            case HARD -> nbGlues = 12;
         };
         // Création des mobs
         ArrayList<Glue> Glues = new ArrayList<>();
@@ -197,6 +200,8 @@ public class Game {
                 int y1 = random.nextInt(0, 26);
                 grille.getCase(x1, y1).getItems().add(glue);
                 Glues.add(glue);
+                glue.setX(y1);
+                glue.setY(x1);
             }
         }
     }
@@ -205,8 +210,8 @@ public class Game {
         int nblunnettes = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
-            case EASY -> nblunnettes = 4;
-            case MEDIUM -> nblunnettes = 3;
+            case EASY -> nblunnettes = 6;
+            case MEDIUM -> nblunnettes = 4;
             case HARD -> nblunnettes = 2;
         };
         // Création des mobs
@@ -220,15 +225,18 @@ public class Game {
                 int y1 = random.nextInt(0, 26);
                 grille.getCase(x1, y1).getItems().add(lunnette);
                 lunnettes.add(lunnette);
+                lunnette.setX(y1);
+                lunnette.setY(x1);
             }
         }
     }
+
     public static void createShield(Jeu game){
         int nbshields = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbshields = 4;
-            case MEDIUM -> nbshields = 3;
+            case EASY -> nbshields = 6;
+            case MEDIUM -> nbshields = 4;
             case HARD -> nbshields = 2;
         };
         // Création des mobs
@@ -242,6 +250,8 @@ public class Game {
                 int y1 = random.nextInt(0, 26);
                 grille.getCase(x1, y1).getItems().add(Shield);
                 Shields.add(Shield);
+                Shield.setX(y1);
+                Shield.setY(x1);
             }
         }
     }
@@ -249,9 +259,9 @@ public class Game {
         int nbrJacks = 0;
         Jeu.Difficulty difficulty = game.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbrJacks = 2;
-            case MEDIUM -> nbrJacks = 3;
-            case HARD -> nbrJacks = 4;
+            case EASY -> nbrJacks = 6;
+            case MEDIUM -> nbrJacks = 9;
+            case HARD -> nbrJacks = 12;
         };
         // Création des mobs
         ArrayList<Jack> Jacks = new ArrayList<>();
@@ -264,6 +274,8 @@ public class Game {
                 int y1 = random.nextInt(0, 26);
                 grille.getCase(x1, y1).getItems().add(Jack);
                 Jacks.add(Jack);
+                Jack.setX(y1);
+                Jack.setY(x1);
             }
         }
     }
