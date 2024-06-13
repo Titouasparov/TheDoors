@@ -61,10 +61,10 @@ public class Jeu {
     }
     public void setLevel(int level){
         if (level >=0 && level <= 3){
+            this.level = level;
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
-            this.level = level;
         }
     }
     public ArrayList<Grille> getGrilles() {
@@ -87,5 +87,22 @@ public class Jeu {
 
     public void addLevelListener(LevelListener listener) {
         levelListeners.add(listener);
+    }
+
+    public void goToNextLevel() {
+        getPlayer().resetPosition();
+        getPlayer().removePositionListeners();
+        getPlayer().removeInvicibilityListeners();
+        for (Mob mob : getMobs()) {
+            mob.removePositionListeners();
+        }
+        for (Grille grille : getGrilles()) {
+            for (int i = 0; i < grille.getNbLignes(); i++) {
+                for (int j = 0; j < grille.getNbColonnes(); j++) {
+                    Case c = grille.getGrille().get(i).get(j);
+                    c.removeItemListeners();
+                }
+            }
+        }
     }
 }

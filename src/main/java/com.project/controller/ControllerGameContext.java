@@ -2,7 +2,6 @@ package com.project.controller;
 
 import com.project.Game;
 import com.project.Main;
-import com.project.model.Case;
 import com.project.model.Jeu;
 import com.project.view.ViewGame;
 import javafx.animation.KeyFrame;
@@ -54,7 +53,16 @@ public class ControllerGameContext {
         initializeView();
     }
 
+    private void updateBoard() {
+        board.getChildren().clear();
+        ControllerGame controllerGame = new ControllerGame(modelJeu);
+        ViewGame viewGame = new ViewGame(controllerGame);
+        controllerGame.setVuew(viewGame);
+        board.getChildren().add(viewGame);
+    }
+
     private void initializeView() {
+        board.getChildren().clear();
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         controllerGame.setVuew(viewGame);
@@ -112,6 +120,10 @@ public class ControllerGameContext {
             } else if (level == 3) {
                 levelLabel.setText("Niveau 3");
             }
+            controllerGame.stopMobs();
+            modelJeu.goToNextLevel();
+            Game.generateMobs(modelJeu);
+            updateBoard();
         });
 
     }
