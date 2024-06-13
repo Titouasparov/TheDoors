@@ -81,8 +81,10 @@ public class Game {
         ArrayList<Grille> grilles = game.getGrilles();
         boolean nord = random1.nextBoolean();
         for (Grille grille : grilles) {
-            Portal portal1 = new Portal("texture/portail_pixel.png", true);
-            Portal portal2 = new Portal("texture/portail_pixel.png", true);
+            Portal portal1 = new Portal( true);
+            Portal portal2 = new Portal(true);
+            portal1.setPortal2(portal2);
+            portal2.setPortal2(portal1);
             if (nord) {
                 int x1 = random1.nextInt(15, 20);
                 int y1 = random1.nextInt(0, 24);
@@ -90,6 +92,10 @@ public class Game {
                 int y2 = random1.nextInt(0, 24);
                 grille.getCase(x1, y1).getItems().add(portal1);
                 grille.getCase(x2, y2).getItems().add(portal2);
+                portal1.setX(y1);
+                portal1.setY(x1);
+                portal2.setX(y2);
+                portal2.setY(x2);
             } else {
                 int x1 = random1.nextInt(0, 19);
                 int y1 = random1.nextInt(0, 5);
@@ -97,8 +103,12 @@ public class Game {
                 int y2 = random1.nextInt(21, 26);
                 grille.getCase(x1, y1).getItems().add(portal1);
                 grille.getCase(x2, y2).getItems().add(portal2);
-
+                portal1.setX(y1);
+                portal1.setY(x1);
+                portal2.setX(y2);
+                portal2.setY(x2);
             }
+
         }
     }
 

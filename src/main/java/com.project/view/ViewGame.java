@@ -133,8 +133,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
     @Override
     public void itemTriggered(ItemEvent e) {
         System.out.println("Item triggered");
-        Object o = e.getSource();
-        Case c = (Case) o;
+        Case c = (Case) e.getSource();
         drawItems(c);
     }
 

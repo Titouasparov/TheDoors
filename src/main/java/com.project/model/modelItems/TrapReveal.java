@@ -1,13 +1,14 @@
 package com.project.model.modelItems;
 
 import com.project.model.Item;
+import com.project.model.Jeu;
 
 public class TrapReveal extends Item {
     public TrapReveal( Boolean isVisible) {
         super("lunnette.png", isVisible);
     }
     @Override
-    public void trigger() {
+    public void trigger(Jeu game) {
 
     }
 
