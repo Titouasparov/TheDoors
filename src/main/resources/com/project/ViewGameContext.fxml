@@ -33,7 +33,7 @@
                                 <Glow level="0.73" />
                             </effect>
                         </Label>
-                        <Label id="LabelNiveau" prefHeight="75.0" prefWidth="103.0" text="Niveau 1" textFill="#6ec1eb">
+                        <Label id="LabelNiveau" fx:id="levelLabel" prefHeight="75.0" prefWidth="103.0" text="Niveau 1" textFill="#6ec1eb">
                             <HBox.margin>
                                 <Insets left="255.0" />
                             </HBox.margin>

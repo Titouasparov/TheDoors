@@ -4,7 +4,6 @@ import com.project.model.*;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.util.Duration;
 
 public class ControllerMob {
@@ -39,7 +38,7 @@ public class ControllerMob {
             int newx = mob.getX();
             int newy = mob.getY();
             if (isPlayer(newx, newy)) {
-                modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth() - 1);
+                modelJeu.getPlayer().retirerVie();
             }
         }
     }

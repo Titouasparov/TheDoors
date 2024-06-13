@@ -1,6 +1,5 @@
 package com.project.controller;
 
-import com.project.Game;
 import com.project.Main;
 import com.project.model.Jeu;
 import javafx.fxml.FXML;
@@ -8,7 +7,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -45,7 +43,7 @@ public class ControllerEnd {
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
-                modelJeu.getPlayer().setHealth(3);
+                modelJeu.getPlayer().setVie(3);
                 createGrille(modelJeu);
                 createPortes(modelJeu);
                 createPortails(modelJeu);

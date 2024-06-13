@@ -5,11 +5,12 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
+import java.util.ArrayList;
+
 public class Player extends Entity {
     private String skinHat;
-    private HealthListener healthListener;
-    private InvicibilityListener invicibilityListener;
-    private PositionListener positionListener;
+    private ArrayList<HealthListener> healthListeners;
+    private ArrayList<InvicibilityListener> invicibilityListeners;
     private boolean invincible = false;
 
     public void setSkinHat(String skinHat) {
@@ -18,32 +19,55 @@ public class Player extends Entity {
 
     public Player(int x, int y, int health, String skinBody) {
         super(x,y, health, skinBody);
+        this.invicibilityListeners = new ArrayList<>();
+        this.healthListeners = new ArrayList<>();
     }
 
     public String getSkinHat() {
         return skinHat;
     }
 
-    public void setHealth(int newHealth) {
-        if (newHealth <= 3 && newHealth >= 0 && !invincible) {
+    public void retirerVie() {
+        if(!invincible && this.health > 0) {
             int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
-            this.health = newHealth; // Mise à jour de la santé avec la nouvelle valeur
-            if (healthListener != null) {
-                healthListener.healthChanged(new HealthEvent(this, oldHealth, newHealth)); // Notification du changement de santé avec l'ancienne et la nouvelle valeur
+            this.health--; // Mise à jour de la santé avec la nouvelle valeur
+            for (HealthListener listener : healthListeners) {
+                listener.healthChanged(new HealthEvent(this, oldHealth, this.health)); // Informer les auditeurs que la santé a changé
+            }
+        }
+    }
+
+    public void ajouterVie() {
+        if (this.health < 3) {
+            int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
+            this.health++; // Mise à jour de la santé avec la nouvelle valeur
+            for (HealthListener listener : healthListeners) {
+                listener.healthChanged(new HealthEvent(this, oldHealth, this.health)); // Informer les auditeurs que la santé a changé
+            }
+        }
+    }
+
+    public void setVie(int health) {
+        int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
+        this.health = health; // Mise à jour de la santé avec la nouvelle valeur
+        if (health>= 0 && health <= 3) {
+            this.health = health;
+            for (HealthListener listener : healthListeners) {
+                listener.healthChanged(new HealthEvent(this, oldHealth, this.health)); // Informer les auditeurs que la santé a changé
             }
         }
     }
 
     public void addHealthListener(HealthListener healthListener) {
-        this.healthListener = healthListener;
+        this.healthListeners.add(healthListener);
     }
 
     public void setInvincibilite(int seconds) {
         this.invincible = true;
 
         // Informer les auditeurs que l'invincibilité a changé
-        if (invicibilityListener != null) {
-            invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, true));
+        for (InvicibilityListener listener : invicibilityListeners) {
+            listener.invicibilityChanged(new InvicibilityEvent(this, true));
         }
 
         // Créer une Timeline pour gérer la durée de l'invincibilité
@@ -51,8 +75,8 @@ public class Player extends Entity {
             this.invincible = false;
 
             // Informer les auditeurs que l'invincibilité a changé
-            if (invicibilityListener != null) {
-                invicibilityListener.invicibilityChanged(new InvicibilityEvent(this, false));
+            for (InvicibilityListener listener : invicibilityListeners) {
+                listener.invicibilityChanged(new InvicibilityEvent(this, false));
             }
         }));
 
@@ -61,7 +85,7 @@ public class Player extends Entity {
     }
 
     public void setInvicibilityListener(InvicibilityListener invicibilityListener) {
-        this.invicibilityListener = invicibilityListener;
+        this.invicibilityListeners.add(invicibilityListener);
     }
 
 

@@ -3,18 +3,21 @@ package com.project.model;
 import com.project.event.PositionEvent;
 import com.project.event.PositionListener;
 
+import java.util.ArrayList;
+
 public abstract class Entity {
     int x;
     int y;
     int health;
     String skinBody;
-    private PositionListener positionListener;
+    private ArrayList<PositionListener> positionListeners;
 
     public Entity(int x,int y, int health, String skinBody) {
         this.x = x;
         this.y = y;
         this.health = health;
         this.skinBody = skinBody;
+        this.positionListeners = new ArrayList<>();
     }
 
     public enum Direction {
@@ -56,8 +59,8 @@ public abstract class Entity {
 
     public void setX(int x) {
         this.x = x;
-        if (positionListener != null){
-            positionListener.positionChanged(new PositionEvent(this, x, y));
+        for (PositionListener listener : positionListeners) {
+            listener.positionChanged(new PositionEvent(this, x, y));
         }
     }
 
@@ -66,8 +69,8 @@ public abstract class Entity {
     }
     public void setY(int y) {
         this.y = y;
-        if (positionListener != null){
-            positionListener.positionChanged(new PositionEvent(this, x, y));
+        for (PositionListener listener : positionListeners) {
+            listener.positionChanged(new PositionEvent(this, x, y));
         }
     }
 
@@ -76,7 +79,7 @@ public abstract class Entity {
     }
 
     public void setPositionListener(PositionListener listener) {
-        this.positionListener = listener;
+        this.positionListeners.add(listener);
     }
 
 }

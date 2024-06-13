@@ -1,5 +1,4 @@
 package com.project.controller;
-import com.project.Game;
 import com.project.model.*;
 import javafx.scene.input.KeyCode;
 
@@ -56,7 +55,7 @@ public class ControllerGame {
         }
 
         if (isMob(nextX, nextY)) {
-            modelJeu.getPlayer().setHealth(modelJeu.getPlayer().getHealth()-1);
+            modelJeu.getPlayer().retirerVie();
         }
 
         if (code == KeyCode.UP && !casePlayer.isWallN()) {

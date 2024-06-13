@@ -34,6 +34,8 @@ public class ControllerGameContext {
     private AnchorPane board;
     @FXML
     Label timer;
+    @FXML
+    Label levelLabel;
     private Timeline timeline;
     private int timeSeconds = 0;
 
@@ -91,6 +93,17 @@ public class ControllerGameContext {
                     case 2 -> afficherVie2();
                     case 3 -> afficherVie3();
                 }
+            }
+        });
+
+        modelJeu.addLevelListener(levelEvent -> {
+            int level = levelEvent.getNew_level();
+            if (level == 1) {
+                levelLabel.setText("Niveau 1");
+            } else if (level == 2) {
+                levelLabel.setText("Niveau 2");
+            } else if (level == 3) {
+                levelLabel.setText("Niveau 3");
             }
         });
 

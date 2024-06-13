@@ -1,5 +1,8 @@
 package com.project.model;
 
+import com.project.event.LevelEvent;
+import com.project.event.LevelListener;
+
 import java.util.ArrayList;
 
 public class Jeu {
@@ -9,6 +12,7 @@ public class Jeu {
     private int secondsElapsed;
     private int level;
     private Difficulty difficulty;
+    private ArrayList<LevelListener> levelListeners;
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -35,6 +39,7 @@ public class Jeu {
         this.secondsElapsed = 0;
         this.level = 1;
         this.difficulty = Difficulty.EASY;
+        this.levelListeners = new ArrayList<>();
     }
 
     public void updateTimer() {
@@ -54,7 +59,14 @@ public class Jeu {
     public void setGrilles(ArrayList<Grille> grilles) {
         this.grilles = grilles;
     }
-
+    public void setLevel(int level){
+        if (level >=0 && level <= 3){
+            for (LevelListener listener : levelListeners) {
+                listener.levelChanged(new LevelEvent(this, this.level, level));
+            }
+            this.level = level;
+        }
+    }
     public ArrayList<Grille> getGrilles() {
         return grilles;
     }
@@ -71,5 +83,9 @@ public class Jeu {
     }
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
+    }
+
+    public void addLevelListener(LevelListener listener) {
+        levelListeners.add(listener);
     }
 }
