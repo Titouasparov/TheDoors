@@ -104,10 +104,11 @@ public class ControllerGame {
                 item.trigger(modelJeu);
                 itemsToRemove.add(item);
             }
-            for (Item item : itemsToRemove) {
+            /*for (Item item : itemsToRemove) {
                 if (!(item instanceof Portal)) {
-                    c.removeItems(itemsToRemove);                }
-            };
+                    c.removeItems(itemsToRemove);
+                }
+            }*/
         }
     }
 }
