@@ -2,7 +2,7 @@ package com.project.model.modelItems;
 
 import com.project.model.Item;
 
-public class Key extends Item {
+public abstract class Key extends Item {
     public Key(String texture, Boolean isVisible) {
         super(texture, isVisible);
     }

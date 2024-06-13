@@ -1,4 +1,5 @@
 package com.project.controller;
+import com.project.Game;
 import com.project.model.*;
 import javafx.scene.input.KeyCode;
 

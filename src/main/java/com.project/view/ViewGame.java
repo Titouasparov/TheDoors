@@ -4,6 +4,7 @@ import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
 import com.project.model.Case;
 import com.project.model.Grille;
+import com.project.model.Item;
 import com.project.model.Mob;
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
@@ -62,12 +63,8 @@ public class ViewGame extends AnchorPane {
                     drawWall(x + caseSize, y, x + caseSize, y + caseSize); // East wall
                 }
                 for (int k = 0; k < c.getItems().size(); k++) {
-                    ImageView item = new ImageView(new Image("file:src/main/resources/" + c.getItems().get(k).getTexture()));
-                    item.setX(j* caseSize);
-                    item.setY(i* caseSize);
-                    item.setFitWidth(caseSize);
-                    item.setFitHeight(caseSize);
-                    getChildren().add(item);
+                    Item item = c.getItems().get(k);
+                    drawItem(item,j, i);
                 }
             }
         }
@@ -91,13 +88,13 @@ public class ViewGame extends AnchorPane {
         getChildren().add(line);
     }
 
-    private void drawItem(double x, double y) {
-        ImageView item = new ImageView(new Image("file:src/main/resources/item.png"));
-        item.setFitWidth(grille.getCaseSize());
-        item.setFitHeight(grille.getCaseSize());
-        item.setX(x * grille.getCaseSize());
-        item.setY(y * grille.getCaseSize());
-        getChildren().add(item);
+    private void drawItem(Item item, double x, double y) {
+        ImageView itemImage = new ImageView(new Image("file:src/main/resources/" + item.getTexture()));   ;
+        itemImage.setFitWidth(grille.getCaseSize());
+        itemImage.setFitHeight(grille.getCaseSize());
+        itemImage.setX(x * grille.getCaseSize());
+        itemImage.setY(y * grille.getCaseSize());
+        getChildren().add(itemImage);
     }
 
     private void drawPlayer(double x, double y) {

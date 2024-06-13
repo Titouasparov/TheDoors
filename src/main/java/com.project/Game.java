@@ -1,12 +1,8 @@
 package com.project;
 
 import com.project.event.HealthListener;
-import com.project.model.Grille;
-import com.project.model.Jeu;
-import com.project.model.Mob;
-import com.project.model.Player;
-import com.project.model.modelItems.Door;
-import com.project.model.modelItems.Portal;
+import com.project.model.*;
+import com.project.model.modelItems.*;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -32,9 +28,9 @@ public class Game {
         // Création des portes
         Random random = new Random();
         for (Grille grille : grilles) {
-            Door door1 = new Door("texture/porte_bleue_1.png",true);
-            Door door2 = new Door("texture/porte_rouge.png",true);
-            Door door3 = new Door("texture/porte_violette_1.png",true);
+            DoorBlue door1 = new DoorBlue(true);
+            DoorPurple door2 = new DoorPurple(true);
+            DoorRed door3 = new DoorRed(true);
             int x1 = random.nextInt(15,19);
             int y1 = random.nextInt(0,5);
             int x2 = random.nextInt(15,19);
@@ -69,8 +65,19 @@ public class Game {
                 grille.getCase(x2, y2).getItems().add(portal2);
 
             }
+        }
 
-
+        // Création des clés
+        for (Grille grille : grilles) {
+            Key key = null;
+            switch (random.nextInt(3)) {
+                case 0 -> key = new KeyBlue(true);
+                case 1 -> key = new KeyPurple(true);
+                case 2 -> key = new KeyRed(true);
+            }
+            int x = random.nextInt();
+            int y = random.nextInt(26);
+            grille.getCase(x, y).getItems().add(key);
         }
         Jeu game = new Jeu(grilles, player);
         return game;
