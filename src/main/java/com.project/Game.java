@@ -12,62 +12,12 @@ public class Game {
     
 
     public static Jeu makeGame() {
-        //Création des grilles
-        Grille niv1 = new Grille(20, 26,35);
-        Grille niv2 = new Grille(20, 26,35);
-        Grille niv3 = new Grille(20, 26,35);
-        ArrayList<Grille> grilles = new ArrayList<>();
-        grilles.add(niv1);
-        grilles.add(niv2);
-        grilles.add(niv3);
-
-        // Création du joueur
-        Player player = new Player(0,0, 3,"texture/shrek.png" );
-
-
-        // Création des portes
-        Random random = new Random();
-        for (Grille grille : grilles) {
-            DoorBlue door1 = new DoorBlue(true);
-            DoorPurple door2 = new DoorPurple(true);
-            DoorRed door3 = new DoorRed(true);
-            int x1 = random.nextInt(15,19);
-            int y1 = random.nextInt(0,5);
-            int x2 = random.nextInt(15,19);
-            int y2 = random.nextInt(20,26);
-            int x3 = random.nextInt(0,4);
-            int y3 = random.nextInt(20,26);
-            grille.getCase(x1,y1).getItems().add(door1);
-            grille.getCase(x2,y2).getItems().add(door2);
-            grille.getCase(x3,y3).getItems().add(door3);
-        }
-
-        // Création des portails
-        Random random1 = new Random();
-        boolean nord = random1.nextBoolean();
-        for (Grille grille : grilles) {
-            Portal portal1 = new Portal("texture/portail_pixel.png",true);
-            Portal portal2 = new Portal("texture/portail_pixel.png",true);
-            if (nord){
-                int x1 = random1.nextInt(15,20);
-                int y1 = random1.nextInt(0,24);
-                int x2 = random1.nextInt(0,5);
-                int y2 = random1.nextInt(0,24);
-                grille.getCase(x1, y1).getItems().add(portal1);
-                grille.getCase(x2, y2).getItems().add(portal2);
-            }
-            else {
-                int x1 = random1.nextInt(0, 19);
-                int y1 = random1.nextInt(0, 5);
-                int x2 = random1.nextInt(0, 19);
-                int y2 = random1.nextInt(21, 26);
-                grille.getCase(x1, y1).getItems().add(portal1);
-                grille.getCase(x2, y2).getItems().add(portal2);
-
-            }
-        }
-
-        // Création des clés
+        Jeu game = new Jeu();
+        createGrille(game);
+        createPlayer(game);
+        createPortes(game);
+        createPortails(game);
+        /*// Création des clés
         for (Grille grille : grilles) {
             Key key = null;
             switch (random.nextInt(3)) {
@@ -78,11 +28,73 @@ public class Game {
             int x = random.nextInt();
             int y = random.nextInt(26);
             grille.getCase(x, y).getItems().add(key);
-        }
-        Jeu game = new Jeu(grilles, player);
+        }*/
+
         return game;
     }
 
+    public static void createGrille(Jeu game) {
+        //Création des grilles
+        Grille niv1 = new Grille(20, 26, 35);
+        Grille niv2 = new Grille(20, 26, 35);
+        Grille niv3 = new Grille(20, 26, 35);
+        ArrayList<Grille> grilles = new ArrayList<>();
+        grilles.add(niv1);
+        grilles.add(niv2);
+        grilles.add(niv3);
+        game.setGrilles(grilles);
+    }
+    public static void createPlayer(Jeu game) {
+        // Création du joueur
+
+        Player player = new Player(0, 0, 3, "texture/shrek.png");
+        game.setPlayer(player);
+    }
+    public static void createPortes(Jeu game) {
+        // Création des portes
+        Random random = new Random();
+        ArrayList<Grille> grilles = game.getGrilles();
+        for (Grille grille : grilles) {
+            DoorBlue door1 = new DoorBlue(true);
+            DoorPurple door2 = new DoorPurple(true);
+            DoorRed door3 = new DoorRed(true);
+            int x1 = random.nextInt(15, 19);
+            int y1 = random.nextInt(0, 5);
+            int x2 = random.nextInt(15, 19);
+            int y2 = random.nextInt(20, 26);
+            int x3 = random.nextInt(0, 4);
+            int y3 = random.nextInt(20, 26);
+            grille.getCase(x1, y1).getItems().add(door1);
+            grille.getCase(x2, y2).getItems().add(door2);
+            grille.getCase(x3, y3).getItems().add(door3);
+        }
+    }
+    public static void createPortails(Jeu game) {
+        // Création des portails
+        Random random1 = new Random();
+        ArrayList<Grille> grilles = game.getGrilles();
+        boolean nord = random1.nextBoolean();
+        for (Grille grille : grilles) {
+            Portal portal1 = new Portal("texture/portail_pixel.png", true);
+            Portal portal2 = new Portal("texture/portail_pixel.png", true);
+            if (nord) {
+                int x1 = random1.nextInt(15, 20);
+                int y1 = random1.nextInt(0, 24);
+                int x2 = random1.nextInt(0, 5);
+                int y2 = random1.nextInt(0, 24);
+                grille.getCase(x1, y1).getItems().add(portal1);
+                grille.getCase(x2, y2).getItems().add(portal2);
+            } else {
+                int x1 = random1.nextInt(0, 19);
+                int y1 = random1.nextInt(0, 5);
+                int x2 = random1.nextInt(0, 19);
+                int y2 = random1.nextInt(21, 26);
+                grille.getCase(x1, y1).getItems().add(portal1);
+                grille.getCase(x2, y2).getItems().add(portal2);
+
+            }
+        }
+    }
 
     public static void generateMobs(Jeu game){
         int nbMobs = 0;

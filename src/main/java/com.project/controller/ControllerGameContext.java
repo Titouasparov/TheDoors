@@ -1,19 +1,24 @@
 package com.project.controller;
 
 import com.project.Game;
+import com.project.Main;
 import com.project.model.Case;
 import com.project.model.Jeu;
 import com.project.view.ViewGame;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.File;
+import java.io.IOException;
 
 public class ControllerGameContext {
 
@@ -65,7 +70,19 @@ public class ControllerGameContext {
                 switch (healthEvent.getNew_health()) {
                     case 2 -> retirerVie1();
                     case 1 -> retirerVie2();
-                    case 0 -> retirerVie3();
+                    case 0 -> {retirerVie3();
+                        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
+                        try {
+                            Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
+                            ControllerEnd controllerEnd = fxmlLoader.getController();
+                            controllerEnd.setModelJeu(modelJeu);
+                            Stage stage = (Stage) board.getScene().getWindow();
+                            stage.setScene(scene);
+
+                        } catch (IOException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                    }
                 }
                 modelJeu.getPlayer().setInvincibilite(3);
             } else if (healthEvent.getOld_health() < healthEvent.getNew_health()) {

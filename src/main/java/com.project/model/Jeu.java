@@ -30,6 +30,12 @@ public class Jeu {
         this.level = 1;
         this.difficulty = Difficulty.EASY;
     }
+    public Jeu() {
+        this.mobs = new ArrayList<>();
+        this.secondsElapsed = 0;
+        this.level = 1;
+        this.difficulty = Difficulty.EASY;
+    }
 
     public void updateTimer() {
         secondsElapsed++;
@@ -43,6 +49,10 @@ public class Jeu {
 
     public int getLevel(){
         return level;
+    }
+
+    public void setGrilles(ArrayList<Grille> grilles) {
+        this.grilles = grilles;
     }
 
     public ArrayList<Grille> getGrilles() {
