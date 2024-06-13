@@ -33,6 +33,8 @@ public class ControllerGameContext {
     @FXML
     private AnchorPane board;
     @FXML
+    private ImageView imageKey;
+    @FXML
     Label timer;
     @FXML
     Label levelLabel;
@@ -42,6 +44,9 @@ public class ControllerGameContext {
     @FXML
     public void initialize() {
         startTimer();
+        String imagePath = "src\\main\\resources\\texture\\cle-rouge.png";
+        Image image = new Image(new File(imagePath).toURI().toString());
+        imageKey.setImage(image);
     }
 
     public void setModel (Jeu modelJeu){
