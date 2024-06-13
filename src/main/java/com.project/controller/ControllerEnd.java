@@ -11,8 +11,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-import static com.project.Game.*;
-
 
 public class ControllerEnd {
     @FXML
@@ -42,8 +40,8 @@ public class ControllerEnd {
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
+                modelJeu.reset();
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
-                resetGame(modelJeu);
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
                 controllerGameContext.setModel(modelJeu);
             } catch (IOException ex) {
@@ -55,8 +53,8 @@ public class ControllerEnd {
         buttonMenu.setOnAction(e -> {
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
-            resetGame(modelJeu);
             try {
+                modelJeu.reset();
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerMenu controllerMenu = fxmlLoader.getController();
                 controllerMenu.setModel(modelJeu);
