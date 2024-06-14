@@ -137,6 +137,9 @@ public class Jeu {
             this.createPlayer();
         }
     }
+    public boolean isPositionFree(Grille grille, int x, int y) {
+        return grille.getCase(x, y).getItems().isEmpty();
+    }
 
     public void createGrille( ) {
         //Création des grilles
@@ -158,61 +161,82 @@ public class Jeu {
     }
 
     public void createPortes() {
-        // Création des portes
         Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
+
         for (Grille grille : grilles) {
             DoorBlue door1 = new DoorBlue(true);
             DoorPurple door2 = new DoorPurple(true);
             DoorRed door3 = new DoorRed(true);
-            int x1 = random.nextInt(15, 19);
-            int y1 = random.nextInt(0, 5);
-            int x2 = random.nextInt(15, 19);
-            int y2 = random.nextInt(20, 26);
-            int x3 = random.nextInt(0, 4);
-            int y3 = random.nextInt(20, 26);
+
+            int x1, y1, x2, y2, x3, y3;
+
+            do {
+                x1 = random.nextInt(15, 18);; // Range 15 to 18
+                y1 = random.nextInt(0, 5); // Range 0 to 5
+            } while (!isPositionFree(grille, x1, y1));
+
+            do {
+                x2 = random.nextInt(15, 18);; // Range 15 to 18
+                y2 = random.nextInt(20, 25);; // Range 20 to 26
+            } while (!isPositionFree(grille, x2, y2));
+
+            do {
+                x3 = random.nextInt(0, 4); // Range 0 to 4
+                y3 = random.nextInt(20, 25); // Range 20 to 26
+            } while (!isPositionFree(grille, x3, y3));
+
             grille.getCase(x1, y1).getItems().add(door1);
             grille.getCase(x2, y2).getItems().add(door2);
             grille.getCase(x3, y3).getItems().add(door3);
         }
     }
 
+
     public void createPortails() {
-        // Création des portails
-        Random random1 = new Random();
+        Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
-        boolean nord = random1.nextBoolean();
+        boolean nord = random.nextBoolean();
+
         for (Grille grille : grilles) {
             Portal portal1 = new Portal(true);
             Portal portal2 = new Portal(true);
             portal1.setPortal2(portal2);
             portal2.setPortal2(portal1);
+
+            int x1, y1, x2, y2;
+
             if (nord) {
-                int x1 = random1.nextInt(15, 20);
-                int y1 = random1.nextInt(0, 24);
-                int x2 = random1.nextInt(0, 5);
-                int y2 = random1.nextInt(0, 24);
-                grille.getCase(x1, y1).getItems().add(portal1);
-                grille.getCase(x2, y2).getItems().add(portal2);
-                portal1.setX(y1);
-                portal1.setY(x1);
-                portal2.setX(y2);
-                portal2.setY(x2);
+                do {
+                    x1 = random.nextInt(15, 18); // Range 15 to 19
+                    y1 = random.nextInt(25); // Range 0 to 24
+                } while (!isPositionFree(grille, x1, y1));
+
+                do {
+                    x2 = random.nextInt(5); // Range 0 to 4
+                    y2 = random.nextInt(25); // Range 0 to 24
+                } while (!isPositionFree(grille, x2, y2));
             } else {
-                int x1 = random1.nextInt(0, 19);
-                int y1 = random1.nextInt(0, 5);
-                int x2 = random1.nextInt(0, 19);
-                int y2 = random1.nextInt(21, 26);
-                grille.getCase(x1, y1).getItems().add(portal1);
-                grille.getCase(x2, y2).getItems().add(portal2);
-                portal1.setX(y1);
-                portal1.setY(x1);
-                portal2.setX(y2);
-                portal2.setY(x2);
+                do {
+                    x1 = random.nextInt(20); // Range 0 to 19
+                    y1 = random.nextInt(6); // Range 0 to 5
+                } while (!isPositionFree(grille, x1, y1));
+
+                do {
+                    x2 = random.nextInt(20); // Range 0 to 19
+                    y2 = random.nextInt(6) + 21; // Range 21 to 26
+                } while (!isPositionFree(grille, x2, y2));
             }
 
+            grille.getCase(x1, y1).getItems().add(portal1);
+            grille.getCase(x2, y2).getItems().add(portal2);
+            portal1.setX(y1);
+            portal1.setY(x1);
+            portal2.setX(y2);
+            portal2.setY(x2);
         }
     }
+
 
     public  void generateMobs() {
         int nbMobs = 0;
@@ -241,52 +265,57 @@ public class Jeu {
         this.setMobs(mobs);
     }
 
-    public  void createKey() {
-        // Création de lma clé
+    public void createKey() {
         Random random = new Random();
         int randomNumber = random.nextInt(3); // Génère un nombre entre 0 et 2 (inclus)
-
         ArrayList<Grille> grilles = this.getGrilles();
+
         for (Grille grille : grilles) {
+            int x1, y1;
+            do {
+                x1 = random.nextInt(20); // Range 0 to 19
+                y1 = random.nextInt(26); // Range 0 to 26
+            } while (!isPositionFree(grille, x1, y1));
+
             switch (randomNumber) {
                 case 0 -> {
                     KeyBlue keyBlue = new KeyBlue(true);
-                    int x1 = random.nextInt(0, 19);
-                    int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyBlue);
                 }
                 case 1 -> {
                     KeyRed keyRed = new KeyRed(true);
-                    int x1 = random.nextInt(0, 19);
-                    int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyRed);
                 }
                 case 2 -> {
                     KeyPurple keyPurple = new KeyPurple(true);
-                    int x1 = random.nextInt(0, 19);
-                    int y1 = random.nextInt(0, 26);
                     grille.getCase(x1, y1).getItems().add(keyPurple);
                 }
             }
         }
     }
 
-    public  void createLife() {
-        // Création de la vie
+
+    public void createLife() {
         Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
-        for (Grille grille : grilles) {
-            Life Vie = new Life(true);
-            int x1 = random.nextInt(0, 19);
-            int y1 = random.nextInt(0, 26);
-            grille.getCase(x1, y1).getItems().add(Vie);
-            Vie.setX(y1);
-            Vie.setY(x1);
 
+        for (Grille grille : grilles) {
+            Life vie = new Life(true);
+            int x1, y1;
+
+            do {
+                x1 = random.nextInt(20); // Range 0 to 19
+                y1 = random.nextInt(26); // Range 0 to 26
+            } while (!isPositionFree(grille, x1, y1));
+
+            grille.getCase(x1, y1).getItems().add(vie);
+            vie.setX(y1);
+            vie.setY(x1);
         }
     }
 
-    public  void createGlue() {
+
+    public void createGlue() {
         int nbGlues = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
@@ -294,25 +323,32 @@ public class Jeu {
             case MEDIUM -> nbGlues = 9;
             case HARD -> nbGlues = 12;
         }
-        ;
-        // Création des mobs
-        ArrayList<Glue> Glues = new ArrayList<>();
+
+        ArrayList<Glue> glues = new ArrayList<>();
         ArrayList<Grille> grilles = this.getGrilles();
+        Random random = new Random();
+
         for (int i = 0; i < nbGlues; i++) {
             for (Grille grille : grilles) {
                 Glue glue = new Glue(true);
-                Random random = new Random();
-                int x1 = random.nextInt(0, 19);
-                int y1 = random.nextInt(0, 26);
+                int x1, y1;
+
+                do {
+                    x1 = random.nextInt(20); // Range 0 to 19
+                    y1 = random.nextInt(26); // Range 0 to 26
+                } while (!isPositionFree(grille, x1, y1));
+
                 grille.getCase(x1, y1).getItems().add(glue);
-                Glues.add(glue);
+                glues.add(glue);
                 glue.setX(y1);
                 glue.setY(x1);
             }
         }
     }
 
-    public  void createlunnette() {
+
+
+    public void createlunnette() {
         int nblunnettes = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
@@ -320,16 +356,21 @@ public class Jeu {
             case MEDIUM -> nblunnettes = 4;
             case HARD -> nblunnettes = 2;
         }
-        ;
-        // Création des mobs
+
         ArrayList<TrapReveal> lunnettes = new ArrayList<>();
         ArrayList<Grille> grilles = this.getGrilles();
+        Random random = new Random();
+
         for (int i = 0; i < nblunnettes; i++) {
             for (Grille grille : grilles) {
                 TrapReveal lunnette = new TrapReveal(true);
-                Random random = new Random();
-                int x1 = random.nextInt(0, 19);
-                int y1 = random.nextInt(0, 26);
+                int x1, y1;
+
+                do {
+                    x1 = random.nextInt(20); // Range 0 to 19
+                    y1 = random.nextInt(26); // Range 0 to 26
+                } while (!isPositionFree(grille, x1, y1));
+
                 grille.getCase(x1, y1).getItems().add(lunnette);
                 lunnettes.add(lunnette);
                 lunnette.setX(y1);
@@ -337,6 +378,7 @@ public class Jeu {
             }
         }
     }
+
 
     public void createShield() {
         int nbshields = 0;
@@ -346,23 +388,29 @@ public class Jeu {
             case MEDIUM -> nbshields = 4;
             case HARD -> nbshields = 2;
         }
-        ;
-        // Création des mobs
-        ArrayList<Shield> Shields = new ArrayList<>();
+
+        ArrayList<Shield> shields = new ArrayList<>();
         ArrayList<Grille> grilles = this.getGrilles();
+        Random random = new Random();
+
         for (int i = 0; i < nbshields; i++) {
             for (Grille grille : grilles) {
-                Shield Shield = new Shield(true);
-                Random random = new Random();
-                int x1 = random.nextInt(0, 19);
-                int y1 = random.nextInt(0, 26);
-                grille.getCase(x1, y1).getItems().add(Shield);
-                Shields.add(Shield);
-                Shield.setX(y1);
-                Shield.setY(x1);
+                Shield shield = new Shield(true);
+                int x1, y1;
+
+                do {
+                    x1 = random.nextInt(20); // Range 0 to 19
+                    y1 = random.nextInt(26); // Range 0 to 26
+                } while (!isPositionFree(grille, x1, y1));
+
+                grille.getCase(x1, y1).getItems().add(shield);
+                shields.add(shield);
+                shield.setX(y1);
+                shield.setY(x1);
             }
         }
     }
+
 
     public void createJack() {
         int nbrJacks = 0;
@@ -372,21 +420,27 @@ public class Jeu {
             case MEDIUM -> nbrJacks = 9;
             case HARD -> nbrJacks = 12;
         }
-        ;
-        // Création des mobs
-        ArrayList<Jack> Jacks = new ArrayList<>();
+
+        ArrayList<Jack> jacks = new ArrayList<>();
         ArrayList<Grille> grilles = this.getGrilles();
+        Random random = new Random();
+
         for (int i = 0; i < nbrJacks; i++) {
             for (Grille grille : grilles) {
-                Jack Jack = new Jack(true);
-                Random random = new Random();
-                int x1 = random.nextInt(0, 19);
-                int y1 = random.nextInt(0, 26);
-                grille.getCase(x1, y1).getItems().add(Jack);
-                Jacks.add(Jack);
-                Jack.setX(y1);
-                Jack.setY(x1);
+                Jack jack = new Jack(true);
+                int x1, y1;
+
+                do {
+                    x1 = random.nextInt(20); // Range 0 to 19
+                    y1 = random.nextInt(26); // Range 0 to 26
+                } while (!isPositionFree(grille, x1, y1));
+
+                grille.getCase(x1, y1).getItems().add(jack);
+                jacks.add(jack);
+                jack.setX(y1);
+                jack.setY(x1);
             }
         }
     }
+
 }
