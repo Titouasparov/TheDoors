@@ -367,8 +367,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(20); // Range 0 to 19
-                    y1 = random.nextInt(26); // Range 0 to 26
+                    x1 = random.nextInt(19); // Range 0 to 19
+                    y1 = random.nextInt(25); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(lunnette);
@@ -399,8 +399,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(20); // Range 0 to 19
-                    y1 = random.nextInt(26); // Range 0 to 26
+                    x1 = random.nextInt(19); // Range 0 to 19
+                    y1 = random.nextInt(25); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(shield);
@@ -431,8 +431,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(20); // Range 0 to 19
-                    y1 = random.nextInt(26); // Range 0 to 26
+                    x1 = random.nextInt(19); // Range 0 to 19
+                    y1 = random.nextInt(25); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(jack);
