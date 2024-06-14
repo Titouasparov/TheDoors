@@ -41,7 +41,9 @@ public class ControllerGame {
         return modelJeu.getMobs();
     }
 
-
+    public ArrayList<Door> getDoors(){
+        return modelJeu.getDoors();
+    }
     public void move(KeyCode code) {
         int x = modelJeu.getPlayer().getX();
         int y = modelJeu.getPlayer().getY();
@@ -143,13 +145,8 @@ public class ControllerGame {
         return (int) y / modelJeu.getGrilles().get(0).getCaseSize();
     }
 
-    public boolean checkKey(int x, int y) {
-        System.out.println("x : " + x + " y : " + y);
-        Case doorCase = findDoorCase(x, y);
-        return doorCase != null;
-    }
 
-    public Case findDoorCase(int x, int y) {
+    public void openDoor(int x, int y) {
         Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
         Key key = (Key) modelJeu.getKey();
 
@@ -165,16 +162,23 @@ public class ControllerGame {
                     ArrayList<Item> items = c.getItems();
 
                     for (Item item : items) {
-                        if ((key instanceof KeyBlue && item instanceof DoorBlue) ||
-                                (key instanceof KeyRed && item instanceof DoorRed) ||
-                                (key instanceof KeyPurple && item instanceof DoorPurple)) {
-                            return c;
+                        if (item instanceof Door && isRightDoor((Door) item, key)) {
+                            Door door = (Door) item;
+                            door.setIsOpen(true);
                         }
                     }
                 }
             }
         }
 
-        return null;
+    }
+
+    private boolean isRightDoor(Door door, Key key) {
+        if ((key instanceof KeyBlue && door instanceof DoorBlue) ||
+                (key instanceof KeyRed && door instanceof DoorRed) ||
+                (key instanceof KeyPurple && door instanceof DoorPurple)) {
+            return true;
+        }
+        return false;
     }
 }

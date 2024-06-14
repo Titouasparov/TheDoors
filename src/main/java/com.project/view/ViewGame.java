@@ -8,6 +8,7 @@ import com.project.model.Case;
 import com.project.model.Grille;
 import com.project.model.Item;
 import com.project.model.Mob;
+import com.project.model.modelItems.Door;
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -107,6 +108,14 @@ public class ViewGame extends AnchorPane implements ItemListener{
             }
         });
 
+        for (Door door : controllerGame.getDoors()) {
+            door.addOpenDoorListener(event -> {
+                Case c = grille.getCase(door.getY(), door.getX());
+                itemsMap.get(c).get(0).setImage(new Image("file:src/main/resources/texture/porte_ouverte.png"));
+                imageKey.setVisible(false);
+            });
+        }
+
 
         //Ajout du drag and drop
         addDragAndDropToImageKey();
@@ -132,6 +141,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         }
         itemsMap.put(c, itemViews);
     }
+
 
     private void removeItem(Case c) {
         List<ViewItem> itemViews = itemsMap.get(c);
@@ -183,14 +193,11 @@ public class ViewGame extends AnchorPane implements ItemListener{
         imageKey.setOnMouseReleased(event -> {
             if (isDraggingKey) {
                 isDraggingKey = false;
-                // Vérifier si l'image est sur la porte
-                if(controllerGame.checkKey(controllerGame.mapXtoCaseX(imageKey.getX()), controllerGame.mapYtoCaseY(imageKey.getY())) == true){
-                    Case c = controllerGame.findDoorCase(controllerGame.mapXtoCaseX(imageKey.getX()), controllerGame.mapYtoCaseY(imageKey.getY()));
-                    System.out.println(itemsMap.get(c));
-                    itemsMap.get(c).get(0).setImage(new Image("file:src/main/resources/texture/porte_ouverte.png"));
-                    imageKey.setX(controllerGame.getXKey());
-                    imageKey.setY(controllerGame.getYKey());
-                }
+                int x = controllerGame.mapXtoCaseX(event.getX());
+                int y = controllerGame.mapYtoCaseY(event.getY());
+                controllerGame.openDoor(x,y);
+                imageKey.setX(controllerGame.getXKey());
+                imageKey.setY(controllerGame.getYKey());
             }
             event.consume();
         });

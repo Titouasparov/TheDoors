@@ -16,6 +16,7 @@ public class Jeu {
     private Difficulty difficulty;
     private ArrayList<LevelListener> levelListeners;
     private ArrayList<Key> keys;
+    private ArrayList<Door> doors;
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -27,6 +28,10 @@ public class Jeu {
 
     public Key getKey() {
         return keys.get(this.level);
+    }
+
+    public ArrayList<Door> getDoors() {
+        return doors;
     }
 
     public enum Difficulty {
@@ -42,6 +47,7 @@ public class Jeu {
         this.difficulty = Difficulty.EASY;
         this.keys = new ArrayList<>();
         this.levelListeners = new ArrayList<>();
+        this.doors = new ArrayList<>();
     }
     public Jeu() {
         this.mobs = new ArrayList<>();
@@ -50,6 +56,7 @@ public class Jeu {
         this.difficulty = Difficulty.EASY;
         this.levelListeners = new ArrayList<>();
         this.keys = new ArrayList<>();
+        this.doors = new ArrayList<>();
     }
 
     public void updateTimer() {
@@ -197,6 +204,10 @@ public class Jeu {
             grille.getCase(x1, y1).getItems().add(door1);
             grille.getCase(x2, y2).getItems().add(door2);
             grille.getCase(x3, y3).getItems().add(door3);
+
+            doors.add(door1);
+            doors.add(door2);
+            doors.add(door3);
         }
     }
 
