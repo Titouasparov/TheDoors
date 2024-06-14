@@ -128,6 +128,7 @@ public class ControllerGameContext {
             controllerGame.stopMobs();
             modelJeu.goToNextLevel();
             modelJeu.generateMobs();
+            modelJeu.generateBoss();
             imageKey.setImage(new Image("file:src/main/resources/"+modelJeu.getKey().getTexture()));
             updateBoard();
         });

@@ -2,6 +2,8 @@ package com.project.view;
 
 import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
+import com.project.controller.ControllerBoss;
+import com.project.controller.ControllerBoss;
 import com.project.event.ItemEvent;
 import com.project.event.ItemListener;
 import com.project.model.Case;
@@ -33,6 +35,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
     private Map<Case, List<ViewItem>> itemsMap;
     private ImageView imageKey;
     private boolean isDraggingKey = false;
+    private ViewBoss boss;
 
 
     public ViewGame(ControllerGame controllerGame) {
@@ -41,6 +44,9 @@ public class ViewGame extends AnchorPane implements ItemListener{
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
+
+        ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
+        this.boss = new ViewBoss(controllerBoss);
         System.out.println("level : " + controllerGame.getLevel());
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
@@ -93,6 +99,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         getChildren().add(player);
         // Initialise les mobs
         initMobs();
+        initBoss();
 
         this.setFocusTraversable(true);
         this.setOnKeyPressed(event -> {
@@ -167,6 +174,21 @@ public class ViewGame extends AnchorPane implements ItemListener{
             mob.setPositionListener(viewMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);
+        }
+    }
+    public void stopBoss(){
+
+        boss.getControllerBoss().stopMovement();
+
+    }
+
+    private void initBoss() {
+        for (Mob mob : controllerGame.getMobs()) {
+            ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
+            ViewBoss viewboss = new ViewBoss(controllerBoss);
+            controllerGame.getModelJeu().getBoss().setPositionListener(viewboss);
+
+            getChildren().add(viewboss);
         }
     }
 

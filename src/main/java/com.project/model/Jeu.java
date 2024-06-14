@@ -3,6 +3,8 @@ package com.project.model;
 import com.project.event.LevelEvent;
 import com.project.event.LevelListener;
 import com.project.model.modelItems.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -17,6 +19,15 @@ public class Jeu {
     private ArrayList<LevelListener> levelListeners;
     private ArrayList<Key> keys;
     private ArrayList<Door> doors;
+    private Boss boss;
+
+    public Boss getBoss() {
+        return boss;
+    }
+
+    public void setBoss(Boss boss) {
+        this.boss = boss;
+    }
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -48,6 +59,7 @@ public class Jeu {
         this.keys = new ArrayList<>();
         this.levelListeners = new ArrayList<>();
         this.doors = new ArrayList<>();
+        this.boss = new Boss(19, 19, 100, "texture/boss.png", 600000000, 3);
     }
     public Jeu() {
         this.mobs = new ArrayList<>();
@@ -57,6 +69,8 @@ public class Jeu {
         this.levelListeners = new ArrayList<>();
         this.keys = new ArrayList<>();
         this.doors = new ArrayList<>();
+        this.boss = new Boss(19, 19, 100, "texture/boss.png", 600000000, 3);
+
     }
 
     public void updateTimer() {
@@ -148,6 +162,7 @@ public class Jeu {
         this.createJack();
         this.createlunnette();
         this.createShield();
+
         if(this.player == null){
             this.createPlayer();
         }
@@ -283,6 +298,10 @@ public class Jeu {
         }
         this.setMobs(mobs);
     }
+    public void generateBoss(){
+        Boss boss = new Boss(19, 19, 100, "texture/boss.png", 300, 3);
+        this.setBoss(boss);
+    }
 
     public void createKey() {
         Random random = new Random();
@@ -292,8 +311,8 @@ public class Jeu {
         for (Grille grille : grilles) {
             int x1, y1;
             do {
-                x1 = random.nextInt(19); // Range 0 to 19
-                y1 = random.nextInt(25); // Range 0 to 26
+                x1 = random.nextInt(15,19); // Range 0 to 19
+                y1 = random.nextInt(20,25); // Range 0 to 26
             } while (!isPositionFree(grille, x1, y1));
 
             switch (randomNumber) {
