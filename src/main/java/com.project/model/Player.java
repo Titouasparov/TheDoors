@@ -11,6 +11,7 @@ public class Player extends Entity {
     private String skinHat;
     private ArrayList<HealthListener> healthListeners;
     private ArrayList<InvicibilityListener> invicibilityListeners;
+    private ArrayList<KeyListener> keyListeners;
     private boolean invincible = false;
     private boolean hasKey;
     private boolean isGlued;
@@ -40,6 +41,7 @@ public class Player extends Entity {
         super(x,y, health, skinBody);
         this.invicibilityListeners = new ArrayList<>();
         this.healthListeners = new ArrayList<>();
+        this.keyListeners = new ArrayList<>();
     }
 
     public String getSkinHat() {
@@ -121,6 +123,9 @@ public class Player extends Entity {
 
     public void setHasKey(boolean hasKey) {
         this.hasKey = hasKey;
+        for (KeyListener listener : keyListeners) {
+            listener.keyChanged(new KeyEvent(this, hasKey));
+        }
     }
 
     public void removeInvicibilityListeners(){
@@ -132,5 +137,13 @@ public class Player extends Entity {
     }
 
     public boolean isGlued() {return isGlued;
+    }
+
+    public void addKeyListener(KeyListener keyListener) {
+        this.keyListeners.add(keyListener);
+    }
+
+    public void removeKeyListeners() {
+        this.keyListeners.clear();
     }
 }

@@ -9,6 +9,8 @@ import com.project.model.Grille;
 import com.project.model.Item;
 import com.project.model.Mob;
 import javafx.geometry.Insets;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
@@ -45,7 +47,18 @@ public class ViewGame extends AnchorPane implements ItemListener{
 
         // Fond noir
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
-
+        //Place la clé
+        // On set up l'image de la clé à ramasser dans le menu a droite
+        ImageView imageKey = new ImageView();
+        imageKey.setImage(new Image("file:src/main/resources/"+controllerGame.getCurrentKey().getTexture()));
+        imageKey.setFitWidth(35);
+        imageKey.setFitHeight(35);
+        imageKey.setX(controllerGame.getXKey());
+        imageKey.setY(controllerGame.getYKey());
+        getChildren().add(imageKey);
+        //Invisible tant que pas ramassée
+        imageKey.setVisible(false);
+        //On set up le niveau
         // Dessine la grille
         for (int i = 0; i < nbLignes; i++) {
             for (int j = 0; j < nbColonnes; j++) {
@@ -82,6 +95,17 @@ public class ViewGame extends AnchorPane implements ItemListener{
             KeyCode code = event.getCode();
             controllerGame.move(code);
         });
+
+        //ajout du listener de la récupération de la clé
+        //Ajout ecouteurs recupération clé
+        controllerGame.getPlayer().addKeyListener(keyEvent -> {
+            if (keyEvent.getHasKey()) {
+                imageKey.setVisible(keyEvent.getHasKey());
+            }
+        });
+
+
+        //Ajout du drag and drop
 
     }
 

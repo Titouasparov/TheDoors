@@ -1,15 +1,11 @@
 package com.project.controller;
 
 import com.project.model.*;
-import com.project.model.modelItems.Key;
-import com.project.model.modelItems.Portal;
 import com.project.view.ViewGame;
-import com.project.view.ViewMob;
 import javafx.scene.input.KeyCode;
 
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
@@ -144,5 +140,18 @@ public class ControllerGame {
 
     public void setVuew(ViewGame viewGame) {
         this.viewGame = viewGame;
+    }
+
+    public Item getCurrentKey() {
+        return modelJeu.getKey();
+    }
+
+    public double getXKey() {
+        int caseSize = modelJeu.getGrilles().get(0).getCaseSize();
+        return modelJeu.getGrilles().get(0).getNbColonnes()*caseSize+20;
+    }
+
+    public double getYKey() {
+        return 10;
     }
 }
