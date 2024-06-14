@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -42,9 +43,7 @@ public class ControllerGameContext {
     @FXML
     public void initialize() {
         startTimer();
-        String imagePath = "src\\main\\resources\\texture\\cle-rouge.png";
-        Image image = new Image(new File(imagePath).toURI().toString());
-        imageKey.setImage(image);
+
     }
 
     public void setModel (Jeu modelJeu){
@@ -61,11 +60,19 @@ public class ControllerGameContext {
     }
 
     private void initializeView() {
+        // On set up l'image de la clé à ramasser dans le menu a droite
+        imageKey.setImage(new Image("file:src/main/resources/"+modelJeu.getKey().getTexture()));
+        //Invisible tant que pas ramassée
+        imageKey.setVisible(false);
+        //On set up le niveau
         board.getChildren().clear();
+        //On crée la vue qui va contenir le labyrinthe, joueurs, mobs et items
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         controllerGame.setVuew(viewGame);
         board.getChildren().add(viewGame);
+
+        //On affiche les vies
         int nbrVies = modelJeu.getPlayer().getHealth();
         switch (nbrVies) {
             case 1 -> afficherVie1();
@@ -80,6 +87,8 @@ public class ControllerGameContext {
             }
         };
 
+        //Ajout des listeners
+        //Ajout ecouteurs changement de vie
         modelJeu.getPlayer().addHealthListener(healthEvent -> {
             if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false){
                 switch (healthEvent.getNew_health()) {
@@ -110,6 +119,7 @@ public class ControllerGameContext {
             }
         });
 
+        //Ajout ecouteurs changement de niveau
         modelJeu.addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
             if (level == 1) {
@@ -122,8 +132,18 @@ public class ControllerGameContext {
             controllerGame.stopMobs();
             modelJeu.goToNextLevel();
             modelJeu.generateMobs();
+            imageKey.setImage(new Image("file:src/main/resources/"+modelJeu.getKey().getTexture()));
             updateBoard();
         });
+
+        //Ajout ecouteurs recupération clé
+        modelJeu.getPlayer().addKeyListener(keyEvent -> {
+            if (keyEvent.getHasKey()) {
+                imageKey.setVisible(keyEvent.getHasKey());
+            }
+        });
+
+        //Ajout du drag and drop
 
     }
 
@@ -181,5 +201,7 @@ public class ControllerGameContext {
     private void retirerVie3(){
         imageVie1.setImage(null);
     }
+
+
 
 }
