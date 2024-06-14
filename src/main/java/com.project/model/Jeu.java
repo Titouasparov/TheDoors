@@ -21,7 +21,7 @@ public class Jeu {
     private ArrayList<Key> keys;
     private ArrayList<ArrayList<Door>> doors;
     private boolean victoire;
-
+    private Boss boss;
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
     }
@@ -60,7 +60,13 @@ public class Jeu {
         this.keys = new ArrayList<>();
         this.levelListeners = new ArrayList<>();
         this.doors = new ArrayList<>();
+        this.boss = new Boss(0, 0, 100, "texture/boss.png", 6000, 3);
     }
+
+    public Boss getBoss() {
+        return boss;
+    }
+
     public Jeu() {
         this.mobs = new ArrayList<>();
         this.secondsElapsed = 0;
@@ -71,6 +77,7 @@ public class Jeu {
         this.doors = new ArrayList<>();
         this.victoire = false;
         this.victoryListeners = new ArrayList<>();
+        this.boss = new Boss(0, 0, 100, "texture/boss.png", 6000, 3);
     }
 
     public void updateTimer() {
@@ -105,6 +112,7 @@ public class Jeu {
             this.level = level;
             this.player.resetPosition();
             generateMobs();
+            generateBoss();
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
@@ -304,6 +312,11 @@ public class Jeu {
         }
         this.setMobs(mobs);
     }
+    public  void generateBoss() {
+            Boss boss= new Boss(0, 0, 100, "texture/boss.png", 500, 1);
+        this.boss=boss;
+    }
+
 
     public void createKey() {
         Random random = new Random();
