@@ -17,15 +17,6 @@ public class Player extends Entity {
     private boolean isGlued;
     private boolean isjacked;
     private boolean islunette;
-    private boolean isinvincible;
-
-    public boolean getIsinvincible() {
-        return isinvincible;
-    }
-
-    public void setIsinvincible(boolean isinvincible) {
-        this.isinvincible = isinvincible;
-    }
 
 
 
@@ -71,7 +62,7 @@ public class Player extends Entity {
     }
 
     public void retirerVie() {
-        if(!getIsinvincible() && !invincible && this.health > 0) {
+        if(!invincible && this.health > 0) {
             int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
             this.health--; // Mise à jour de la santé avec la nouvelle valeur
             for (HealthListener listener : healthListeners) {
@@ -108,12 +99,12 @@ public class Player extends Entity {
         this.healthListeners.add(healthListener);
     }
 
-    public void setInvincibilite(int seconds) {
+    public void setInvincibilite(int seconds,boolean camouflage) {
         this.invincible = true;
 
         // Informer les auditeurs que l'invincibilité a changé
         for (InvicibilityListener listener : invicibilityListeners) {
-            listener.invicibilityChanged(new InvicibilityEvent(this, true));
+            listener.invicibilityChanged(new InvicibilityEvent(this, true,camouflage));
         }
 
         // Créer une Timeline pour gérer la durée de l'invincibilité
@@ -122,7 +113,7 @@ public class Player extends Entity {
 
             // Informer les auditeurs que l'invincibilité a changé
             for (InvicibilityListener listener : invicibilityListeners) {
-                listener.invicibilityChanged(new InvicibilityEvent(this, false));
+                listener.invicibilityChanged(new InvicibilityEvent(this, false,camouflage));
             }
         }));
 

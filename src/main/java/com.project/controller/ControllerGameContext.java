@@ -105,7 +105,7 @@ public class ControllerGameContext {
                         }
                     }
                 }
-                modelJeu.getPlayer().setInvincibilite(3);
+                modelJeu.getPlayer().setInvincibilite(3,false);
             } else if (healthEvent.getOld_health() < healthEvent.getNew_health()) {
                 switch (healthEvent.getNew_health()) {
                     case 1 -> afficherVie1();

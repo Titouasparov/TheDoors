@@ -56,16 +56,16 @@ public class ControllerGame {
         if (getPlayer().getjacked()) {
             if (code == KeyCode.UP && !casePlayer.isWallS()) {
                 modelJeu.getPlayer().move(Entity.Direction.DOWN);
-                checkCollision(x, y, code);
+                checkCollision(x, y, KeyCode.DOWN);
             } else if (code == KeyCode.DOWN && !casePlayer.isWallN()) {
                 modelJeu.getPlayer().move(Entity.Direction.UP);
-                checkCollision(x, y, code);
+                checkCollision(x, y, KeyCode.UP);
             } else if (code == KeyCode.LEFT && !casePlayer.isWallE()) {
                 modelJeu.getPlayer().move(Entity.Direction.RIGHT);
-                checkCollision(x, y, code);
+                checkCollision(x, y, KeyCode.RIGHT);
             } else if (code == KeyCode.RIGHT && !casePlayer.isWallW()) {
                 modelJeu.getPlayer().move(Entity.Direction.LEFT);
-                checkCollision(x, y, code);
+                checkCollision(x, y, KeyCode.LEFT);
             }
         } else if (getPlayer().isGlued() && cinquante ||getPlayer().isGlued() && cinquante && getPlayer().getjacked()) {
         }

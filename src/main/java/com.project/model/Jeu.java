@@ -27,7 +27,7 @@ public class Jeu {
     }
 
     public Key getKey() {
-        return keys.get(this.level);
+        return keys.get(this.level-1);
     }
 
     public ArrayList<Door> getDoors() {

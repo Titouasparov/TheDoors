@@ -17,18 +17,18 @@ public class Shield extends Item {
         Grille grille = game.getGrilles().get(game.getLevel() - 1);
         grille.getCase(getY(), getX()).removeItem(this);
 
-        game.getPlayer().setIsinvincible(true);
+        game.getPlayer().setInvincibilite(5, true);
 
-        // Création d'un ScheduledExecutorService pour exécuter une tâche après un délai
+        /*// Création d'un ScheduledExecutorService pour exécuter une tâche après un délai
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
         // Planification de la tâche de décollement après 5 secondes
         scheduler.schedule(() -> {
-            game.getPlayer().setIsinvincible(false);
+            game.getPlayer().setCamouflage(false);
         }, 5, TimeUnit.SECONDS);
 
         // Fermeture du scheduler après exécution de la tâche
-        scheduler.shutdown();
+        scheduler.shutdown();*/
     }
 
     @Override

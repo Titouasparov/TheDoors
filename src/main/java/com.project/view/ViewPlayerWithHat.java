@@ -60,8 +60,14 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
     @Override
     public void invicibilityChanged(InvicibilityEvent event) {
         if(event.isInvincible()){
-            invincibleCircle.setVisible(true);
+            if (event.isCamouflage()){
+                playerImage.setImage(new Image("file:src/main/resources/texture/mob2.png"));
+            }
+            else{
+                invincibleCircle.setVisible(true);
+            }
         } else {
+            playerImage.setImage(new Image("file:src/main/resources/" + controllerGame.getPlayerSkin()));
             invincibleCircle.setVisible(false);
         }
     }
