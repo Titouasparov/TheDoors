@@ -55,7 +55,9 @@ public class ControllerSkinSelection {
     private String[] skins = {
             "shrek.png",
             "toad.png",
-            "ours.png"
+            "ours.png",
+            "titouan.png"
+
     };
 
     public void setModelJeu(Jeu modelJeu) {

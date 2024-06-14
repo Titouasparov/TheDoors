@@ -13,6 +13,24 @@ public class Player extends Entity {
     private ArrayList<InvicibilityListener> invicibilityListeners;
     private boolean invincible = false;
     private boolean hasKey;
+    private boolean isGlued;
+    private boolean isjacked;
+
+
+    public boolean getjacked() {
+        return isjacked;
+    }
+
+    public void setJacked(boolean isjacked) {
+        this.isjacked = isjacked;
+    }
+
+
+
+    public void setGlued(boolean glued) {
+        isGlued = glued;
+    }
+
 
     public void setSkinHat(String skinHat) {
         this.skinHat = skinHat;
@@ -111,5 +129,8 @@ public class Player extends Entity {
 
     public void removeHealthListeners(){
         healthListeners.clear();
+    }
+
+    public boolean isGlued() {return isGlued;
     }
 }
