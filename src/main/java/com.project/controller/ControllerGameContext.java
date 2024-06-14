@@ -11,7 +11,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.TransferMode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -32,8 +31,6 @@ public class ControllerGameContext {
     @FXML
     private AnchorPane board;
     @FXML
-    private ImageView imageKey;
-    @FXML
     Label timer;
     @FXML
     Label levelLabel;
@@ -43,7 +40,6 @@ public class ControllerGameContext {
     @FXML
     public void initialize() {
         startTimer();
-
     }
 
     public void setModel (Jeu modelJeu){
@@ -81,16 +77,18 @@ public class ControllerGameContext {
                 afficherVie2();
                 afficherVie1();
             }
-        };
+        }
+        ;
 
         //Ajout des listeners
         //Ajout ecouteurs changement de vie
         modelJeu.getPlayer().addHealthListener(healthEvent -> {
-            if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false){
+            if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false) {
                 switch (healthEvent.getNew_health()) {
                     case 2 -> retirerVie1();
                     case 1 -> retirerVie2();
-                    case 0 -> {retirerVie3();
+                    case 0 -> {
+                        retirerVie3();
                         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                         try {
                             controllerGame.stopMobs();
@@ -105,7 +103,7 @@ public class ControllerGameContext {
                         }
                     }
                 }
-                modelJeu.getPlayer().setInvincibilite(3,false);
+                modelJeu.getPlayer().setInvincibilite(3, false);
             } else if (healthEvent.getOld_health() < healthEvent.getNew_health()) {
                 switch (healthEvent.getNew_health()) {
                     case 1 -> afficherVie1();
@@ -122,17 +120,31 @@ public class ControllerGameContext {
                 levelLabel.setText("Niveau 1");
             } else if (level == 2) {
                 levelLabel.setText("Niveau 2");
+                controllerGame.stopMobs();
+                updateBoard();
             } else if (level == 3) {
                 levelLabel.setText("Niveau 3");
+                controllerGame.stopMobs();
+                updateBoard();
             }
-            controllerGame.stopMobs();
-            modelJeu.goToNextLevel();
-            modelJeu.generateMobs();
-            imageKey.setImage(new Image("file:src/main/resources/"+modelJeu.getKey().getTexture()));
-            updateBoard();
         });
 
+        modelJeu.addVictoryListener(victoryEvent -> {
+            if (victoryEvent.getVictory()) {
+                FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
+                try {
+                    controllerGame.stopMobs();
+                    Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
+                    ControllerEnd controllerEnd = fxmlLoader.getController();
+                    controllerEnd.setModelJeu(modelJeu);
+                    Stage stage = (Stage) board.getScene().getWindow();
+                    stage.setScene(scene);
 
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+        });
     }
 
 
@@ -189,7 +201,6 @@ public class ControllerGameContext {
     private void retirerVie3(){
         imageVie1.setImage(null);
     }
-
 
 
 }

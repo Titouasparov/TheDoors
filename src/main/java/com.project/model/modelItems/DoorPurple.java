@@ -8,13 +8,4 @@ public class DoorPurple extends Door {
     }
 
     ;
-    @Override
-    public void trigger(Jeu game) {
-
-    }
-
-    @Override
-    public void setIsVisible(Boolean isVisible) {
-
-    }
 }

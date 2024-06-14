@@ -2,6 +2,8 @@ package com.project.model;
 
 import com.project.event.LevelEvent;
 import com.project.event.LevelListener;
+import com.project.event.VictoryEvent;
+import com.project.event.VictoryListener;
 import com.project.model.modelItems.*;
 
 import java.util.ArrayList;
@@ -15,8 +17,10 @@ public class Jeu {
     private int level;
     private Difficulty difficulty;
     private ArrayList<LevelListener> levelListeners;
+    private ArrayList<VictoryListener> victoryListeners;
     private ArrayList<Key> keys;
-    private ArrayList<Door> doors;
+    private ArrayList<ArrayList<Door>> doors;
+    private boolean victoire;
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -30,8 +34,16 @@ public class Jeu {
         return keys.get(this.level-1);
     }
 
-    public ArrayList<Door> getDoors() {
-        return doors;
+    public ArrayList<Door> getDoors(int level) {
+        return doors.get(level);
+    }
+
+    public void addVictoryListener(VictoryListener listener) {
+        victoryListeners.add(listener);
+    }
+
+    public void removeVictoryListeners() {
+        victoryListeners.clear();
     }
 
     public enum Difficulty {
@@ -57,12 +69,24 @@ public class Jeu {
         this.levelListeners = new ArrayList<>();
         this.keys = new ArrayList<>();
         this.doors = new ArrayList<>();
+        this.victoire = false;
+        this.victoryListeners = new ArrayList<>();
     }
 
     public void updateTimer() {
         secondsElapsed++;
     }
 
+    public void setVictoire(boolean victoire){
+        this.victoire = victoire;
+        for (VictoryListener listener : victoryListeners) {
+            listener.victory(new VictoryEvent(this, victoire));
+        }
+    }
+
+    public boolean getVictoire(){
+        return this.victoire;
+    }
     public String getTime() {
         int minutes = secondsElapsed / 60;
         int seconds = secondsElapsed % 60;
@@ -79,10 +103,13 @@ public class Jeu {
     public void setLevel(int level){
         if (level >=0 && level <= 3){
             this.level = level;
+            this.player.resetPosition();
+            generateMobs();
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
         }
+
     }
     public ArrayList<Grille> getGrilles() {
         return grilles;
@@ -106,37 +133,6 @@ public class Jeu {
         levelListeners.add(listener);
     }
 
-    public void goToNextLevel() {
-        getPlayer().resetPosition();
-        getPlayer().removePositionListeners();
-        getPlayer().removeInvicibilityListeners();
-        for (Mob mob : getMobs()) {
-            mob.removePositionListeners();
-        }
-        for (Grille grille : getGrilles()) {
-            for (int i = 0; i < grille.getNbLignes(); i++) {
-                for (int j = 0; j < grille.getNbColonnes(); j++) {
-                    Case c = grille.getGrille().get(i).get(j);
-                    c.removeItemListeners();
-                }
-            }
-        }
-    }
-
-    public void reset(){
-        this.secondsElapsed = 0;
-        this.level = 1;
-        this.levelListeners = new ArrayList<>();
-
-        this.getPlayer().removeInvicibilityListeners();
-        this.player.removePositionListeners();
-        this.player.removeHealthListeners();
-        this.player.setX(0);
-        this.player.setY(0);
-        this.player.setVie(3);
-
-        this.init();
-    }
 
     public void init(){
         this.createGrille();
@@ -152,6 +148,28 @@ public class Jeu {
             this.createPlayer();
         }
     }
+
+    public void reset(){
+        this.removeLevelListener();
+        this.removeVictoryListeners();
+
+        this.player.removeInvicibilityListeners();
+        this.player.removeHealthListeners();
+        this.player.removeKeyListeners();
+        this.player.removePositionListeners();
+
+        this.level = 1;
+        this.secondsElapsed = 0;
+        this.player.resetPosition();
+        this.player.setVie(3);
+
+        this.init();
+    }
+
+    private void removeLevelListener() {
+        this.levelListeners.clear();
+    }
+
     public boolean isPositionFree(Grille grille, int x, int y) {
         return grille.getCase(x, y).getItems().isEmpty();
     }
@@ -205,9 +223,12 @@ public class Jeu {
             grille.getCase(x2, y2).getItems().add(door2);
             grille.getCase(x3, y3).getItems().add(door3);
 
+            ArrayList<Door> doors = new ArrayList<>();
             doors.add(door1);
             doors.add(door2);
             doors.add(door3);
+
+            this.doors.add(doors);
         }
     }
 

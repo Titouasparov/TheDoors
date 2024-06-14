@@ -17,7 +17,7 @@ public class ControllerMob {
 
         // Création de la Timeline avec un KeyFrame
         timeline = new Timeline(new KeyFrame(Duration.ZERO, e -> moveMob()),
-                new KeyFrame(Duration.millis(mob.getSpeed())));
+                new KeyFrame(Duration.millis(500)));
         timeline.setCycleCount(Animation.INDEFINITE); // Pour une répétition indéfinie
     }
 
@@ -28,6 +28,7 @@ public class ControllerMob {
 
     // Méthode pour arrêter le mouvement du mob
     public void stopMovement() {
+        System.out.println("Mob stopped");
         timeline.stop();
     }
 
