@@ -29,7 +29,9 @@ public class ViewGame extends AnchorPane implements ItemListener{
     private ViewPlayerWithHat player;
     private ArrayList<ViewMob> mobs = new ArrayList<>();
     private Grille grille;
-    private Map<Case, List<ViewItem>> itemsMap; // Utilisation d'une liste d'ViewItem par Case
+    private Map<Case, List<ViewItem>> itemsMap;
+    private ImageView imageKey;
+    private boolean isDraggingKey = false;
 
 
     public ViewGame(ControllerGame controllerGame) {
@@ -47,17 +49,6 @@ public class ViewGame extends AnchorPane implements ItemListener{
 
         // Fond noir
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
-        //Place la clé
-        // On set up l'image de la clé à ramasser dans le menu a droite
-        ImageView imageKey = new ImageView();
-        imageKey.setImage(new Image("file:src/main/resources/"+controllerGame.getCurrentKey().getTexture()));
-        imageKey.setFitWidth(35);
-        imageKey.setFitHeight(35);
-        imageKey.setX(controllerGame.getXKey());
-        imageKey.setY(controllerGame.getYKey());
-        getChildren().add(imageKey);
-        //Invisible tant que pas ramassée
-        imageKey.setVisible(false);
         //On set up le niveau
         // Dessine la grille
         for (int i = 0; i < nbLignes; i++) {
@@ -84,6 +75,18 @@ public class ViewGame extends AnchorPane implements ItemListener{
                 addItem(c);
             }
         }
+        //Place la clé
+        // On set up l'image de la clé à ramasser dans le menu a droite
+        imageKey = new ImageView();
+        imageKey.setImage(new Image("file:src/main/resources/"+controllerGame.getCurrentKey().getTexture()));
+        imageKey.setFitWidth(35);
+        imageKey.setFitHeight(35);
+        imageKey.setX(controllerGame.getXKey());
+        imageKey.setY(controllerGame.getYKey());
+        getChildren().add(imageKey);
+        //Invisible tant que pas ramassée
+        imageKey.setVisible(false);
+        imageKey.toFront();
 
         // Dessine le joueur
         getChildren().add(player);
@@ -106,7 +109,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
 
 
         //Ajout du drag and drop
-
+        addDragAndDropToImageKey();
     }
 
     private void drawWall(double startX, double startY, double endX, double endY) {
@@ -161,5 +164,35 @@ public class ViewGame extends AnchorPane implements ItemListener{
     public void itemTriggered(ItemEvent e) {
         Case c = e.getCaseSource();
         removeItem(c);
+    }
+
+    private void addDragAndDropToImageKey() {
+        imageKey.setOnMousePressed(event -> {
+            isDraggingKey = true;
+            event.consume();
+        });
+
+        imageKey.setOnMouseDragged(event -> {
+            if (isDraggingKey) {
+                imageKey.setX(event.getX() - imageKey.getFitWidth() / 2);
+                imageKey.setY(event.getY() - imageKey.getFitHeight() / 2);
+            }
+            event.consume();
+        });
+
+        imageKey.setOnMouseReleased(event -> {
+            if (isDraggingKey) {
+                isDraggingKey = false;
+                // Vérifier si l'image est sur la porte
+                if(controllerGame.checkKey(controllerGame.mapXtoCaseX(imageKey.getX()), controllerGame.mapYtoCaseY(imageKey.getY())) == true){
+                    Case c = controllerGame.findDoorCase(controllerGame.mapXtoCaseX(imageKey.getX()), controllerGame.mapYtoCaseY(imageKey.getY()));
+                    System.out.println(itemsMap.get(c));
+                    itemsMap.get(c).get(0).setImage(new Image("file:src/main/resources/texture/porte_ouverte.png"));
+                    imageKey.setX(controllerGame.getXKey());
+                    imageKey.setY(controllerGame.getYKey());
+                }
+            }
+            event.consume();
+        });
     }
 }

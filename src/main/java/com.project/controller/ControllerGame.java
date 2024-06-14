@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.model.*;
+import com.project.model.modelItems.*;
 import com.project.view.ViewGame;
 import javafx.scene.input.KeyCode;
 
@@ -132,5 +133,48 @@ public class ControllerGame {
 
     public double getYKey() {
         return 10;
+    }
+
+    public int mapXtoCaseX (double x) {
+        return (int) x / modelJeu.getGrilles().get(0).getCaseSize();
+    }
+
+    public int mapYtoCaseY (double y) {
+        return (int) y / modelJeu.getGrilles().get(0).getCaseSize();
+    }
+
+    public boolean checkKey(int x, int y) {
+        System.out.println("x : " + x + " y : " + y);
+        Case doorCase = findDoorCase(x, y);
+        return doorCase != null;
+    }
+
+    public Case findDoorCase(int x, int y) {
+        Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
+        Key key = (Key) modelJeu.getKey();
+
+        // Vérifier les cases dans un carré de 3x3 autour de (x, y)
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                int newX = x + j;
+                int newY = y + i;
+
+                // Vérifier les limites de la grille
+                if (newX >= 0 && newX < grille.getNbColonnes() && newY >= 0 && newY < grille.getNbLignes()) {
+                    Case c = grille.getCase(newY, newX);
+                    ArrayList<Item> items = c.getItems();
+
+                    for (Item item : items) {
+                        if ((key instanceof KeyBlue && item instanceof DoorBlue) ||
+                                (key instanceof KeyRed && item instanceof DoorRed) ||
+                                (key instanceof KeyPurple && item instanceof DoorPurple)) {
+                            return c;
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 }
