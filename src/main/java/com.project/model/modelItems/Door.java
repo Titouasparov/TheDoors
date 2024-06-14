@@ -17,12 +17,12 @@ public abstract class Door extends Item {
     public void trigger(Jeu game) {
         System.out.println("Door triggered");
         if (isOpen) {
+            if(game.getLevel()==3){
+                game.setVictoire(true);
+            }
             System.out.println("Door is open");
             if (game.getLevel()<3){
                 game.setLevel(game.getLevel()+1);
-            }
-            if(game.getLevel()==3){
-                game.setVictoire(true);
             }
         }
     }

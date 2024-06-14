@@ -31,21 +31,21 @@ public class ControllerEnd {
     private Jeu modelJeu;
 
     public void setModelJeu(Jeu modelJeu) {
-        this.modelJeu = modelJeu;
         if (modelJeu.getLevel() == 3 && modelJeu.getPlayer().getHealth() > 0){
             victory.setText("Victoire !");
         } else {
             victory.setText("Défaite !");
         }
-        modelJeu.reset();
+        Jeu newJeu = new Jeu();
+        newJeu.init();
         buttonRejouer.setOnAction(e -> {
-
+            newJeu.generateMobs();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
-                controllerGameContext.setModel(modelJeu);
+                controllerGameContext.setModel(newJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -58,7 +58,7 @@ public class ControllerEnd {
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerMenu controllerMenu = fxmlLoader.getController();
-                controllerMenu.setModel(modelJeu);
+                controllerMenu.setModel(newJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
