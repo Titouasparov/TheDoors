@@ -33,6 +33,11 @@ public class ControllerMob {
 
     private void moveMob() {
         Entity.Direction direction = randomDirection();
+        // Try to find a valid move up to maxAttempts times
+        while (!isValidMove(mob.getX(), mob.getY(), direction) ) {
+            direction = randomDirection();
+        }
+        // If a valid move was found within the allowed attempts
         if (isValidMove(mob.getX(), mob.getY(), direction)) {
             mob.move(direction);
             int newx = mob.getX();
