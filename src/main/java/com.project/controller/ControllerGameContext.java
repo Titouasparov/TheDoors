@@ -60,11 +60,7 @@ public class ControllerGameContext {
     }
 
     private void initializeView() {
-        // On set up l'image de la clé à ramasser dans le menu a droite
-        imageKey.setImage(new Image("file:src/main/resources/"+modelJeu.getKey().getTexture()));
-        //Invisible tant que pas ramassée
-        imageKey.setVisible(false);
-        //On set up le niveau
+
         board.getChildren().clear();
         //On crée la vue qui va contenir le labyrinthe, joueurs, mobs et items
         ControllerGame controllerGame = new ControllerGame(modelJeu);
@@ -136,14 +132,6 @@ public class ControllerGameContext {
             updateBoard();
         });
 
-        //Ajout ecouteurs recupération clé
-        modelJeu.getPlayer().addKeyListener(keyEvent -> {
-            if (keyEvent.getHasKey()) {
-                imageKey.setVisible(keyEvent.getHasKey());
-            }
-        });
-
-        //Ajout du drag and drop
 
     }
 
