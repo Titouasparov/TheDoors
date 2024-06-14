@@ -1,5 +1,6 @@
 package com.project.model;
 
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
@@ -68,6 +69,7 @@ public class Grille {
 
         }
     }
+
 
     public int getCaseSize() {
         return caseSize;

@@ -12,11 +12,13 @@ public class Player extends Entity {
     private ArrayList<HealthListener> healthListeners;
     private ArrayList<InvicibilityListener> invicibilityListeners;
     private ArrayList<KeyListener> keyListeners;
+    private ArrayList<LunettesListener> lunettesListeners;
     private boolean invincible = false;
     private boolean hasKey;
     private boolean isGlued;
     private boolean isjacked;
     private boolean islunette;
+    private Timeline timeline;
 
 
 
@@ -26,6 +28,9 @@ public class Player extends Entity {
 
     public void setIslunette(boolean islunette) {
         this.islunette = islunette;
+        for (LunettesListener listener : lunettesListeners) {
+            listener.lunettesChanged(new LunettesEvent(this, islunette));
+        }
     }
 
 
@@ -55,6 +60,7 @@ public class Player extends Entity {
         this.invicibilityListeners = new ArrayList<>();
         this.healthListeners = new ArrayList<>();
         this.keyListeners = new ArrayList<>();
+        this.lunettesListeners = new ArrayList<>();
     }
 
     public String getSkinHat() {
@@ -71,6 +77,13 @@ public class Player extends Entity {
         }
     }
 
+    public void addLunettesListener(LunettesListener lunettesListener) {
+        this.lunettesListeners.add(lunettesListener);
+    }
+
+    public void removeLunettesListeners() {
+        this.lunettesListeners.clear();
+    }
     public void ajouterVie() {
         if (this.health < 3) {
             int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
@@ -99,21 +112,26 @@ public class Player extends Entity {
         this.healthListeners.add(healthListener);
     }
 
-    public void setInvincibilite(int seconds,boolean camouflage) {
+    public void setInvincibilite(int seconds, boolean camouflage) {
         this.invincible = true;
 
         // Informer les auditeurs que l'invincibilité a changé
         for (InvicibilityListener listener : invicibilityListeners) {
-            listener.invicibilityChanged(new InvicibilityEvent(this, true,camouflage));
+            listener.invicibilityChanged(new InvicibilityEvent(this, true, camouflage));
         }
 
-        // Créer une Timeline pour gérer la durée de l'invincibilité
-        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(seconds), event -> {
+        // Vérifier si une timeline existe déjà et l'arrêter si c'est le cas
+        if (timeline != null) {
+            timeline.stop();
+        }
+
+        // Créer une nouvelle Timeline pour gérer la durée de l'invincibilité
+        timeline = new Timeline(new KeyFrame(Duration.seconds(seconds), event -> {
             this.invincible = false;
 
             // Informer les auditeurs que l'invincibilité a changé
             for (InvicibilityListener listener : invicibilityListeners) {
-                listener.invicibilityChanged(new InvicibilityEvent(this, false,camouflage));
+                listener.invicibilityChanged(new InvicibilityEvent(this, false, camouflage));
             }
         }));
 

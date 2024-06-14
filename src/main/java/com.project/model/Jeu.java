@@ -163,6 +163,7 @@ public class Jeu {
         this.player.removeHealthListeners();
         this.player.removeKeyListeners();
         this.player.removePositionListeners();
+        this.player.removeLunettesListeners();
 
         this.level = 1;
         this.secondsElapsed = 0;

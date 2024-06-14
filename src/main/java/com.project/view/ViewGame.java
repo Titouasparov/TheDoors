@@ -123,6 +123,17 @@ public class ViewGame extends AnchorPane implements ItemListener{
             });
         }
 
+        controllerGame.getPlayer().addLunettesListener(lunettesEvent -> {
+            for (Map.Entry<Case, List<ViewItem>> entry : itemsMap.entrySet()) {
+                Case key = entry.getKey();
+                List<ViewItem> itemViews = entry.getValue();
+
+                for (ViewItem itemView : itemViews) {
+                    // Faites quelque chose avec chaque ViewItem
+                    itemView.setVisible(!(lunettesEvent.isLunettes()));
+                }
+            }
+        });
 
         //Ajout du drag and drop
         addDragAndDropToImageKey();
