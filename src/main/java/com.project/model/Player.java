@@ -16,6 +16,28 @@ public class Player extends Entity {
     private boolean hasKey;
     private boolean isGlued;
     private boolean isjacked;
+    private boolean islunette;
+    private boolean isinvincible;
+
+    public boolean getIsinvincible() {
+        return isinvincible;
+    }
+
+    public void setIsinvincible(boolean isinvincible) {
+        this.isinvincible = isinvincible;
+    }
+
+
+
+    public boolean getIslunette() {
+        return islunette;
+    }
+
+    public void setIslunette(boolean islunette) {
+        this.islunette = islunette;
+    }
+
+
 
 
     public boolean getjacked() {
@@ -49,7 +71,7 @@ public class Player extends Entity {
     }
 
     public void retirerVie() {
-        if(!invincible && this.health > 0) {
+        if(!getIsinvincible() && !invincible && this.health > 0) {
             int oldHealth = this.health; // Sauvegarde de l'ancienne valeur de santé
             this.health--; // Mise à jour de la santé avec la nouvelle valeur
             for (HealthListener listener : healthListeners) {

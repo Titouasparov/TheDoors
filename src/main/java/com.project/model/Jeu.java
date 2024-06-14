@@ -368,13 +368,13 @@ public class Jeu {
             case HARD -> nblunnettes = 2;
         }
 
-        ArrayList<TrapReveal> lunnettes = new ArrayList<>();
+        ArrayList<lunette> lunnettes = new ArrayList<>();
         ArrayList<Grille> grilles = this.getGrilles();
         Random random = new Random();
 
         for (int i = 0; i < nblunnettes; i++) {
             for (Grille grille : grilles) {
-                TrapReveal lunnette = new TrapReveal(true);
+                lunette lunnette = new lunette(true);
                 int x1, y1;
 
                 do {
