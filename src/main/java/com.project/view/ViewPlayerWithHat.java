@@ -12,6 +12,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
+import java.io.File;
+
 public class ViewPlayerWithHat extends Pane implements InvicibilityListener, PositionListener {
     private ControllerGame controllerGame;
     private ImageView playerImage;
@@ -40,8 +42,10 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
         invincibleCircle.setStrokeWidth(1.5); // Épaisseur de la bordure du cercle
         invincibleCircle.setVisible(false); // Rendre le cercle invisible
 
+
         // Add both images to the Pane
         getChildren().addAll(playerImage, hatImage, invincibleCircle);
+
     }
 
     public void setPlayerPosition(double x, double y) {

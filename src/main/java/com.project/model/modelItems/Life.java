@@ -1,5 +1,6 @@
 package com.project.model.modelItems;
 
+import com.project.model.Grille;
 import com.project.model.Item;
 import com.project.model.Jeu;
 
@@ -9,7 +10,9 @@ public class Life extends Item {
     }
     @Override
     public void trigger(Jeu game) {
-
+        Grille grille = game.getGrilles().get(game.getLevel() - 1);
+        grille.getCase(getY(), getX()).removeItem(this);
+        game.getPlayer().ajouterVie();
     }
 
     @Override

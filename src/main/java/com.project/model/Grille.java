@@ -12,6 +12,7 @@ public class Grille {
     private int nbLignes;
     private int nbColonnes;
     private int caseSize;
+    private boolean areItemsVisible;
 
     public enum Direction {
         N,

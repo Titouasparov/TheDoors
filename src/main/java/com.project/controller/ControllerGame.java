@@ -5,8 +5,10 @@ import com.project.model.modelItems.*;
 import com.project.view.ViewGame;
 import javafx.scene.input.KeyCode;
 
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class ControllerGame {
     private Jeu modelJeu;
@@ -48,22 +50,41 @@ public class ControllerGame {
         int x = modelJeu.getPlayer().getX();
         int y = modelJeu.getPlayer().getY();
         Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
-
         Case casePlayer = grille.getCase(y, x);
-
-        if (code == KeyCode.UP && !casePlayer.isWallN()) {
-            modelJeu.getPlayer().move(Entity.Direction.UP);
-            checkCollision(x, y, code);
-        } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
-            modelJeu.getPlayer().move(Entity.Direction.DOWN);
-            checkCollision(x, y, code);
-        } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
-            modelJeu.getPlayer().move(Entity.Direction.LEFT);
-            checkCollision(x, y, code);
-        } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
-            modelJeu.getPlayer().move(Entity.Direction.RIGHT);
-            checkCollision(x, y, code);
+        Random random = new Random();
+        boolean cinquante = random.nextBoolean();
+        if (getPlayer().getjacked()) {
+            if (code == KeyCode.UP && !casePlayer.isWallS()) {
+                modelJeu.getPlayer().move(Entity.Direction.DOWN);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.DOWN && !casePlayer.isWallN()) {
+                modelJeu.getPlayer().move(Entity.Direction.UP);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.LEFT && !casePlayer.isWallE()) {
+                modelJeu.getPlayer().move(Entity.Direction.RIGHT);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.RIGHT && !casePlayer.isWallW()) {
+                modelJeu.getPlayer().move(Entity.Direction.LEFT);
+                checkCollision(x, y, code);
+            }
+        } else if (getPlayer().isGlued() && cinquante ||getPlayer().isGlued() && cinquante && getPlayer().getjacked()) {
         }
+        else{
+            if (code == KeyCode.UP && !casePlayer.isWallN()) {
+                modelJeu.getPlayer().move(Entity.Direction.UP);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
+                modelJeu.getPlayer().move(Entity.Direction.DOWN);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
+                modelJeu.getPlayer().move(Entity.Direction.LEFT);
+                checkCollision(x, y, code);
+            } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
+                modelJeu.getPlayer().move(Entity.Direction.RIGHT);
+                checkCollision(x, y, code);
+            }
+        }
+
     }
 
     private boolean isMob(int x, int y) {
