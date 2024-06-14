@@ -169,6 +169,7 @@ public class Jeu {
         this.secondsElapsed = 0;
         this.player.resetPosition();
         this.player.setVie(3);
+        this.victoire = false;
 
         this.init();
     }
