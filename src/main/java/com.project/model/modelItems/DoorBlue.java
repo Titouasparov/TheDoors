@@ -7,14 +7,4 @@ public class DoorBlue extends Door {
         super("texture/porte_bleue_1.png", isVisible);
     }
 
-    ;
-    @Override
-    public void trigger(Jeu game) {
-
-    }
-
-    @Override
-    public void setIsVisible(Boolean isVisible) {
-
-    }
 }

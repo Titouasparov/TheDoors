@@ -2,6 +2,7 @@ package com.project.controller;
 
 import com.project.Main;
 import com.project.model.Jeu;
+import com.project.model.Player;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -31,16 +32,17 @@ public class ControllerEnd {
 
     public void setModelJeu(Jeu modelJeu) {
         this.modelJeu = modelJeu;
-    }
-
-    @FXML
-    public void initialize() {
+        if (modelJeu.getLevel() == 3 && modelJeu.getPlayer().getHealth() > 0){
+            victory.setText("Victoire !");
+        } else {
+            victory.setText("Défaite !");
+        }
+        modelJeu.reset();
         buttonRejouer.setOnAction(e -> {
 
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
-                modelJeu.reset();
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
                 controllerGameContext.setModel(modelJeu);
@@ -54,7 +56,6 @@ public class ControllerEnd {
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
             try {
-                modelJeu.reset();
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerMenu controllerMenu = fxmlLoader.getController();
                 controllerMenu.setModel(modelJeu);
@@ -66,4 +67,9 @@ public class ControllerEnd {
         });
 
     }
+
+    @FXML
+    public void initialize() {
+
     }
+}

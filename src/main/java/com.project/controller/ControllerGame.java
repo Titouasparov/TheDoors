@@ -43,12 +43,11 @@ public class ControllerGame {
         return modelJeu.getMobs();
     }
 
-    public ArrayList<Door> getDoors(){
-        return modelJeu.getDoors();
-    }
     public void move(KeyCode code) {
+
         int x = modelJeu.getPlayer().getX();
         int y = modelJeu.getPlayer().getY();
+
         Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);
         Case casePlayer = grille.getCase(y, x);
         Random random = new Random();
@@ -201,5 +200,9 @@ public class ControllerGame {
             return true;
         }
         return false;
+    }
+
+    public ArrayList<Door> getDoors() {
+        return modelJeu.getDoors(getLevel()-1);
     }
 }
