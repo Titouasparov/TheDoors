@@ -110,9 +110,7 @@ public class Jeu {
     public void setLevel(int level){
         if (level >=0 && level <= 3){
             this.level = level;
-            this.player.resetPosition();
-            generateMobs();
-            generateBoss();
+            //generateBoss();
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
@@ -290,19 +288,19 @@ public class Jeu {
         int nbMobs = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbMobs = 8 + this.getLevel() * 3;
-            case MEDIUM -> nbMobs = 12 + this.getLevel() * 3;
-            case HARD -> nbMobs = 16 + this.getLevel() * 4;
+            case EASY -> nbMobs = 5 + this.getLevel() * 3;
+            case MEDIUM -> nbMobs = 8 + this.getLevel() * 3;
+            case HARD -> nbMobs = 12 + this.getLevel() * 4;
         }
         ;
         // Création des mobs
         ArrayList<Mob> mobs = new ArrayList<>();
         for (int i = 0; i < nbMobs; i++) {
             Mob mob = new Mob(0, 0, 100, "texture/mob1.png", 500, 1);
-            mob.setRandomPosition(1, 19, 1, 19);
+            mob.setRandomPosition(4, 19, 4, 19);
             for (int j = 0; i < mobs.size(); i++) {
                 Mob mob2 = mobs.get(j);
-                while (mob.distance(mob2) < 15 && mob.distance(this.getPlayer()) < 5) {
+                while (mob.distance(mob2) < 15 && mob.distance(this.getPlayer()) < 6) {
                     mob.setRandomPosition(1, 19, 1, 19);
                     j = 0;
                 }

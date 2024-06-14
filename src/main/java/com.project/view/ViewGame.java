@@ -45,8 +45,8 @@ public class ViewGame extends AnchorPane implements ItemListener{
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
 
-        ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
-        this.boss = new ViewBoss(controllerBoss);
+        //ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
+        //this.boss = new ViewBoss(controllerBoss);
         System.out.println("level : " + controllerGame.getLevel());
         this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
 
@@ -99,7 +99,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         getChildren().add(player);
         // Initialise les mobs
         initMobs();
-        initBoss();
+        //initBoss();
 
         this.setFocusTraversable(true);
         this.setOnKeyPressed(event -> {

@@ -37,7 +37,7 @@ public class ControllerMenu {
                 }
             }
             modelJeu.generateMobs();
-            modelJeu.generateBoss();
+            //modelJeu.generateBoss();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {

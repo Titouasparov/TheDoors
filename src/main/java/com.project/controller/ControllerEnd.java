@@ -31,21 +31,28 @@ public class ControllerEnd {
     private Jeu modelJeu;
 
     public void setModelJeu(Jeu modelJeu) {
+        this.modelJeu = modelJeu;
+        init();
+
+    }
+
+
+    private void init() {
         if (modelJeu.getLevel() == 3 && modelJeu.getPlayer().getHealth() > 0){
             victory.setText("Victoire !");
         } else {
             victory.setText("Défaite !");
         }
-        Jeu newJeu = new Jeu();
-        newJeu.init();
+
         buttonRejouer.setOnAction(e -> {
-            newJeu.generateMobs();
+            modelJeu.reset();
+            modelJeu.init();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
-                controllerGameContext.setModel(newJeu);
+                controllerGameContext.setModel(modelJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -53,21 +60,21 @@ public class ControllerEnd {
             stage.setScene(scene);
         });
         buttonMenu.setOnAction(e -> {
+            modelJeu.reset();
+            modelJeu.init();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerMenu controllerMenu = fxmlLoader.getController();
-                controllerMenu.setModel(newJeu);
+                controllerMenu.setModel(modelJeu);
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
             Stage stage = (Stage) buttonMenu.getScene().getWindow();
             stage.setScene(scene);
         });
-
     }
-
     @FXML
     public void initialize() {
 

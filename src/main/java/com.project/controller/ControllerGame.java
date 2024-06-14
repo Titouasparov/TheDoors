@@ -89,6 +89,10 @@ public class ControllerGame {
     private boolean isMob(int x, int y) {
         for (Mob mob : modelJeu.getMobs()) {
             if (mob.getX() == x && mob.getY() == y) {
+                System.out.println("Player to mob");
+                System.out.println(x);
+                System.out.println(y);
+                System.out.println(getLevel());
                 return true;
             }
         }

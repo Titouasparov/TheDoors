@@ -36,6 +36,7 @@ public class ControllerGameContext {
     Label levelLabel;
     private Timeline timeline;
     private int timeSeconds = 0;
+    private ControllerGame controllerGame;
 
     @FXML
     public void initialize() {
@@ -44,14 +45,13 @@ public class ControllerGameContext {
 
     public void setModel (Jeu modelJeu){
         this.modelJeu = modelJeu;
+        controllerGame = new ControllerGame(modelJeu);
         initializeView();
     }
 
     private void updateBoard() {
         board.getChildren().clear();
-        ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
-        controllerGame.setVuew(viewGame);
         board.getChildren().add(viewGame);
     }
 
@@ -118,13 +118,19 @@ public class ControllerGameContext {
             int level = levelEvent.getNew_level();
             if (level == 1) {
                 levelLabel.setText("Niveau 1");
+                modelJeu.getPlayer().resetPosition();
+                modelJeu.generateMobs();
             } else if (level == 2) {
                 levelLabel.setText("Niveau 2");
                 controllerGame.stopMobs();
+                modelJeu.getPlayer().resetPosition();
+                modelJeu.generateMobs();
                 updateBoard();
             } else if (level == 3) {
                 levelLabel.setText("Niveau 3");
                 controllerGame.stopMobs();
+                modelJeu.getPlayer().resetPosition();
+                modelJeu.generateMobs();
                 updateBoard();
             }
         });
