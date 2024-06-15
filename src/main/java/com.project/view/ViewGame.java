@@ -10,6 +10,7 @@ import com.project.model.modelItems.Door;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -85,18 +86,38 @@ public class ViewGame extends AnchorPane implements ItemListener {
             if (level == 1 || level == 2 || level == 3) {
                 TimelineManager.stopAllTimelines();
                 TimelineManager.removeTimelines();
-                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
-                    controllerGame.getPlayer().resetPosition();
-                    controllerGame.getModelJeu().generateMobs();
-                    updateBoard();
-                }));
-                timeline.setCycleCount(1);
-                timeline.play();
+                showTransitionScreen();
+                controllerGame.getModelJeu().generateMobs();
+                controllerGame.getPlayer().resetPosition();
             }
         });
 
         addDragAndDropToImageKey();
     }
+
+    private void showTransitionScreen() {
+        AnchorPane transitionPane = new AnchorPane();
+        transitionPane.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
+        transitionPane.setOpacity(0.8);
+        transitionPane.setPrefSize(this.getWidth(), this.getHeight());
+
+        Label transitionLabel = new Label("Loading...");
+        transitionLabel.setTextFill(Color.WHITE);
+        transitionLabel.setStyle("-fx-font-size: 24px;");
+        transitionLabel.setLayoutX(this.getWidth() / 2 - 50);
+        transitionLabel.setLayoutY(this.getHeight() / 2 - 12);
+
+        transitionPane.getChildren().add(transitionLabel);
+        this.getChildren().add(transitionPane);
+
+        // Add timeline to remove transition screen after delay
+        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.5), event -> {
+            this.getChildren().remove(transitionPane);
+            updateBoard();
+        }));
+        timeline.play();
+    }
+
 
     private void updateBoard() {
         clearWallLines();
