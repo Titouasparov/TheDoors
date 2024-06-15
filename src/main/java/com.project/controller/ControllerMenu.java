@@ -52,6 +52,9 @@ public class ControllerMenu {
             stage.setScene(scene);
         });
         buttonSkin.setOnAction(e -> {
+            if(modelJeu.getPlayer() == null){
+                modelJeu.createPlayer();
+            }
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewSkin.fxml"));
             try {
                 Scene scene = new Scene(fxmlLoader.load(), 1000, 800);

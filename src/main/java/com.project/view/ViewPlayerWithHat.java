@@ -31,9 +31,9 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
         // Configure the hat image
         System.out.println(controllerGame.getPlayer().getSkinHat());
         hatImage = new ImageView(new Image("file:src/main/resources/"+controllerGame.getPlayer().getSkinHat()));
-        hatImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10); // Adjust the size as necessary
-        hatImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10); // Adjust the size as necessary
-        hatImage.setLayoutY(-6); // Adjust the position as necessary to sit on top of the player's head
+        hatImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-13); // Adjust the size as necessary
+        hatImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-13); // Adjust the size as necessary
+        hatImage.setLayoutY(-13); // Adjust the position as necessary to sit on top of the player's head
 
         //Creation d'un cercle
         invincibleCircle = new Circle(12); // Rayon du cercle (à ajuster selon vos besoins)

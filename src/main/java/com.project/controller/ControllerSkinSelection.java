@@ -56,8 +56,8 @@ public class ControllerSkinSelection {
             "shrek.png",
             "toad.png",
             "ours.png",
-            "titouan.png"
-
+            "titouan.png",
+            "nassim.png",
     };
 
     public void setModelJeu(Jeu modelJeu) {
@@ -90,11 +90,19 @@ public class ControllerSkinSelection {
                 currentSkinIndex--;
                 updateSkin();
             }
+            else {
+                currentSkinIndex = skins.length - 1;
+                updateSkin();
+            }
         });
 
         ButtonRight2.setOnAction(e -> {
             if (currentSkinIndex < skins.length - 1) {
                 currentSkinIndex++;
+                updateSkin();
+            }
+            else {
+                currentSkinIndex = 0;
                 updateSkin();
             }
         });
