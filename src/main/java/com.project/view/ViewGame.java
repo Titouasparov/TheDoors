@@ -264,28 +264,20 @@ public class ViewGame extends AnchorPane implements ItemListener {
     }
 
     private void addDragAndDropToImageKey() {
-        imageKey.setOnMousePressed(event -> {
-            isDraggingKey = true;
-            event.consume();
-        });
-
         imageKey.setOnMouseDragged(event -> {
-            if (isDraggingKey) {
-                imageKey.setX(event.getX() - imageKey.getFitWidth() / 2);
-                imageKey.setY(event.getY() - imageKey.getFitHeight() / 2);
-            }
+            System.out.println("x = " + event.getX() + " y = " + event.getY());
+            System.out.println("x2 = "+event.getSceneX() + " y2 = " + event.getSceneY());
+            imageKey.setX(event.getX() - imageKey.getFitWidth() / 2);
+            imageKey.setY(event.getY() - imageKey.getFitHeight() / 2);
             event.consume();
         });
 
         imageKey.setOnMouseReleased(event -> {
-            if (isDraggingKey) {
-                isDraggingKey = false;
-                int x = controllerGame.mapXtoCaseX(event.getX());
-                int y = controllerGame.mapYtoCaseY(event.getY());
-                controllerGame.openDoor(x, y);
-                imageKey.setX(controllerGame.getXKey());
-                imageKey.setY(controllerGame.getYKey());
-            }
+            int x = controllerGame.mapXtoCaseX(event.getX());
+            int y = controllerGame.mapYtoCaseY(event.getY());
+            controllerGame.openDoor(x, y);
+            imageKey.setX(controllerGame.getXKey());
+            imageKey.setY(controllerGame.getYKey());
             event.consume();
         });
     }
