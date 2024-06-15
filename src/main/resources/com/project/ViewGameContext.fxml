@@ -22,7 +22,7 @@
             <children>
                 <HBox prefHeight="55.0" prefWidth="600.0">
                     <children>
-                        <Label id="timer" fx:id="timer" prefHeight="75.0" prefWidth="209.0" text="Temps : 00:00" textFill="#6ec1eb">
+                        <Label id="timer" fx:id="timer" prefHeight="75.0" prefWidth="227.0" text="Temps : 00:00" textFill="#6ec1eb">
                             <HBox.margin>
                                 <Insets left="20.0" />
                             </HBox.margin>
@@ -33,7 +33,7 @@
                                 <Glow level="0.73" />
                             </effect>
                         </Label>
-                        <Label id="LabelNiveau" fx:id="levelLabel" prefHeight="75.0" prefWidth="183.0" text="Niveau 1" textFill="#6ec1eb">
+                        <Label id="LabelNiveau" fx:id="levelLabel" prefHeight="75.0" prefWidth="187.0" text="Niveau 1" textFill="#6ec1eb">
                             <HBox.margin>
                                 <Insets left="255.0" />
                             </HBox.margin>
@@ -44,7 +44,7 @@
                                 <Glow level="0.63" />
                             </effect>
                         </Label>
-                        <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="409.0">
+                        <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="410.0">
                             <children>
                                 <ImageView id="imageJack" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
                                     <HBox.margin>
