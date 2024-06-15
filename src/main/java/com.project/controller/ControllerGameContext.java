@@ -2,6 +2,7 @@ package com.project.controller;
 
 import com.project.Main;
 import com.project.model.Jeu;
+import com.project.model.TimelineManager;
 import com.project.view.ViewGame;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -85,13 +86,16 @@ public class ControllerGameContext {
         modelJeu.getPlayer().addHealthListener(healthEvent -> {
             if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false) {
                 switch (healthEvent.getNew_health()) {
-                    case 2 -> retirerVie1();
+                    case 2 -> {retirerVie1();
+                    }
+
                     case 1 -> retirerVie2();
                     case 0 -> {
                         retirerVie3();
                         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                         try {
-                            controllerGame.stopMobs();
+                            TimelineManager.stopAllTimelines();
+                            TimelineManager.removeTimelines();
                             Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                             ControllerEnd controllerEnd = fxmlLoader.getController();
                             controllerEnd.setModelJeu(modelJeu);
@@ -117,18 +121,22 @@ public class ControllerGameContext {
         modelJeu.addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
             if (level == 1) {
+                TimelineManager.stopAllTimelines();
+                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 1");
                 modelJeu.getPlayer().resetPosition();
                 modelJeu.generateMobs();
             } else if (level == 2) {
+                TimelineManager.stopAllTimelines();
+                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 2");
-                controllerGame.stopMobs();
                 modelJeu.getPlayer().resetPosition();
                 modelJeu.generateMobs();
                 updateBoard();
             } else if (level == 3) {
+                TimelineManager.stopAllTimelines();
+                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 3");
-                controllerGame.stopMobs();
                 modelJeu.getPlayer().resetPosition();
                 modelJeu.generateMobs();
                 updateBoard();
@@ -139,7 +147,7 @@ public class ControllerGameContext {
             if (victoryEvent.getVictory()) {
                 FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                 try {
-                    controllerGame.stopMobs();
+                    TimelineManager.stopAllTimelines();
                     Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                     ControllerEnd controllerEnd = fxmlLoader.getController();
                     controllerEnd.setModelJeu(modelJeu);

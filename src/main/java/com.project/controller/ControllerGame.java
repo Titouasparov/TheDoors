@@ -140,9 +140,6 @@ public class ControllerGame {
             }
         }
     }
-    public void stopMobs() {
-        viewGame.stopMobs();
-    }
 
     public void setVuew(ViewGame viewGame) {
         this.viewGame = viewGame;

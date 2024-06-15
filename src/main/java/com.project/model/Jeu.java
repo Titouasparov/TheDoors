@@ -22,6 +22,7 @@ public class Jeu {
     private ArrayList<ArrayList<Door>> doors;
     private boolean victoire;
     private Boss boss;
+
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
     }
@@ -170,6 +171,9 @@ public class Jeu {
         this.player.resetPosition();
         this.player.setVie(3);
         this.victoire = false;
+        this.mobs.clear();
+        this.keys.clear();
+        this.doors.clear();
 
         this.init();
     }

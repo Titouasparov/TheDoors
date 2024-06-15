@@ -19,6 +19,7 @@ public class ControllerMob {
         timeline = new Timeline(new KeyFrame(Duration.ZERO, e -> moveMob()),
                 new KeyFrame(Duration.millis(500)));
         timeline.setCycleCount(Animation.INDEFINITE); // Pour une répétition indéfinie
+        TimelineManager.addTimeline(timeline);
     }
 
     // Méthode pour démarrer le mouvement du mob

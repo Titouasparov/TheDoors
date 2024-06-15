@@ -181,10 +181,10 @@ public class ViewGame extends AnchorPane implements ItemListener{
         for (Mob mob : controllerGame.getMobs()) {
             ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
             ViewMob viewMob = new ViewMob(controllerMob);
-            viewMob.toFront();
             mob.setPositionListener(viewMob);
             mobs.add(viewMob);
             getChildren().add(viewMob);
+            viewMob.toFront();
         }
     }
     public void stopBoss(){

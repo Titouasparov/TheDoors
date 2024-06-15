@@ -10,6 +10,7 @@ public abstract class Key extends Item {
     }
     @Override
     public void trigger(Jeu game) {
+        System.out.println(this.getTexture());
         game.getPlayer().setHasKey(true);
         Grille grille = game.getGrilles().get(game.getLevel() - 1);
         grille.getCase(getY(),getX()).removeItem(this);
