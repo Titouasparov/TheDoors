@@ -15,8 +15,8 @@ public class ViewMob extends ImageView implements PositionListener {
     public ViewMob(ControllerMob controllerMob){
         this.mob = controllerMob.getMob();
         this.setImage(new Image("file:src/main/resources/"+mob.getSkinBody()));
-        this.setFitWidth(25);
-        this.setFitHeight(25);
+        this.setFitWidth(controllerMob.getGrille().getCaseSize()-10);
+        this.setFitHeight(controllerMob.getGrille().getCaseSize()-10);
         this.setX(mob.getX()*controllerMob.getGrille().getCaseSize());
         this.setY(mob.getY()*controllerMob.getGrille().getCaseSize());
         this.controllerMob = controllerMob;

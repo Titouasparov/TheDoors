@@ -201,7 +201,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         for (Item item : c.getItems()) {
             item.setX(c.getX());
             item.setY(c.getY());
-            ViewItem imageView = new ViewItem(item);
+            ViewItem imageView = new ViewItem(item, controllerGame);
             imageView.setX(item.getX() * grille.getCaseSize());
             imageView.setY(item.getY() * grille.getCaseSize());
             getChildren().add(imageView);
