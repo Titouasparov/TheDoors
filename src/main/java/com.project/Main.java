@@ -18,7 +18,7 @@ public class Main extends Application {
         String musicFilePath = getClass().getResource("/music/main_theme.mp3").toString();
         Media sound = new Media(musicFilePath);
         MediaPlayer mediaPlayer = new MediaPlayer(sound);
-        mediaPlayer.play();
+        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
 
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
 
