@@ -12,7 +12,9 @@ public class Life extends Item {
     public void trigger(Jeu game) {
         Grille grille = game.getGrilles().get(game.getLevel() - 1);
         grille.getCase(getY(), getX()).removeItem(this);
-        game.getPlayer().ajouterVie();
+        if(!(game.getDifficulty() == Jeu.Difficulty.HARD) ){
+            game.getPlayer().ajouterVie();
+        }
     }
 
     @Override

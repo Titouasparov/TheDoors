@@ -36,6 +36,7 @@ public class ControllerMenu {
                     case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
                 }
             }
+            modelJeu.init();
             modelJeu.generateMobs();
             //modelJeu.generateBoss();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));

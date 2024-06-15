@@ -22,7 +22,7 @@
             <children>
                 <HBox prefHeight="55.0" prefWidth="600.0">
                     <children>
-                        <Label id="timer" fx:id="timer" prefHeight="75.0" prefWidth="182.0" text="Temps : 00:00" textFill="#6ec1eb">
+                        <Label id="timer" fx:id="timer" prefHeight="75.0" prefWidth="209.0" text="Temps : 00:00" textFill="#6ec1eb">
                             <HBox.margin>
                                 <Insets left="20.0" />
                             </HBox.margin>

@@ -18,7 +18,6 @@ public class Main extends Application {
 
         ControllerMenu controllerMenu = fxmlLoader.getController();
         Jeu modelJeu = new Jeu();
-        modelJeu.init();
         controllerMenu.setModel(modelJeu);
 
         stage.setTitle("TheDoors");

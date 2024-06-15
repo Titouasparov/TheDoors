@@ -132,6 +132,7 @@ public class Jeu {
     public void setPlayer(Player player) {
         this.player = player;
     }
+
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
     }
@@ -142,18 +143,24 @@ public class Jeu {
 
 
     public void init(){
+        if(this.player == null){
+            this.createPlayer();
+        }
         this.createGrille();
         this.createPortes();
         this.createPortails();
         this.createKey();
-        this.createLife();
+        this.generateMobs();
+        if (this.getDifficulty() != Difficulty.HARD){
+            this.createLife();
+        }
+        else{
+            this.player.setVie(1);
+        }
         this.createGlue();
         this.createJack();
         this.createlunnette();
         this.createShield();
-        if(this.player == null){
-            this.createPlayer();
-        }
     }
 
     public void reset(){
