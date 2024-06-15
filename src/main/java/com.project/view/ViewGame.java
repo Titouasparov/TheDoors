@@ -29,15 +29,14 @@ import java.util.Map;
 
 public class ViewGame extends AnchorPane implements ItemListener {
 
-    private ControllerGame controllerGame;
-    private ViewPlayerWithHat player;
-    private ArrayList<ViewMob> mobs = new ArrayList<>();
+    private final ControllerGame controllerGame;
+    private final ViewPlayerWithHat player;
+    private final ArrayList<ViewMob> mobs = new ArrayList<>();
     private Grille grille;
-    private Map<Case, List<ViewItem>> itemsMap;
-    private ImageView imageKey;
-    private boolean isDraggingKey = false;
+    private final Map<Case, List<ViewItem>> itemsMap;
+    private final ImageView imageKey;
     private ViewBoss boss;
-    private List<Line> wallLines;
+    private final List<Line> wallLines;
 
     public ViewGame(ControllerGame controllerGame) {
         itemsMap = new HashMap<>();
@@ -53,7 +52,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         imageKey.setX(controllerGame.getXKey());
         imageKey.setY(controllerGame.getYKey());
 
-        System.out.println("level : " + controllerGame.getLevel());
+        System.out.println(STR."level : \{controllerGame.getLevel()}");
         updateBoard();
         getChildren().add(imageKey);
         getChildren().add(player);
@@ -72,7 +71,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
 
         controllerGame.getPlayer().addLunettesListener(lunettesEvent -> {
             for (Map.Entry<Case, List<ViewItem>> entry : itemsMap.entrySet()) {
-                Case key = entry.getKey();
                 List<ViewItem> itemViews = entry.getValue();
 
                 for (ViewItem itemView : itemViews) {
@@ -162,7 +160,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         for (Door door : controllerGame.getDoors()) {
             door.addOpenDoorListener(event -> {
                 Case c = grille.getCase(door.getY(), door.getX());
-                itemsMap.get(c).get(0).setImage(new Image("file:src/main/resources/texture/porte_ouverte.png"));
+                itemsMap.get(c).getFirst().setImage(new Image("file:src/main/resources/texture/porte_ouverte.png"));
                 imageKey.setVisible(false);
             });
         }
@@ -220,11 +218,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
         }
     }
 
-    public void stopMobs() {
-        for (ViewMob mob : mobs) {
-            mob.getControllerMob().stopMovement();
-        }
-    }
 
     private void initMobs() {
         for (Mob mob : controllerGame.getMobs()) {
