@@ -78,4 +78,6 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
         int caseSize = grille.getCaseSize();
         setPlayerPosition(event.getNew_x() * caseSize, event.getNew_y() * caseSize);
     }
+
+
 }

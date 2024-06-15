@@ -35,4 +35,5 @@ public class ViewMob extends ImageView implements PositionListener {
         this.setX(event.getNew_x()*caseSize);
         this.setY(event.getNew_y()*caseSize);
     }
+
 }

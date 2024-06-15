@@ -316,6 +316,8 @@ public class Jeu {
         }
         this.setMobs(mobs);
     }
+
+
     public  void generateBoss() {
             Boss boss= new Boss(0, 0, 100, "texture/boss.png", 500, 1);
         this.boss=boss;

@@ -12,7 +12,6 @@ import java.util.Random;
 
 public class ControllerGame {
     private Jeu modelJeu;
-    private ViewGame viewGame;
 
     public ControllerGame(Jeu modelJeu) {
         this.modelJeu = modelJeu;
@@ -139,10 +138,6 @@ public class ControllerGame {
                 item.trigger(modelJeu);
             }
         }
-    }
-
-    public void setVuew(ViewGame viewGame) {
-        this.viewGame = viewGame;
     }
 
     public Item getCurrentKey() {

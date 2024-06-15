@@ -3,14 +3,12 @@ package com.project.view;
 import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
 import com.project.controller.ControllerBoss;
-import com.project.controller.ControllerBoss;
 import com.project.event.ItemEvent;
 import com.project.event.ItemListener;
-import com.project.model.Case;
-import com.project.model.Grille;
-import com.project.model.Item;
-import com.project.model.Mob;
+import com.project.model.*;
 import com.project.model.modelItems.Door;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,12 +19,14 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-public class ViewGame extends AnchorPane implements ItemListener{
+
+public class ViewGame extends AnchorPane implements ItemListener {
 
     private ControllerGame controllerGame;
     private ViewPlayerWithHat player;
@@ -36,28 +36,79 @@ public class ViewGame extends AnchorPane implements ItemListener{
     private ImageView imageKey;
     private boolean isDraggingKey = false;
     private ViewBoss boss;
-
+    private List<Line> wallLines;
 
     public ViewGame(ControllerGame controllerGame) {
         itemsMap = new HashMap<>();
+        wallLines = new ArrayList<>();
         this.controllerGame = controllerGame;
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
 
-        //ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
-        //this.boss = new ViewBoss(controllerBoss);
-        System.out.println("level : " + controllerGame.getLevel());
-        this.grille = controllerGame.getGrilles().get(controllerGame.getLevel()-1);
+        imageKey = new ImageView();
+        imageKey.setFitWidth(35);
+        imageKey.setFitHeight(35);
+        imageKey.setX(controllerGame.getXKey());
+        imageKey.setY(controllerGame.getYKey());
 
+        System.out.println("level : " + controllerGame.getLevel());
+        updateBoard();
+        getChildren().add(imageKey);
+        getChildren().add(player);
+
+        this.setFocusTraversable(true);
+        this.setOnKeyPressed(event -> {
+            KeyCode code = event.getCode();
+            controllerGame.move(code);
+        });
+
+        controllerGame.getPlayer().addKeyListener(keyEvent -> {
+            if (keyEvent.getHasKey()) {
+                imageKey.setVisible(keyEvent.getHasKey());
+            }
+        });
+
+        controllerGame.getPlayer().addLunettesListener(lunettesEvent -> {
+            for (Map.Entry<Case, List<ViewItem>> entry : itemsMap.entrySet()) {
+                Case key = entry.getKey();
+                List<ViewItem> itemViews = entry.getValue();
+
+                for (ViewItem itemView : itemViews) {
+                    itemView.setVisible(!(lunettesEvent.isLunettes()));
+                }
+            }
+        });
+
+        controllerGame.getModelJeu().addLevelListener(levelEvent -> {
+            int level = levelEvent.getNew_level();
+            if (level == 1 || level == 2 || level == 3) {
+                TimelineManager.stopAllTimelines();
+                TimelineManager.removeTimelines();
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+                    controllerGame.getPlayer().resetPosition();
+                    controllerGame.getModelJeu().generateMobs();
+                    updateBoard();
+                }));
+                timeline.setCycleCount(1);
+                timeline.play();
+            }
+        });
+
+        addDragAndDropToImageKey();
+    }
+
+    private void updateBoard() {
+        clearWallLines();
+        removeMobs();
+        removeItems();
+        this.grille = controllerGame.getGrilles().get(controllerGame.getLevel() - 1);
         int nbLignes = grille.getNbLignes();
         int nbColonnes = grille.getNbColonnes();
-        int caseSize = grille.getCaseSize(); // Taille de chaque cellule en pixels
+        int caseSize = grille.getCaseSize();
 
-        // Fond noir
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
-        //On set up le niveau
-        // Dessine la grille
+
         for (int i = 0; i < nbLignes; i++) {
             for (int j = 0; j < nbColonnes; j++) {
                 Case c = grille.getGrille().get(i).get(j);
@@ -68,52 +119,24 @@ public class ViewGame extends AnchorPane implements ItemListener{
                 double y = i * caseSize;
 
                 if (c.isWallN()) {
-                    drawWall(x, y, x + caseSize, y); // Mur nord
+                    drawWall(x, y, x + caseSize, y);
                 }
                 if (c.isWallS()) {
-                    drawWall(x, y + caseSize, x + caseSize, y + caseSize); // Mur sud
+                    drawWall(x, y + caseSize, x + caseSize, y + caseSize);
                 }
                 if (c.isWallW()) {
-                    drawWall(x, y, x, y + caseSize); // Mur ouest
+                    drawWall(x, y, x, y + caseSize);
                 }
                 if (c.isWallE()) {
-                    drawWall(x + caseSize, y, x + caseSize, y + caseSize); // Mur est
+                    drawWall(x + caseSize, y, x + caseSize, y + caseSize);
                 }
                 addItem(c);
             }
         }
-        //Place la clé
-        // On set up l'image de la clé à ramasser dans le menu a droite
-        imageKey = new ImageView();
-        imageKey.setImage(new Image("file:src/main/resources/"+controllerGame.getCurrentKey().getTexture()));
-        imageKey.setFitWidth(35);
-        imageKey.setFitHeight(35);
-        imageKey.setX(controllerGame.getXKey());
-        imageKey.setY(controllerGame.getYKey());
-        getChildren().add(imageKey);
-        //Invisible tant que pas ramassée
+        imageKey.setImage(new Image("file:src/main/resources/" + controllerGame.getCurrentKey().getTexture()));
         imageKey.setVisible(false);
         imageKey.toFront();
-
-        // Dessine le joueur
-        getChildren().add(player);
-        // Initialise les mobs
         initMobs();
-        //initBoss();
-
-        this.setFocusTraversable(true);
-        this.setOnKeyPressed(event -> {
-            KeyCode code = event.getCode();
-            controllerGame.move(code);
-        });
-
-        //ajout du listener de la récupération de la clé
-        //Ajout ecouteurs recupération clé
-        controllerGame.getPlayer().addKeyListener(keyEvent -> {
-            if (keyEvent.getHasKey()) {
-                imageKey.setVisible(keyEvent.getHasKey());
-            }
-        });
 
         for (Door door : controllerGame.getDoors()) {
             door.addOpenDoorListener(event -> {
@@ -122,27 +145,33 @@ public class ViewGame extends AnchorPane implements ItemListener{
                 imageKey.setVisible(false);
             });
         }
+        player.toFront();
+    }
 
-        controllerGame.getPlayer().addLunettesListener(lunettesEvent -> {
-            for (Map.Entry<Case, List<ViewItem>> entry : itemsMap.entrySet()) {
-                Case key = entry.getKey();
-                List<ViewItem> itemViews = entry.getValue();
+    private void removeItems() {
+        for (Map.Entry<Case, List<ViewItem>> entry : itemsMap.entrySet()) {
+            Case key = entry.getKey();
+            List<ViewItem> itemViews = entry.getValue();
 
-                for (ViewItem itemView : itemViews) {
-                    // Faites quelque chose avec chaque ViewItem
-                    itemView.setVisible(!(lunettesEvent.isLunettes()));
-                }
+            for (ViewItem itemView : itemViews) {
+                getChildren().remove(itemView);
             }
-        });
+        }
+        itemsMap.clear();
+    }
 
-        //Ajout du drag and drop
-        addDragAndDropToImageKey();
+    private void clearWallLines() {
+        for (Line line : wallLines) {
+            getChildren().remove(line);
+        }
+        wallLines.clear();
     }
 
     private void drawWall(double startX, double startY, double endX, double endY) {
         Line line = new Line(startX, startY, endX, endY);
         line.setStroke(Color.BLUE);
         line.setStrokeWidth(2);
+        wallLines.add(line);
         getChildren().add(line);
     }
 
@@ -160,7 +189,6 @@ public class ViewGame extends AnchorPane implements ItemListener{
         itemsMap.put(c, itemViews);
     }
 
-
     private void removeItem(Case c) {
         List<ViewItem> itemViews = itemsMap.get(c);
         if (itemViews != null) {
@@ -171,7 +199,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
         }
     }
 
-    public void stopMobs(){
+    public void stopMobs() {
         for (ViewMob mob : mobs) {
             mob.getControllerMob().stopMovement();
         }
@@ -187,18 +215,23 @@ public class ViewGame extends AnchorPane implements ItemListener{
             viewMob.toFront();
         }
     }
-    public void stopBoss(){
 
+    public void stopBoss() {
         boss.getControllerBoss().stopMovement();
+    }
 
+    private void removeMobs() {
+        for (ViewMob mob : mobs) {
+            getChildren().remove(mob);
+        }
+        mobs.clear();
     }
 
     private void initBoss() {
         for (Mob mob : controllerGame.getMobs()) {
-            ControllerBoss controllerBoss = new ControllerBoss( controllerGame.getModelJeu());
+            ControllerBoss controllerBoss = new ControllerBoss(controllerGame.getModelJeu());
             ViewBoss viewboss = new ViewBoss(controllerBoss);
             controllerGame.getModelJeu().getBoss().setPositionListener(viewboss);
-
             getChildren().add(viewboss);
         }
     }
@@ -228,7 +261,7 @@ public class ViewGame extends AnchorPane implements ItemListener{
                 isDraggingKey = false;
                 int x = controllerGame.mapXtoCaseX(event.getX());
                 int y = controllerGame.mapYtoCaseY(event.getY());
-                controllerGame.openDoor(x,y);
+                controllerGame.openDoor(x, y);
                 imageKey.setX(controllerGame.getXKey());
                 imageKey.setY(controllerGame.getYKey());
             }

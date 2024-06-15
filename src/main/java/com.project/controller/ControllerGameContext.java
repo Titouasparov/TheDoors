@@ -62,7 +62,6 @@ public class ControllerGameContext {
         //On crée la vue qui va contenir le labyrinthe, joueurs, mobs et items
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
-        controllerGame.setVuew(viewGame);
         board.getChildren().add(viewGame);
 
         //On affiche les vies
@@ -121,25 +120,13 @@ public class ControllerGameContext {
         modelJeu.addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
             if (level == 1) {
-                TimelineManager.stopAllTimelines();
-                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 1");
-                modelJeu.getPlayer().resetPosition();
-                modelJeu.generateMobs();
+
             } else if (level == 2) {
-                TimelineManager.stopAllTimelines();
-                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 2");
-                modelJeu.getPlayer().resetPosition();
-                modelJeu.generateMobs();
-                updateBoard();
+
             } else if (level == 3) {
-                TimelineManager.stopAllTimelines();
-                TimelineManager.removeTimelines();
                 levelLabel.setText("Niveau 3");
-                modelJeu.getPlayer().resetPosition();
-                modelJeu.generateMobs();
-                updateBoard();
             }
         });
 

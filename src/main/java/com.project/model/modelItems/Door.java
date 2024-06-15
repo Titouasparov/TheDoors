@@ -15,6 +15,7 @@ public abstract class Door extends Item {
     };
     @Override
     public void trigger(Jeu game) {
+        int newLvl = game.getLevel() + 1;
         System.out.println("Door triggered");
         if (isOpen) {
             if(game.getLevel()==3){
@@ -22,7 +23,7 @@ public abstract class Door extends Item {
             }
             System.out.println("Door is open");
             if (game.getLevel()<3){
-                game.setLevel(game.getLevel()+1);
+                game.setLevel(newLvl);
             }
         }
     }
