@@ -121,6 +121,10 @@ public class Jeu {
     public ArrayList<Grille> getGrilles() {
         return grilles;
     }
+    public int getSecondsElapsed() {
+        return secondsElapsed;
+    }
+
 
     public Player getPlayer() {
         return player;

@@ -11,16 +11,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerEnd">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerEnd">
    <children>
       <ImageView fitHeight="800.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
             <Image url="@../../texture/MenuImage.jpg" />
          </image>
       </ImageView>
-      <VBox layoutX="-1.0" layoutY="-2.0" prefHeight="800.0" prefWidth="1000.0">
+      <VBox alignment="CENTER" prefHeight="800.0" prefWidth="1000.0" spacing="10.0">
          <children>
-            <Label id="victory" fx:id="victory" alignment="CENTER" prefHeight="157.0" prefWidth="1003.0" text="Victory" textFill="#6ec1eb">
+            <Label id="victory" fx:id="victory" alignment="CENTER" contentDisplay="CENTER" prefHeight="157.0" prefWidth="1003.0" text="Victory" textFill="#6ec1eb">
                <font>
                   <Font name="Wide Latin" size="44.0" />
                </font>
@@ -31,27 +31,21 @@
                   <Insets top="30.0" />
                </padding>
             </Label>
-            <Label text="Score:" textFill="#6ec1eb">
+            <Label alignment="CENTER" contentDisplay="CENTER" text="Score:" textFill="#6ec1eb">
                <effect>
                   <Glow level="1.0" />
                </effect>
                <font>
                   <Font name="Wide Latin" size="30.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="420.0" top="20.0" />
-               </VBox.margin>
             </Label>
-            <Label id="timer" fx:id="timer" text="XX:XX" textFill="#6ec1eb">
+            <Label id="timer" fx:id="timer" alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="XX:XX" textFill="#6ec1eb">
                <effect>
                   <Glow level="1.0" />
                </effect>
                <font>
                   <Font name="Wide Latin" size="25.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="420.0" top="20.0" />
-               </VBox.margin>
             </Label>
             <Label text="Meilleurs scores:" textFill="#6ec1eb">
                <effect>
@@ -60,9 +54,6 @@
                <font>
                   <Font name="Wide Latin" size="26.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="325.0" top="50.0" />
-               </VBox.margin>
             </Label>
             <Label id="best1" fx:id="best1" text="XX:XX" textFill="#6ec1eb">
                <effect>
@@ -71,9 +62,6 @@
                <font>
                   <Font name="Wide Latin" size="20.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="435.0" top="15.0" />
-               </VBox.margin>
             </Label>
             <Label id="best2" fx:id="best2" text="XX:XX" textFill="#6ec1eb">
                <effect>
@@ -82,9 +70,6 @@
                <font>
                   <Font name="Wide Latin" size="20.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="435.0" top="15.0" />
-               </VBox.margin>
             </Label>
             <Label id="best3" fx:id="best3" text="XX:XX" textFill="#6ec1eb">
                <effect>
@@ -93,19 +78,13 @@
                <font>
                   <Font name="Wide Latin" size="20.0" />
                </font>
-               <VBox.margin>
-                  <Insets left="435.0" top="15.0" />
-               </VBox.margin>
             </Label>
-            <HBox prefHeight="222.0" prefWidth="1000.0">
+            <HBox alignment="CENTER" prefHeight="222.0" prefWidth="1000.0" spacing="70.0">
                <children>
                   <Button id="buttonRejouer" fx:id="buttonRejouer" mnemonicParsing="false" opacity="0.72" prefHeight="80.0" prefWidth="280.0" text="Rejouer" textFill="#632772">
                      <font>
                         <Font name="Wide Latin" size="31.0" />
                      </font>
-                     <HBox.margin>
-                        <Insets left="170.0" top="50.0" />
-                     </HBox.margin>
                      <effect>
                         <Glow level="0.71" />
                      </effect>
@@ -114,9 +93,6 @@
                      <font>
                         <Font name="Wide Latin" size="31.0" />
                      </font>
-                     <HBox.margin>
-                        <Insets left="85.0" top="50.0" />
-                     </HBox.margin>
                      <effect>
                         <Glow level="0.71" />
                      </effect>

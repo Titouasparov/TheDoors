@@ -36,7 +36,6 @@ public class ControllerGameContext {
     @FXML
     Label levelLabel;
     private Timeline timeline;
-    private int timeSeconds = 0;
     private ControllerGame controllerGame;
 
     @FXML
@@ -163,8 +162,8 @@ public class ControllerGameContext {
 
     private void startTimer() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            timeSeconds++;
-            timer.setText("Temps : "+formatTime(timeSeconds));
+            modelJeu.updateTimer();
+            timer.setText("Temps : "+formatTime(modelJeu.getSecondsElapsed()));
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
