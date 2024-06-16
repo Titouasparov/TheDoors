@@ -9,9 +9,9 @@ import javafx.util.Duration;
 import java.util.*;
 
 public class ControllerBoss {
-    private Boss boss;
-    private Timeline timeline;
-    private Jeu modelJeu;
+    private final Boss boss;
+    private final Timeline timeline;
+    private final Jeu modelJeu;
     private List<Entity.Direction> currentPath; // Chemin actuel vers le joueur
     private int currentPathIndex; // Index de la prochaine direction dans currentPath
     private int stepsToNextCell; // Nombre de frames restantes pour atteindre la prochaine case
@@ -21,7 +21,7 @@ public class ControllerBoss {
         this.modelJeu = modelJeu;
 
         // Création de la Timeline avec un KeyFrame
-        timeline = new Timeline(new KeyFrame(Duration.ZERO, e -> moveBoss()),
+        timeline = new Timeline(new KeyFrame(Duration.ZERO, _ -> moveBoss()),
                 new KeyFrame(Duration.millis(boss.getSpeed() * 5))); // Ajuster la vitesse si nécessaire
         timeline.setCycleCount(Animation.INDEFINITE); // Pour une répétition indéfinie
 
@@ -47,7 +47,7 @@ public class ControllerBoss {
             List<List<Entity.Direction>> allPaths = findAllPathsToPlayer();
             if (!allPaths.isEmpty()) {
                 // Choix du premier chemin trouvé pour se déplacer case par case
-                currentPath = allPaths.get(0);
+                currentPath = allPaths.getFirst();
                 currentPathIndex = 0;
                 stepsToNextCell = 0;
             } else {
@@ -129,7 +129,7 @@ public class ControllerBoss {
             while (currentNode.parent != null) {
                 List<Entity.Direction> path = new ArrayList<>();
                 while (currentNode.parent != null) {
-                    path.add(0, getDirection(currentNode.parent, currentNode));
+                    path.addFirst(getDirection(currentNode.parent, currentNode));
                     currentNode = currentNode.parent;
                 }
                 allPaths.add(path);
@@ -194,7 +194,7 @@ public class ControllerBoss {
         return modelJeu.getPlayer().getX() == x && modelJeu.getPlayer().getY() == y;
     }
 
-    private class Node {
+    private static class Node {
         int x, y;
         Node parent;
         int g, h, f;

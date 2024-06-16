@@ -1,8 +1,8 @@
 package com.project.controller;
 
+import com.project.audio.Media;
 import com.project.model.*;
 import com.project.model.modelItems.*;
-import com.project.view.ViewGame;
 import javafx.scene.input.KeyCode;
 
 
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Random;
 
 public class ControllerGame {
-    private Jeu modelJeu;
+    private final Jeu modelJeu;
 
     public ControllerGame(Jeu modelJeu) {
         this.modelJeu = modelJeu;
@@ -100,7 +100,7 @@ public class ControllerGame {
 
     private boolean isItem(int x, int y) {
         Case c = modelJeu.getGrilles().get(modelJeu.getLevel() - 1).getCase(y, x);
-        return c.getItems().size() > 0;
+        return !c.getItems().isEmpty();
     }
 
     private void checkCollision(int x, int y, KeyCode code) {
@@ -123,6 +123,9 @@ public class ControllerGame {
         }
 
         if (isMob(nextX, nextY)) {
+            if (!(modelJeu.getPlayer().isInvincible())){
+                Media.playHit();
+            }
             modelJeu.getPlayer().retirerVie();
         }
 
@@ -145,8 +148,8 @@ public class ControllerGame {
     }
 
     public double getXKey() {
-        int caseSize = modelJeu.getGrilles().get(0).getCaseSize();
-        return modelJeu.getGrilles().get(0).getNbColonnes()*caseSize+20;
+        int caseSize = modelJeu.getGrilles().getFirst().getCaseSize();
+        return modelJeu.getGrilles().getFirst().getNbColonnes()*caseSize+20;
     }
 
     public double getYKey() {
@@ -154,11 +157,11 @@ public class ControllerGame {
     }
 
     public int mapXtoCaseX (double x) {
-        return (int) x / modelJeu.getGrilles().get(0).getCaseSize();
+        return (int) x / modelJeu.getGrilles().getFirst().getCaseSize();
     }
 
     public int mapYtoCaseY (double y) {
-        return (int) y / modelJeu.getGrilles().get(0).getCaseSize();
+        return (int) y / modelJeu.getGrilles().getFirst().getCaseSize();
     }
 
 
@@ -178,8 +181,8 @@ public class ControllerGame {
                     ArrayList<Item> items = c.getItems();
 
                     for (Item item : items) {
-                        if (item instanceof Door && isRightDoor((Door) item, key)) {
-                            Door door = (Door) item;
+                        if (item instanceof Door door && isRightDoor((Door) item, key)) {
+                            Media.playDoor();
                             door.setIsOpen(true);
                         }
                     }
@@ -190,12 +193,9 @@ public class ControllerGame {
     }
 
     private boolean isRightDoor(Door door, Key key) {
-        if ((key instanceof KeyBlue && door instanceof DoorBlue) ||
+        return (key instanceof KeyBlue && door instanceof DoorBlue) ||
                 (key instanceof KeyRed && door instanceof DoorRed) ||
-                (key instanceof KeyPurple && door instanceof DoorPurple)) {
-            return true;
-        }
-        return false;
+                (key instanceof KeyPurple && door instanceof DoorPurple);
     }
 
     public ArrayList<Door> getDoors() {

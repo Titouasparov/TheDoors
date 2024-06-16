@@ -1,5 +1,6 @@
 package com.project.controller;
 
+import com.project.audio.Media;
 import com.project.model.*;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -44,10 +45,9 @@ public class ControllerMob {
             int newx = mob.getX();
             int newy = mob.getY();
             if (isPlayer(newx, newy)) {
-                System.out.println("mob to player");
-                System.out.println(mob.getX());
-                System.out.println(mob.getY());
-                System.out.println(modelJeu.getLevel());
+                if (!(modelJeu.getPlayer().isInvincible())){
+                    Media.playHit();
+                }
                 modelJeu.getPlayer().retirerVie();
             }
         }

@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.audio.Media;
 import com.project.model.Jeu;
 import com.project.model.Player;
 import javafx.fxml.FXML;
@@ -72,20 +73,31 @@ public class ControllerSkinSelection {
         updateSkin();
 
         ButtonLeft1.setOnAction(e -> {
+            Media.playClick();
             if (currentHatIndex > 0) {
                 currentHatIndex--;
+                updateHat();
+            }
+            else {
+                currentHatIndex = hats.length - 1;
                 updateHat();
             }
         });
 
         ButtonRight1.setOnAction(e -> {
+            Media.playClick();
             if (currentHatIndex < hats.length - 1) {
                 currentHatIndex++;
+                updateHat();
+            }
+            else {
+                currentHatIndex = 0;
                 updateHat();
             }
         });
 
         ButtonLeft2.setOnAction(e -> {
+            Media.playClick();
             if (currentSkinIndex > 0) {
                 currentSkinIndex--;
                 updateSkin();
@@ -97,6 +109,7 @@ public class ControllerSkinSelection {
         });
 
         ButtonRight2.setOnAction(e -> {
+            Media.playClick();
             if (currentSkinIndex < skins.length - 1) {
                 currentSkinIndex++;
                 updateSkin();
@@ -108,6 +121,7 @@ public class ControllerSkinSelection {
         });
 
         ButtonValider.setOnAction(e -> {
+            Media.playClick();
             String newSkin = skins[currentSkinIndex]; // Obtenez le nouveau skin à partir du tableau skins
             player.setSkinBody("texture/"+newSkin); // Modifie skin joueur via setter
 
@@ -117,6 +131,7 @@ public class ControllerSkinSelection {
         });
 
         ButtonMenu.setOnAction(e -> {
+            Media.playClick();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
             try {

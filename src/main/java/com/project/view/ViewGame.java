@@ -1,5 +1,6 @@
 package com.project.view;
 
+import com.project.audio.Media;
 import com.project.controller.ControllerGame;
 import com.project.controller.ControllerMob;
 import com.project.controller.ControllerBoss;
@@ -85,6 +86,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
                 TimelineManager.stopAllTimelines();
                 TimelineManager.removeTimelines();
                 showTransitionScreen();
+                Media.playLvlUp();
                 controllerGame.getModelJeu().generateMobs();
                 controllerGame.getPlayer().resetPosition();
             }

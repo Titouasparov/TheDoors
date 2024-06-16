@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.audio.Media;
 import com.project.model.Jeu;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
@@ -25,11 +25,12 @@ public class ControllerMenu {
     private Jeu modelJeu;
 
     public void initialize() throws IOException {
-        System.out.println("Menu initialized");
+        Media.playMainTheme();
     }
 
     private void init(){
         buttonJouer.setOnAction(e -> {
+            Media.playClick();
             if (diff.getSelectedToggle() != null) {
                 RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
                 String diffString = selectedRadioButton.getText();
@@ -55,6 +56,7 @@ public class ControllerMenu {
             stage.setScene(scene);
         });
         buttonSkin.setOnAction(e -> {
+            Media.playClick();
             if(modelJeu.getPlayer() == null){
                 modelJeu.createPlayer();
             }

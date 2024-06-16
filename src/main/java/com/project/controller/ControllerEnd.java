@@ -2,7 +2,6 @@ package com.project.controller;
 
 import com.project.Main;
 import com.project.model.Jeu;
-import com.project.model.Player;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

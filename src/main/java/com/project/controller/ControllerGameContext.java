@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.audio.Media;
 import com.project.model.Jeu;
 import com.project.model.TimelineManager;
 import com.project.view.ViewGame;
@@ -94,6 +95,8 @@ public class ControllerGameContext {
                         try {
                             TimelineManager.stopAllTimelines();
                             TimelineManager.removeTimelines();
+                            Media.stopMainTheme();
+                            Media.playGameOver();
                             Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                             ControllerEnd controllerEnd = fxmlLoader.getController();
                             controllerEnd.setModelJeu(modelJeu);
