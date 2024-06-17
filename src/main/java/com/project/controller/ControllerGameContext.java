@@ -58,6 +58,7 @@ public class ControllerGameContext {
     @FXML
     public void initialize() {
         startTimer();
+        Media.playMainTheme();
     }
 
     /**
