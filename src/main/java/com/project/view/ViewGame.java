@@ -85,6 +85,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         // Ajoute un écouteur pour la clé
         controllerGame.getPlayer().addKeyListener(keyEvent -> {
             if (keyEvent.getHasKey()) {
+                Media.playKey();
                 imageKey.setVisible(keyEvent.getHasKey());
             }
         });

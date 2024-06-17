@@ -109,6 +109,7 @@ public class ControllerGameContext {
 
         modelJeu.getPlayer().addGlueListener(glueEvent -> {
             if (glueEvent.isGlue()) {
+                Media.playGlue();
                 Image image = new Image("file:src/main/resources/texture/colle.png");
                 glueImage.setImage(image);
             } else {
@@ -118,6 +119,7 @@ public class ControllerGameContext {
 
         modelJeu.getPlayer().addJackListener(jackEvent -> {
             if (jackEvent.isJack()) {
+                Media.playJack();
                 Image image = new Image("file:src/main/resources/texture/Jack-Daniels-PNG-Isolated-Photo.png");
                 jackImage.setImage(image);
             } else {

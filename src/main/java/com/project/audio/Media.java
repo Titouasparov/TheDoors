@@ -14,6 +14,11 @@ public class Media {
     private static MediaPlayer clickMediaPlayer;
     private static MediaPlayer lvlup;
     private static MediaPlayer game_overMediaPlayer;
+    private static MediaPlayer glueMediaPlayer;
+    private static MediaPlayer jackMediaPlayer;
+    private static MediaPlayer shieldMediaPlayer;
+    private static MediaPlayer portalMediaPlayer;
+    private static MediaPlayer keyMediaPlayer;
 
     // Bloc statique pour initialiser les MediaPlayer
     static {
@@ -49,6 +54,31 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/game_over.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         game_overMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de glue
+        musicFilePath = Media.class.getResource("/music/glue.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        glueMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de jack
+        musicFilePath = Media.class.getResource("/music/jack.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        jackMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de shield
+        musicFilePath = Media.class.getResource("/music/shield.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        shieldMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de portal
+        musicFilePath = Media.class.getResource("/music/portal.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        portalMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de key
+        musicFilePath = Media.class.getResource("/music/key.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        keyMediaPlayer = new MediaPlayer(sound);
     }
 
     /**
@@ -107,6 +137,61 @@ public class Media {
         game_overMediaPlayer.seek(game_overMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
         game_overMediaPlayer.play();
     }
+
+    /**
+     * Joue le son de key.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playKey() {
+        keyMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        keyMediaPlayer.seek(keyMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        keyMediaPlayer.play();
+    }
+
+    /**
+     * Joue le son de glue.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playGlue() {
+        glueMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        glueMediaPlayer.seek(glueMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        glueMediaPlayer.play();
+    }
+
+    /**
+     * Joue le son de jack.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playJack() {
+        jackMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        jackMediaPlayer.seek(jackMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        jackMediaPlayer.play();
+    }
+
+    /**
+     * Joue le son de shield.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playShield() {
+        shieldMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        shieldMediaPlayer.seek(shieldMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        shieldMediaPlayer.play();
+    }
+
+    /**
+     * Joue le son de portal.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playPortal() {
+        portalMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        portalMediaPlayer.seek(portalMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        portalMediaPlayer.play();
+    }
+
+    public static void stopShield() {
+        shieldMediaPlayer.stop();
+    }
+
 
     /**
      * Arrête la lecture de la musique de fond principale.

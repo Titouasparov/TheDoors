@@ -94,34 +94,34 @@ public class ControllerGame {
         boolean cinquante = random.nextBoolean();
 
         if (getPlayer().getjacked()) {
-            if (code == KeyCode.UP && !casePlayer.isWallS()) {
+            if ((code == KeyCode.UP || code == KeyCode.Z) && !casePlayer.isWallS()) {
                 modelJeu.getPlayer().move(Entity.Direction.DOWN);
                 checkCollision(x, y, KeyCode.DOWN);
-            } else if (code == KeyCode.DOWN && !casePlayer.isWallN()) {
+            } else if ((code == KeyCode.DOWN ||code == KeyCode.S) && !casePlayer.isWallN()) {
                 modelJeu.getPlayer().move(Entity.Direction.UP);
                 checkCollision(x, y, KeyCode.UP);
-            } else if (code == KeyCode.LEFT && !casePlayer.isWallE()) {
+            } else if ((code == KeyCode.LEFT || code == KeyCode.Q )&& !casePlayer.isWallE()) {
                 modelJeu.getPlayer().move(Entity.Direction.RIGHT);
                 checkCollision(x, y, KeyCode.RIGHT);
-            } else if (code == KeyCode.RIGHT && !casePlayer.isWallW()) {
+            } else if ((code == KeyCode.RIGHT || code == KeyCode.D)&& !casePlayer.isWallW()) {
                 modelJeu.getPlayer().move(Entity.Direction.LEFT);
                 checkCollision(x, y, KeyCode.LEFT);
             }
         } else if (getPlayer().isGlued() && cinquante || getPlayer().isGlued() && cinquante && getPlayer().getjacked()) {
             // Si le joueur est collé, ne rien faire.
         } else {
-            if (code == KeyCode.UP && !casePlayer.isWallN()) {
+            if ((code == KeyCode.UP || code == KeyCode.Z) && !casePlayer.isWallN()) {
                 modelJeu.getPlayer().move(Entity.Direction.UP);
-                checkCollision(x, y, code);
-            } else if (code == KeyCode.DOWN && !casePlayer.isWallS()) {
+                checkCollision(x, y, KeyCode.UP);
+            } else if ((code == KeyCode.DOWN || code == KeyCode.S) && !casePlayer.isWallS()) {
                 modelJeu.getPlayer().move(Entity.Direction.DOWN);
-                checkCollision(x, y, code);
-            } else if (code == KeyCode.LEFT && !casePlayer.isWallW()) {
+                checkCollision(x, y, KeyCode.DOWN);
+            } else if ((code == KeyCode.LEFT || code == KeyCode.Q)&& !casePlayer.isWallW()) {
                 modelJeu.getPlayer().move(Entity.Direction.LEFT);
-                checkCollision(x, y, code);
-            } else if (code == KeyCode.RIGHT && !casePlayer.isWallE()) {
+                checkCollision(x, y, KeyCode.LEFT);
+            } else if ((code == KeyCode.RIGHT || code == KeyCode.D)&& !casePlayer.isWallE()) {
                 modelJeu.getPlayer().move(Entity.Direction.RIGHT);
-                checkCollision(x, y, code);
+                checkCollision(x, y, KeyCode.RIGHT);
             }
         }
     }
@@ -252,8 +252,8 @@ public class ControllerGame {
     /**
      * Ouvre les portes autour d'une certaine position si la clé correspondante est présente.
      *
-     * @param x La position x.
-     * @param y La position y.
+     * @param x La position x de la clé drop.
+     * @param y La position y de la clé drop.
      */
     public void openDoor(int x, int y) {
         Grille grille = modelJeu.getGrilles().get(modelJeu.getLevel() - 1);

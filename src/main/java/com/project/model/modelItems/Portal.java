@@ -1,5 +1,6 @@
 package com.project.model.modelItems;
 
+import com.project.audio.Media;
 import com.project.event.ItemEvent;
 import com.project.event.ItemListener;
 import com.project.model.Case;
@@ -64,7 +65,7 @@ public class Portal extends Item {
      */
     @Override
     public void trigger(Jeu game) {
-        Grille grille = game.getGrilles().get(game.getLevel() - 1);  // Récupère la grille correspondant au niveau actuel du jeu
+        Media.playPortal();
         game.getPlayer().setX(portal2.getX());  // Déplace le joueur vers la position X du deuxième portail
         game.getPlayer().setY(portal2.getY());  // Déplace le joueur vers la position Y du deuxième portail
     }

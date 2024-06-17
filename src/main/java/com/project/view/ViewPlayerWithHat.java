@@ -1,5 +1,6 @@
 package com.project.view;
 
+import com.project.audio.Media;
 import com.project.controller.ControllerGame;
 import com.project.event.*;
 import com.project.model.Grille;
@@ -81,11 +82,13 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
     public void invicibilityChanged(InvicibilityEvent event) {
         if (event.isInvincible()) {
             if (event.isCamouflage()) {
+                Media.playShield();
                 playerImage.setImage(new Image("file:src/main/resources/texture/mob2.png")); // Changer l'image du joueur en mode camouflage
             } else {
                 invincibleCircle.setVisible(true); // Afficher le cercle d'invincibilité
             }
         } else {
+            Media.stopShield();
             playerImage.setImage(new Image("file:src/main/resources/" + controllerGame.getPlayerSkin())); // Rétablir l'image normale du joueur
             invincibleCircle.setVisible(false); // Cacher le cercle d'invincibilité
         }
