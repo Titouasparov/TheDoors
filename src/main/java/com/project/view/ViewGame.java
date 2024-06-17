@@ -46,6 +46,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
+        controllerGame.getPlayer().addLunettesListener(player);
 
         imageKey = new ImageView();
         imageKey.setFitWidth(35);
