@@ -193,7 +193,7 @@ public class Jeu {
         this.createJack();
         this.createlunnette();
         this.createShield();
-        this.level=3;
+
     }
 
     /**
