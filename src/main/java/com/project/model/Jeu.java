@@ -144,7 +144,6 @@ public class Jeu {
 
 
     public void init(){
-        this.level =3;
         if(this.player == null){
             this.createPlayer();
         }
@@ -168,11 +167,14 @@ public class Jeu {
         this.removeLevelListener();
         this.removeVictoryListeners();
 
+
         this.player.removeInvicibilityListeners();
         this.player.removeHealthListeners();
         this.player.removeKeyListeners();
         this.player.removePositionListeners();
         this.player.removeLunettesListeners();
+        this.player.removeGlueListeners();
+        this.player.removeJackListeners();
 
         this.level = 1;
         this.secondsElapsed = 0;

@@ -36,6 +36,13 @@ public class ControllerGameContext {
     Label timer;
     @FXML
     Label levelLabel;
+    @FXML
+    ImageView jackImage;
+    @FXML
+    ImageView lunetteImage;
+    @FXML
+    ImageView glueImage;
+
     private Timeline timeline;
     private ControllerGame controllerGame;
 
@@ -77,10 +84,38 @@ public class ControllerGameContext {
                 afficherVie2();
                 afficherVie1();
             }
-        }
-        ;
+        };
 
         //Ajout des listeners
+
+        //Image indiquant si le joueur a les lunettes
+        modelJeu.getPlayer().addLunettesListener(lunettesEvent -> {
+            if (lunettesEvent.isLunettes()) {
+                Image image = new Image("file:src/main/resources/texture/lunette.png");
+                lunetteImage.setImage(image);
+            } else {
+                lunetteImage.setImage(null);
+            }
+        });
+        //Image indiquant si le joueur a la glue
+        modelJeu.getPlayer().addGlueListener(glueEvent -> {
+            if (glueEvent.isGlue()) {
+                Image image = new Image("file:src/main/resources/texture/colle.png");
+                glueImage.setImage(image);
+            } else {
+                glueImage.setImage(null);
+            }
+        });
+
+        //Image indiquant si le joueur a le jack
+        modelJeu.getPlayer().addJackListener(jackEvent -> {
+            if (jackEvent.isJack()) {
+                Image image = new Image( "file:src/main/resources/texture/Jack-Daniels-PNG-Isolated-Photo.png");
+                jackImage.setImage(image);
+            } else {
+                jackImage.setImage(null);
+            }
+        });
         //Ajout ecouteurs changement de vie
         modelJeu.getPlayer().addHealthListener(healthEvent -> {
             if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false) {
