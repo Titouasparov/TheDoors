@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -182,6 +183,28 @@ public class ControllerGameContext {
                 } catch (IOException ex) {
                     throw new RuntimeException(ex);
                 }
+            }
+        });
+
+        board.setOnKeyPressed(event -> {
+            KeyCode code = event.getCode();
+            if (code == KeyCode.ESCAPE) {
+                TimelineManager.stopMovementTimeLines();
+                TimelineManager.removeTimelines();
+                timeline.stop();
+                modelJeu.reset();
+                controllerGame.getModelJeu().reset();
+                FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
+                Scene scene = null;
+                try {
+                    scene = new Scene(fxmlLoader.load(), 1000, 800);
+                    ControllerMenu controllerMenu = fxmlLoader.getController();
+                    controllerMenu.setModel(controllerGame.getModelJeu());
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+                Stage stage = (Stage) board.getScene().getWindow();
+                stage.setScene(scene); // Met en pause le jeu si la touche Echap est pressée);
             }
         });
     }

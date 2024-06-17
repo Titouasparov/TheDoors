@@ -1,7 +1,9 @@
 package com.project.view;
 
+import com.project.Main;
 import com.project.audio.Media;
 import com.project.controller.ControllerGame;
+import com.project.controller.ControllerMenu;
 import com.project.controller.ControllerMob;
 import com.project.controller.ControllerBoss;
 import com.project.event.ItemEvent;
@@ -10,7 +12,9 @@ import com.project.model.*;
 import com.project.model.modelItems.Door;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,8 +25,10 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -72,12 +78,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         this.setFocusTraversable(true); // Permet à la vue d'obtenir le focus pour les événements clavier
         this.setOnKeyPressed(event -> {
             KeyCode code = event.getCode();
-            if (code == KeyCode.ESCAPE) {
-                controllerGame.pauseGame(); // Met en pause le jeu si la touche Echap est pressée
-            }
-            else{
-                controllerGame.move(code); // Gère les déplacements du joueur selon la touche pressée
-            }
+            controllerGame.move(code); // Gère les déplacements du joueur selon la touche pressée
         });
 
 
