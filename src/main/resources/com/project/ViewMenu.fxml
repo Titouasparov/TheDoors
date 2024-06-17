@@ -22,17 +22,6 @@
         </ImageView>
         <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="800.0" prefWidth="1000.0">
             <children>
-            <Button id="buttonRegle" fx:id="buttonRegle" mnemonicParsing="false" opacity="0.59" prefHeight="40.0" prefWidth="105.0" text="Regles" textFill="#632772">
-               <VBox.margin>
-                  <Insets left="894.0" />
-               </VBox.margin>
-               <font>
-                  <Font name="Wide Latin" size="15.0" />
-               </font>
-               <effect>
-                  <Glow level="0.72" />
-               </effect>
-            </Button>
                 <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="122.0" prefWidth="500.0" text="Menu Principal" textAlignment="CENTER" textFill="#6ec1eb">
                     <font>
                         <Font name="Wide Latin" size="34.0" />
@@ -55,12 +44,23 @@
                   <Insets top="100.0" />
                </VBox.margin>
                 </Button>
+            <Button id="buttonRegle" fx:id="buttonRegle" minHeight="70.0" minWidth="550.0" mnemonicParsing="false" opacity="0.7" prefHeight="80.0" prefWidth="550.0" text="Regles" textFill="#632772">
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Wide Latin" size="30.0" />
+               </font>
+               <effect>
+                  <Glow level="0.84" />
+               </effect>
+            </Button>
                 <Button id="ButtonSkin" fx:id="buttonSkin" minHeight="70.0" mnemonicParsing="false" opacity="0.7" prefHeight="100.0" prefWidth="550.0" text="Changer de Skin" textFill="#632772">
                     <font>
                         <Font name="Wide Latin" size="27.0" />
                     </font>
                     <VBox.margin>
-                        <Insets top="100.0" />
+                        <Insets top="30.0" />
                     </VBox.margin>
                     <effect>
                         <Glow level="0.9" />
@@ -124,7 +124,7 @@
                         </HBox>
                     </children>
                <VBox.margin>
-                  <Insets left="200.0" top="80.0" />
+                  <Insets left="200.0" top="60.0" />
                </VBox.margin>
                 </VBox>
             </children>
