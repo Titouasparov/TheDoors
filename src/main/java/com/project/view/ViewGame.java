@@ -158,6 +158,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         imageKey.setVisible(false);
         imageKey.toFront();
         initMobs();
+        initBoss();
 
         for (Door door : controllerGame.getDoors()) {
             door.addOpenDoorListener(event -> {
@@ -244,12 +245,10 @@ public class ViewGame extends AnchorPane implements ItemListener {
     }
 
     private void initBoss() {
-        for (Mob mob : controllerGame.getMobs()) {
-            ControllerBoss controllerBoss = new ControllerBoss(controllerGame.getModelJeu());
-            ViewBoss viewboss = new ViewBoss(controllerBoss);
-            controllerGame.getModelJeu().getBoss().setPositionListener(viewboss);
-            getChildren().add(viewboss);
-        }
+        ControllerBoss controllerBoss = new ControllerBoss(controllerGame.getModelJeu());
+        ViewBoss viewboss = new ViewBoss(controllerBoss);
+        controllerGame.getModelJeu().getBoss().setPositionListener(viewboss);
+        getChildren().add(viewboss);
     }
 
     @Override

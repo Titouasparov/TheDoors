@@ -61,7 +61,6 @@ public class Jeu {
         this.keys = new ArrayList<>();
         this.levelListeners = new ArrayList<>();
         this.doors = new ArrayList<>();
-        this.boss = new Boss(0, 0, 100, "texture/boss.png", 6000, 3);
     }
 
     public Boss getBoss() {
@@ -78,7 +77,6 @@ public class Jeu {
         this.doors = new ArrayList<>();
         this.victoire = false;
         this.victoryListeners = new ArrayList<>();
-        this.boss = new Boss(0, 0, 100, "texture/boss.png", 6000, 3);
     }
 
     public void updateTimer() {
@@ -111,7 +109,6 @@ public class Jeu {
     public void setLevel(int level){
         if (level >=0 && level <= 3){
             this.level = level;
-            //generateBoss();
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
@@ -155,6 +152,7 @@ public class Jeu {
         this.createPortails();
         this.createKey();
         this.generateMobs();
+        this.generateBoss();
         if (this.getDifficulty() != Difficulty.HARD){
             this.createLife();
         }
@@ -330,7 +328,7 @@ public class Jeu {
 
 
     public  void generateBoss() {
-            Boss boss= new Boss(0, 0, 100, "texture/boss.png", 500, 1);
+        Boss boss= new Boss(0, 0, 100, "texture/boss.png", 500, 1);
         this.boss=boss;
     }
 
