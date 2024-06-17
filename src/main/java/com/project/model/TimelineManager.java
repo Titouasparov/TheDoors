@@ -5,25 +5,40 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TimelineManager {
-    private static final List<Timeline> timelines = new ArrayList<>();
+    private static final List<Timeline> timeLinesMovement = new ArrayList<>();
+    private static List<Timeline> tempsJeu;
 
     public static void addTimeline(Timeline timeline) {
-        timelines.add(timeline);
+        timeLinesMovement.add(timeline);
     }
 
-    public static void stopAllTimelines() {
-        for (Timeline timeline : timelines) {
+    public static void stopMovementTimeLines() {
+        for (Timeline timeline : timeLinesMovement) {
             timeline.stop();
         }
-        timelines.clear();
+        timeLinesMovement.clear();
     }
 
     public static void removeTimeline(Timeline timeline) {
-        timelines.remove(timeline);
+        timeLinesMovement.remove(timeline);
     }
 
     public static void removeTimelines() {
-        timelines.clear();
+        timeLinesMovement.clear();
+    }
+
+    public static void addTempsJeu(Timeline tempsJeu) {
+        TimelineManager.tempsJeu.add(tempsJeu);
+    }
+
+    public static void removeTempsJeu() {
+        tempsJeu.clear();
+    }
+
+    public static void stopTempsJeu() {
+        for (Timeline timeline : tempsJeu) {
+            timeline.stop();
+        }
     }
 
 }

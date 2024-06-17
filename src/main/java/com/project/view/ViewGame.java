@@ -1,7 +1,9 @@
 package com.project.view;
 
+import com.project.Main;
 import com.project.audio.Media;
 import com.project.controller.ControllerGame;
+import com.project.controller.ControllerMenu;
 import com.project.controller.ControllerMob;
 import com.project.controller.ControllerBoss;
 import com.project.event.ItemEvent;
@@ -10,7 +12,9 @@ import com.project.model.*;
 import com.project.model.modelItems.Door;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,8 +25,10 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -75,6 +81,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
             controllerGame.move(code); // Gère les déplacements du joueur selon la touche pressée
         });
 
+
         // Ajoute un écouteur pour la clé
         controllerGame.getPlayer().addKeyListener(keyEvent -> {
             if (keyEvent.getHasKey()) {
@@ -96,7 +103,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         controllerGame.getModelJeu().addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
             if (level == 1 || level == 2 || level == 3) {
-                TimelineManager.stopAllTimelines(); // Arrête toutes les timelines en cours
+                TimelineManager.stopMovementTimeLines(); // Arrête toutes les timelines en cours
                 TimelineManager.removeTimelines(); // Supprime toutes les timelines
                 showTransitionScreen(); // Affiche l'écran de transition
                 Media.playLvlUp(); // Joue le son de montée de niveau
