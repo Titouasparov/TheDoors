@@ -72,8 +72,14 @@ public class ViewGame extends AnchorPane implements ItemListener {
         this.setFocusTraversable(true); // Permet à la vue d'obtenir le focus pour les événements clavier
         this.setOnKeyPressed(event -> {
             KeyCode code = event.getCode();
-            controllerGame.move(code); // Gère les déplacements du joueur selon la touche pressée
+            if (code == KeyCode.ESCAPE) {
+                controllerGame.pauseGame(); // Met en pause le jeu si la touche Echap est pressée
+            }
+            else{
+                controllerGame.move(code); // Gère les déplacements du joueur selon la touche pressée
+            }
         });
+
 
         // Ajoute un écouteur pour la clé
         controllerGame.getPlayer().addKeyListener(keyEvent -> {
@@ -96,7 +102,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         controllerGame.getModelJeu().addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
             if (level == 1 || level == 2 || level == 3) {
-                TimelineManager.stopAllTimelines(); // Arrête toutes les timelines en cours
+                TimelineManager.stopMovementTimeLines(); // Arrête toutes les timelines en cours
                 TimelineManager.removeTimelines(); // Supprime toutes les timelines
                 showTransitionScreen(); // Affiche l'écran de transition
                 Media.playLvlUp(); // Joue le son de montée de niveau

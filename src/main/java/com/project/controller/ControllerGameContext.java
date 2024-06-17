@@ -133,8 +133,9 @@ public class ControllerGameContext {
                         retirerVie3();
                         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                         try {
-                            TimelineManager.stopAllTimelines();
+                            TimelineManager.stopMovementTimeLines();
                             TimelineManager.removeTimelines();
+                            timeline.stop();
                             Media.stopMainTheme();
                             Media.playGameOver();
                             Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
@@ -169,7 +170,9 @@ public class ControllerGameContext {
             if (victoryEvent.getVictory()) {
                 FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
                 try {
-                    TimelineManager.stopAllTimelines();
+                    TimelineManager.stopMovementTimeLines();
+                    TimelineManager.removeTimelines();
+                    timeline.stop();
                     Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                     ControllerEnd controllerEnd = fxmlLoader.getController();
                     controllerEnd.setModelJeu(modelJeu);
