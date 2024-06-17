@@ -22,6 +22,9 @@ public class ControllerMenu {
     Button buttonSkin;
     @FXML
     ToggleGroup diff;
+    @FXML
+    Button buttonRegle;
+
     private Jeu modelJeu;
 
     public void initialize() throws IOException {
@@ -71,6 +74,20 @@ public class ControllerMenu {
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
+        });
+        buttonRegle.setOnAction(e -> {
+            Media.playClick();
+            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewRegle.fxml"));
+            Scene scene = null;
+            try {
+                scene = new Scene(fxmlLoader.load(), 1000, 800);
+                ControllerRegle controllerRegle = fxmlLoader.getController();
+                controllerRegle.setModel(modelJeu);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+            Stage stage = (Stage) buttonRegle.getScene().getWindow();
+            stage.setScene(scene);
         });
     }
 

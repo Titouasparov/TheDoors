@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
     <children>
         <ImageView fitHeight="851.0" fitWidth="1000.0" pickOnBounds="true">
             <image>
@@ -22,6 +22,17 @@
         </ImageView>
         <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="800.0" prefWidth="1000.0">
             <children>
+            <Button id="buttonRegle" fx:id="buttonRegle" mnemonicParsing="false" opacity="0.59" prefHeight="40.0" prefWidth="105.0" text="Regles" textFill="#632772">
+               <VBox.margin>
+                  <Insets left="894.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="Wide Latin" size="15.0" />
+               </font>
+               <effect>
+                  <Glow level="0.72" />
+               </effect>
+            </Button>
                 <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="122.0" prefWidth="500.0" text="Menu Principal" textAlignment="CENTER" textFill="#6ec1eb">
                     <font>
                         <Font name="Wide Latin" size="34.0" />
