@@ -44,7 +44,7 @@
                                 <Glow level="0.63" />
                             </effect>
                         </Label>
-                        <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="410.0">
+                        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="410.0">
                             <children>
                                 <ImageView id="imageJack" fx:id="jackImage" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
                                     <HBox.margin>

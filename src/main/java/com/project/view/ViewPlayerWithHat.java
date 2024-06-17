@@ -65,7 +65,7 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
         invincibleCircle.setCenterX(x + 12); // Position du cercle en x (à ajuster selon vos besoins)
         invincibleCircle.setCenterY(y + 12); // Position du cercle en y (à ajuster selon vos besoins)
         lunetteImage.setX(x);
-        lunetteImage.setY(y);
+        lunetteImage.setY(y-4);
     }
 
     @Override
