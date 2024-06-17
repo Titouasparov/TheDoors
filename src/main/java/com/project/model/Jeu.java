@@ -144,6 +144,7 @@ public class Jeu {
 
 
     public void init(){
+        this.level =3;
         if(this.player == null){
             this.createPlayer();
         }
