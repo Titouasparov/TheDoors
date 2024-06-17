@@ -48,6 +48,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
     private final ImageView imageKey; // ImageView pour afficher la clé
     private ViewBoss boss; // Vue du boss (s'il existe)
     private final List<Line> wallLines; // Liste des lignes de murs dessinées
+    private Color wallColor = Color.BLUE; // Couleur des murs
 
     /**
      * Constructeur de la classe ViewGame.
@@ -235,8 +236,13 @@ public class ViewGame extends AnchorPane implements ItemListener {
      * @param endY   Coordonnée Y de fin de la ligne
      */
     private void drawWall(double startX, double startY, double endX, double endY) {
+        switch (controllerGame.getLevel()){
+            case 1 -> wallColor = Color.BLUE;
+            case 2 -> wallColor = Color.INDIGO;
+            case 3 -> wallColor = Color.DARKRED;
+        }
         Line line = new Line(startX, startY, endX, endY);
-        line.setStroke(Color.BLUE);
+        line.setStroke(wallColor);
         line.setStrokeWidth(2);
         wallLines.add(line);
         getChildren().add(line);
