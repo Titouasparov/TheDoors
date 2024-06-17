@@ -43,7 +43,7 @@
                         <Glow level="0.64" />
                      </effect>
                         </Button>
-                        <ImageView id="imageHat" fx:id="imageHat" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView id="imageHat" fx:id="imageHat" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true">
                             <HBox.margin>
                                 <Insets left="60.0" />
                             </HBox.margin>
@@ -75,7 +75,7 @@
                         <Glow level="0.64" />
                      </effect>
                         </Button>
-                        <ImageView id="imageSkin" fx:id="imageSkin" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView id="imageSkin" fx:id="imageSkin" fitHeight="230.0" fitWidth="300.0" pickOnBounds="true">
                             <HBox.margin>
                                 <Insets left="60.0" />
                             </HBox.margin>
