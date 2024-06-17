@@ -4,35 +4,33 @@ import com.project.model.Grille;
 import com.project.model.Item;
 import com.project.model.Jeu;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-
+/**
+ * Classe représentant un objet "Shield" (bouclier) dans le jeu, héritant de la classe Item.
+ * Lorsqu'activé, cet objet confère temporairement à joueur une invincibilité pendant un certain temps.
+ */
 public class Shield extends Item {
-    public Shield( Boolean isVisible) {
-        super("texture/invincible.png", isVisible);
+
+    /**
+     * Constructeur de la classe Shield.
+     *
+     * @param isVisible Indique si le bouclier est visible ou non.
+     */
+    public Shield(Boolean isVisible) {
+        super("texture/invincible.png", isVisible);  // Appelle le constructeur de la classe parente Item avec la texture spécifique et la visibilité donnée
     }
+
+    /**
+     * Méthode déclenchée lorsqu'on active l'objet "Shield" dans le jeu.
+     * Retire l'objet "Shield" de la case sur la grille et confère temporairement à joueur une invincibilité.
+     *
+     * @param game Instance du jeu en cours.
+     */
     @Override
     public void trigger(Jeu game) {
-        Grille grille = game.getGrilles().get(game.getLevel() - 1);
-        grille.getCase(getY(), getX()).removeItem(this);
+        Grille grille = game.getGrilles().get(game.getLevel() - 1);  // Récupère la grille correspondant au niveau actuel du jeu
+        grille.getCase(getY(), getX()).removeItem(this);  // Retire l'objet "Shield" de la case sur la grille
 
-        game.getPlayer().setInvincibilite(5, true);
-
-        /*// Création d'un ScheduledExecutorService pour exécuter une tâche après un délai
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-
-        // Planification de la tâche de décollement après 5 secondes
-        scheduler.schedule(() -> {
-            game.getPlayer().setCamouflage(false);
-        }, 5, TimeUnit.SECONDS);
-
-        // Fermeture du scheduler après exécution de la tâche
-        scheduler.shutdown();*/
+        game.getPlayer().setInvincibilite(5, true);  // Confère une invincibilité au joueur pendant 5 secondes
     }
 
-    @Override
-    public void setIsVisible(Boolean isVisible) {
-
-    }
 }

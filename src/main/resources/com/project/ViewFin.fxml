@@ -11,14 +11,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerEnd">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerEnd">
    <children>
       <ImageView fitHeight="800.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
             <Image url="@../../texture/MenuImage.jpg" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" prefHeight="800.0" prefWidth="1000.0" spacing="10.0">
+      <VBox alignment="TOP_CENTER" prefHeight="800.0" prefWidth="940.0" spacing="150.0">
          <children>
             <Label id="victory" fx:id="victory" alignment="CENTER" contentDisplay="CENTER" prefHeight="157.0" prefWidth="1003.0" text="Victory" textFill="#6ec1eb">
                <font>
@@ -27,58 +27,33 @@
                <effect>
                   <Glow level="0.89" />
                </effect>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
                <padding>
-                  <Insets top="30.0" />
+                  <Insets top="100.0" />
                </padding>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" text="Score:" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="30.0" />
-               </font>
-            </Label>
-            <Label id="timer" fx:id="timer" alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="XX:XX" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="25.0" />
-               </font>
-            </Label>
-            <Label text="Meilleurs scores:" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="26.0" />
-               </font>
-            </Label>
-            <Label id="best1" fx:id="best1" text="XX:XX" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="20.0" />
-               </font>
-            </Label>
-            <Label id="best2" fx:id="best2" text="XX:XX" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="20.0" />
-               </font>
-            </Label>
-            <Label id="best3" fx:id="best3" text="XX:XX" textFill="#6ec1eb">
-               <effect>
-                  <Glow level="1.0" />
-               </effect>
-               <font>
-                  <Font name="Wide Latin" size="20.0" />
-               </font>
-            </Label>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label id="victory" alignment="CENTER" contentDisplay="CENTER" prefHeight="157.0" prefWidth="1003.0" text="Temps :" textFill="#6ec1eb">
+                     <font>
+                        <Font name="Wide Latin" size="44.0" />
+                     </font>
+                     <effect>
+                        <Glow level="0.89" />
+                     </effect>
+                  </Label>
+                  <Label id="timer" fx:id="timer" alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="XX:XX" textFill="#6ec1eb">
+                     <effect>
+                        <Glow level="1.0" />
+                     </effect>
+                     <font>
+                        <Font name="Wide Latin" size="25.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
             <HBox alignment="CENTER" prefHeight="222.0" prefWidth="1000.0" spacing="70.0">
                <children>
                   <Button id="buttonRejouer" fx:id="buttonRejouer" mnemonicParsing="false" opacity="0.72" prefHeight="80.0" prefWidth="280.0" text="Rejouer" textFill="#632772">

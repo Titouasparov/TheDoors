@@ -9,13 +9,15 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 
+/**
+ * La classe ControllerMenu gère les interactions de l'utilisateur dans le menu principal du jeu.
+ */
 public class ControllerMenu {
+
     @FXML
     Button buttonJouer;
     @FXML
@@ -27,47 +29,72 @@ public class ControllerMenu {
 
     private Jeu modelJeu;
 
+    /**
+     * Méthode appelée automatiquement après le chargement du fichier FXML.
+     * Elle initialise la lecture du thème principal du jeu.
+     *
+     * @throws IOException Si une erreur survient lors du chargement du thème principal.
+     */
     public void initialize() throws IOException {
-        Media.playMainTheme();
+        Media.playMainTheme(); // Lecture du thème principal
     }
 
-    private void init(){
+    /**
+     * Initialise les actions des boutons du menu.
+     */
+    private void init() {
+        // Action du bouton "Jouer"
         buttonJouer.setOnAction(e -> {
-            Media.playClick();
+            Media.playClick(); // Son de clic pour l'interaction utilisateur
+
+            // Vérification de la difficulté sélectionnée
             if (diff.getSelectedToggle() != null) {
                 RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
                 String diffString = selectedRadioButton.getText();
+
+                // Affectation de la difficulté sélectionnée au modèle de jeu
                 switch (diffString) {
                     case "Facile" -> modelJeu.setDifficulty(Jeu.Difficulty.EASY);
                     case "Moyen" -> modelJeu.setDifficulty(Jeu.Difficulty.MEDIUM);
                     case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
                 }
             }
+
+            // Initialisation du modèle de jeu et génération des ennemis
             modelJeu.init();
             modelJeu.generateMobs();
-            //modelJeu.generateBoss();
+
+            // Chargement de la vue du jeu
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
-            Scene scene = null;
+            Scene scene;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerGameContext controllerGameContext = fxmlLoader.getController();
-                controllerGameContext.setModel(modelJeu);
+                controllerGameContext.setModel(modelJeu); // Passage du modèle de jeu au contrôleur de vue du jeu
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
+
+            // Changement de la scène actuelle pour afficher la vue du jeu
             Stage stage = (Stage) buttonJouer.getScene().getWindow();
             stage.setScene(scene);
         });
+
+        // Action du bouton "Skin"
         buttonSkin.setOnAction(e -> {
-            Media.playClick();
-            if(modelJeu.getPlayer() == null){
+            Media.playClick(); // Son de clic pour l'interaction utilisateur
+
+            // Création du joueur s'il n'existe pas encore
+            if (modelJeu.getPlayer() == null) {
                 modelJeu.createPlayer();
             }
+
+            // Chargement de la vue de sélection de skin
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewSkin.fxml"));
             try {
                 Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerSkinSelection controllerSkinSelection = fxmlLoader.getController();
-                controllerSkinSelection.setModelJeu(modelJeu);
+                controllerSkinSelection.setModelJeu(modelJeu); // Passage du modèle de jeu au contrôleur de sélection de skin
                 Stage stage = (Stage) buttonJouer.getScene().getWindow();
                 stage.setScene(scene);
 
@@ -75,25 +102,35 @@ public class ControllerMenu {
                 throw new RuntimeException(ex);
             }
         });
+
+        // Action du bouton "Règle"
         buttonRegle.setOnAction(e -> {
-            Media.playClick();
+            Media.playClick(); // Son de clic pour l'interaction utilisateur
+
+            // Chargement de la vue des règles du jeu
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewRegle.fxml"));
-            Scene scene = null;
+            Scene scene;
             try {
                 scene = new Scene(fxmlLoader.load(), 1000, 800);
                 ControllerRegle controllerRegle = fxmlLoader.getController();
-                controllerRegle.setModel(modelJeu);
+                controllerRegle.setModel(modelJeu); // Passage du modèle de jeu au contrôleur des règles
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
+
+            // Changement de la scène actuelle pour afficher la vue des règles
             Stage stage = (Stage) buttonRegle.getScene().getWindow();
             stage.setScene(scene);
         });
     }
 
+    /**
+     * Initialise le modèle de jeu pour ce contrôleur.
+     *
+     * @param modelJeu Le modèle de jeu à initialiser.
+     */
     public void setModel(Jeu modelJeu) {
         this.modelJeu = modelJeu;
-        init();
+        init(); // Appel de la méthode d'initialisation des actions des boutons
     }
 }
-
