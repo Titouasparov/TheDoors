@@ -47,6 +47,7 @@ public class ControllerEnd {
 
         buttonRejouer.setOnAction(e -> {
             modelJeu.reset();
+            modelJeu.init();
             modelJeu.generateMobs();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;
@@ -62,7 +63,6 @@ public class ControllerEnd {
         });
         buttonMenu.setOnAction(e -> {
             modelJeu.reset();
-            modelJeu.init();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;
             try {

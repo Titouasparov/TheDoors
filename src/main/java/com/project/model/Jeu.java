@@ -151,8 +151,6 @@ public class Jeu {
         this.createPortes();
         this.createPortails();
         this.createKey();
-        this.generateMobs();
-        this.generateBoss();
         if (this.getDifficulty() != Difficulty.HARD){
             this.createLife();
         }
@@ -183,8 +181,7 @@ public class Jeu {
         this.mobs.clear();
         this.keys.clear();
         this.doors.clear();
-
-        this.init();
+        this.boss = null;
     }
 
     private void removeLevelListener() {
@@ -323,20 +320,26 @@ public class Jeu {
             }
             mobs.add(mob);
         }
+        generateBoss();
+        if (this.boss != null){
+            mobs.add(this.boss);
+
+        }
         this.setMobs(mobs);
     }
 
 
-    public  void generateBoss() {
-
-        Boss boss= new Boss(25, 19, 100, "texture/boss.png", 200, 1);
-        Jeu.Difficulty difficulty = this.getDifficulty();
-        switch (difficulty) {
-            case EASY -> boss.setSpeed(300);
-            case MEDIUM -> boss.setSpeed(250);
-            case HARD -> boss.setSpeed(200);
+    public void generateBoss() {
+        if (this.getLevel() == 3){
+            Boss boss= new Boss(25, 19, 100, "texture/boss.png", 200, 1);
+            Jeu.Difficulty difficulty = this.getDifficulty();
+            switch (difficulty) {
+                case EASY -> boss.setSpeed(300);
+                case MEDIUM -> boss.setSpeed(250);
+                case HARD -> boss.setSpeed(200);
+            }
+            this.boss = boss;
         }
-        this.boss=boss;
     }
 
 
