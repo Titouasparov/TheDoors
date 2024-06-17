@@ -74,6 +74,7 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/portal.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         portalMediaPlayer = new MediaPlayer(sound);
+        portalMediaPlayer.setVolume(0.2);
 
         // Initialisation du MediaPlayer pour le son de key
         musicFilePath = Media.class.getResource("/music/key.mp3").toString();
