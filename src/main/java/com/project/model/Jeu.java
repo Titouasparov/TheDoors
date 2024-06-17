@@ -328,7 +328,14 @@ public class Jeu {
 
 
     public  void generateBoss() {
-        Boss boss= new Boss(0, 0, 100, "texture/boss.png", 500, 1);
+
+        Boss boss= new Boss(25, 19, 100, "texture/boss.png", 200, 1);
+        Jeu.Difficulty difficulty = this.getDifficulty();
+        switch (difficulty) {
+            case EASY -> boss.setSpeed(300);
+            case MEDIUM -> boss.setSpeed(250);
+            case HARD -> boss.setSpeed(200);
+        }
         this.boss=boss;
     }
 

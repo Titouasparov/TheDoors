@@ -22,7 +22,7 @@ public class ControllerBoss {
 
         // Création de la Timeline avec un KeyFrame
         timeline = new Timeline(new KeyFrame(Duration.ZERO, _ -> moveBoss()),
-                new KeyFrame(Duration.millis(boss.getSpeed() * 5))); // Ajuster la vitesse si nécessaire
+                new KeyFrame(Duration.millis(boss.getSpeed() ))); // Ajuster la vitesse si nécessaire
         timeline.setCycleCount(Animation.INDEFINITE); // Pour une répétition indéfinie
 
         // Initialisation des chemins

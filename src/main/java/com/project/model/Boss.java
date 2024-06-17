@@ -11,7 +11,11 @@ public class Boss extends Entity {
     private float speed;
     private int damage;
 
-    public Boss(int x, int y, int health, String skinBody,float speed, int damage) {
+    public void setSpeed(float speed) {
+        this.speed = speed;
+    }
+
+    public Boss(int x, int y, int health, String skinBody, float speed, int damage) {
         super(x, y, health, skinBody);
         this.speed = speed;
         this.damage = damage;
