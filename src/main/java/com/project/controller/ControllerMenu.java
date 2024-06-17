@@ -36,29 +36,44 @@ public class ControllerMenu {
      * @throws IOException Si une erreur survient lors du chargement du thème principal.
      */
     public void initialize() throws IOException {
-        Media.playMainTheme(); // Lecture du thème principal
+        Media.playMainTheme();
     }
 
     /**
      * Initialise les actions des boutons du menu.
      */
     private void init() {
+        if (modelJeu.getDifficulty() == Jeu.Difficulty.EASY){
+            diff.selectToggle(diff.getToggles().get(0));
+        } else if (modelJeu.getDifficulty() == Jeu.Difficulty.MEDIUM){
+            diff.selectToggle(diff.getToggles().get(1));
+        } else {
+            diff.selectToggle(diff.getToggles().get(2));
+        }
+        initButtons();
+    }
+
+    private void applyDifficulty() {
+        // Vérification de la difficulté sélectionnée
+        if (diff.getSelectedToggle() != null) {
+            RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
+            String diffString = selectedRadioButton.getText();
+
+            // Affectation de la difficulté sélectionnée au modèle de jeu
+            switch (diffString) {
+                case "Facile" -> modelJeu.setDifficulty(Jeu.Difficulty.EASY);
+                case "Moyen" -> modelJeu.setDifficulty(Jeu.Difficulty.MEDIUM);
+                case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
+            }
+        }
+    }
+
+    private void initButtons(){
         // Action du bouton "Jouer"
         buttonJouer.setOnAction(e -> {
             Media.playClick(); // Son de clic pour l'interaction utilisateur
 
-            // Vérification de la difficulté sélectionnée
-            if (diff.getSelectedToggle() != null) {
-                RadioButton selectedRadioButton = (RadioButton) diff.getSelectedToggle();
-                String diffString = selectedRadioButton.getText();
-
-                // Affectation de la difficulté sélectionnée au modèle de jeu
-                switch (diffString) {
-                    case "Facile" -> modelJeu.setDifficulty(Jeu.Difficulty.EASY);
-                    case "Moyen" -> modelJeu.setDifficulty(Jeu.Difficulty.MEDIUM);
-                    case "Difficile" -> modelJeu.setDifficulty(Jeu.Difficulty.HARD);
-                }
-            }
+            applyDifficulty();
 
             // Initialisation du modèle de jeu et génération des ennemis
             modelJeu.init();
@@ -82,6 +97,7 @@ public class ControllerMenu {
 
         // Action du bouton "Skin"
         buttonSkin.setOnAction(e -> {
+            applyDifficulty();
             Media.playClick(); // Son de clic pour l'interaction utilisateur
 
             // Création du joueur s'il n'existe pas encore
@@ -106,7 +122,7 @@ public class ControllerMenu {
         // Action du bouton "Règle"
         buttonRegle.setOnAction(e -> {
             Media.playClick(); // Son de clic pour l'interaction utilisateur
-
+            applyDifficulty();
             // Chargement de la vue des règles du jeu
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewRegle.fxml"));
             Scene scene;

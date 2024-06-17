@@ -81,6 +81,14 @@ public class ControllerSkinSelection {
         updateHat(); // Met à jour l'affichage du chapeau initial
         updateSkin(); // Met à jour l'affichage du skin initial
 
+        // Configuration des actions des boutons
+        configureButtonActions();
+    }
+
+    /**
+     * Méthode pour configurer les actions des boutons.
+     */
+    private void configureButtonActions() {
         // Action lorsque le bouton gauche pour les chapeaux est cliqué
         ButtonLeft1.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
@@ -132,28 +140,43 @@ public class ControllerSkinSelection {
         // Action lorsque le bouton Valider est cliqué
         ButtonValider.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
-            String newSkin = skins[currentSkinIndex]; // Obtient le nouveau skin à partir du tableau skins
-            player.setSkinBody("texture/" + newSkin); // Modifie le skin du corps du joueur via le setter
-
-            String newHat = hats[currentHatIndex]; // Obtient le nouveau chapeau à partir du tableau hats
-            player.setSkinHat("texture/" + newHat); // Modifie le skin du chapeau du joueur via le setter
+            applySkinChanges(); // Applique les changements de skin
+            goToMainMenu(); // Retourne au menu principal
         });
 
         // Action lorsque le bouton Menu est cliqué
         ButtonMenu.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
-            FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
-            Scene scene = null;
-            try {
-                scene = new Scene(fxmlLoader.load(), 1000, 800); // Charge la vue du menu principal
-                ControllerMenu controllerMenu = fxmlLoader.getController(); // Récupère le contrôleur du menu principal
-                controllerMenu.setModel(modelJeu); // Définit le modèle de jeu pour le contrôleur du menu principal
-            } catch (IOException ex) {
-                throw new RuntimeException(ex); // En cas d'erreur, lance une exception
-            }
-            Stage stage = (Stage) ButtonMenu.getScene().getWindow(); // Récupère la fenêtre actuelle
-            stage.setScene(scene); // Change la scène de la fenêtre pour afficher le menu principal
+            goToMainMenu(); // Retourne au menu principal
         });
+    }
+
+    /**
+     * Méthode privée pour appliquer les changements de skin sélectionnés par le joueur.
+     */
+    private void applySkinChanges() {
+        String newSkin = skins[currentSkinIndex]; // Obtient le nouveau skin à partir du tableau skins
+        player.setSkinBody("texture/" + newSkin); // Modifie le skin du corps du joueur via le setter
+
+        String newHat = hats[currentHatIndex]; // Obtient le nouveau chapeau à partir du tableau hats
+        player.setSkinHat("texture/" + newHat); // Modifie le skin du chapeau du joueur via le setter
+    }
+
+    /**
+     * Méthode privée pour retourner au menu principal.
+     */
+    private void goToMainMenu() {
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
+        Scene scene = null;
+        try {
+            scene = new Scene(fxmlLoader.load(), 1000, 800); // Charge la vue du menu principal
+            ControllerMenu controllerMenu = fxmlLoader.getController(); // Récupère le contrôleur du menu principal
+            controllerMenu.setModel(modelJeu); // Définit le modèle de jeu pour le contrôleur du menu principal
+        } catch (IOException ex) {
+            throw new RuntimeException(ex); // En cas d'erreur, lance une exception
+        }
+        Stage stage = (Stage) ButtonMenu.getScene().getWindow(); // Récupère la fenêtre actuelle
+        stage.setScene(scene); // Change la scène de la fenêtre pour afficher le menu principal
     }
 
     /**
