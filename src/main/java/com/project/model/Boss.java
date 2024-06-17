@@ -7,24 +7,13 @@ import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
-public class Boss extends Entity {
-    private float speed;
-    private int damage;
+public class Boss extends Mob {
 
-    public void setSpeed(float speed) {
-        this.speed = speed;
-    }
 
     public Boss(int x, int y, int health, String skinBody, float speed, int damage) {
-        super(x, y, health, skinBody);
-        this.speed = speed;
-        this.damage = damage;
+        super(x, y, health, skinBody, speed, damage);
     }
 
-
-    public float getSpeed() {
-        return speed;
-    }
 
     public int distance(Entity boss){
         return Math.abs(boss.getX()-getX())+Math.abs(boss.getY()-getY());

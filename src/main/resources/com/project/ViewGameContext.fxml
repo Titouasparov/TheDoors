@@ -44,16 +44,15 @@
                                 <Glow level="0.63" />
                             </effect>
                         </Label>
-                        <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="410.0">
+                        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="410.0">
                             <children>
-                                <ImageView id="imageJack" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+                                <ImageView id="imageJack" fx:id="jackImage" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
                                     <HBox.margin>
                                         <Insets left="60.0" />
                                     </HBox.margin>
                                 </ImageView>
-                                <ImageView id="imageGlue" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
-                                <ImageView id="imageLunette" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
-                                <ImageView id="imageShield" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageGlue" fx:id="glueImage" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
+                                <ImageView id="imageLunette" fx:id="lunetteImage" fitHeight="75.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" />
                                 <ImageView id="imageVie3" fx:id="imageVie3" fitHeight="42.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
                                     <HBox.margin>
                                         <Insets left="40.0" top="15.0" />

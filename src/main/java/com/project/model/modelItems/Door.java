@@ -18,7 +18,7 @@ public abstract class Door extends Item {
         int newLvl = game.getLevel() + 1;
         System.out.println("Door triggered");
         if (isOpen) {
-            if(game.getLevel()==3){
+            if(game.getLevel()==3 && game.getPlayer().getHealth()>0){
                 game.setVictoire(true);
             }
             System.out.println("Door is open");

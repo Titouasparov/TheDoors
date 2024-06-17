@@ -13,6 +13,8 @@ public class Player extends Entity {
     private ArrayList<InvicibilityListener> invicibilityListeners;
     private ArrayList<KeyListener> keyListeners;
     private ArrayList<LunettesListener> lunettesListeners;
+    private ArrayList<GlueListener> glueListeners;
+    private ArrayList<JackListener> jackListeners;
     private boolean invincible = false;
     private boolean hasKey;
     private boolean isGlued;
@@ -42,12 +44,18 @@ public class Player extends Entity {
 
     public void setJacked(boolean isjacked) {
         this.isjacked = isjacked;
+        for (JackListener listener : jackListeners) {
+            listener.jackChanged(new JackEvent(this, isjacked));
+        }
     }
 
 
 
     public void setGlued(boolean glued) {
         isGlued = glued;
+        for (GlueListener listener : glueListeners) {
+            listener.glueChanged(new GlueEvent(this, glued));
+        }
     }
 
 
@@ -61,6 +69,8 @@ public class Player extends Entity {
         this.healthListeners = new ArrayList<>();
         this.keyListeners = new ArrayList<>();
         this.lunettesListeners = new ArrayList<>();
+        this.glueListeners = new ArrayList<>();
+        this.jackListeners = new ArrayList<>();
     }
 
     public String getSkinHat() {
@@ -176,5 +186,21 @@ public class Player extends Entity {
 
     public void removeKeyListeners() {
         this.keyListeners.clear();
+    }
+
+    public void addGlueListener(GlueListener glueListener) {
+        this.glueListeners.add(glueListener);
+    }
+
+    public void removeGlueListeners() {
+        this.glueListeners.clear();
+    }
+
+    public void addJackListener(JackListener jackListener) {
+        this.jackListeners.add(jackListener);
+    }
+
+    public void removeJackListeners() {
+        this.jackListeners.clear();
     }
 }

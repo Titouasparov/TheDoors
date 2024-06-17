@@ -32,7 +32,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
 
     private final ControllerGame controllerGame;
     private final ViewPlayerWithHat player;
-    private final ArrayList<ViewMob> mobs = new ArrayList<>();
+    private final ArrayList<ImageView> mobs = new ArrayList<>();
     private Grille grille;
     private final Map<Case, List<ViewItem>> itemsMap;
     private final ImageView imageKey;
@@ -46,6 +46,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
         this.player = new ViewPlayerWithHat(controllerGame);
         controllerGame.getPlayer().setInvicibilityListener(player);
         controllerGame.getPlayer().setPositionListener(player);
+        controllerGame.getPlayer().addLunettesListener(player);
 
         imageKey = new ImageView();
         imageKey.setFitWidth(35);
@@ -158,7 +159,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
         imageKey.setVisible(false);
         imageKey.toFront();
         initMobs();
-        initBoss();
 
         for (Door door : controllerGame.getDoors()) {
             door.addOpenDoorListener(event -> {
@@ -224,12 +224,22 @@ public class ViewGame extends AnchorPane implements ItemListener {
 
     private void initMobs() {
         for (Mob mob : controllerGame.getMobs()) {
-            ControllerMob controllerMob = new ControllerMob(mob, controllerGame.getModelJeu());
-            ViewMob viewMob = new ViewMob(controllerMob);
-            mob.setPositionListener(viewMob);
-            mobs.add(viewMob);
-            getChildren().add(viewMob);
-            viewMob.toFront();
+            if (mob instanceof Boss){
+                ControllerBoss controller = new ControllerBoss(controllerGame.getModelJeu());
+                ViewBoss viewMob = new ViewBoss(controller);
+                mob.setPositionListener(viewMob);
+                mobs.add(viewMob);
+                getChildren().add(viewMob);
+                viewMob.toFront();
+            }
+            else {
+                ControllerMob controller = new ControllerMob(mob, controllerGame.getModelJeu());
+                ViewMob viewMob = new ViewMob(controller);
+                mob.setPositionListener(viewMob);
+                mobs.add(viewMob);
+                getChildren().add(viewMob);
+                viewMob.toFront();
+            }
         }
     }
 
@@ -238,17 +248,10 @@ public class ViewGame extends AnchorPane implements ItemListener {
     }
 
     private void removeMobs() {
-        for (ViewMob mob : mobs) {
+        for (ImageView mob : mobs) {
             getChildren().remove(mob);
         }
         mobs.clear();
-    }
-
-    private void initBoss() {
-        ControllerBoss controllerBoss = new ControllerBoss(controllerGame.getModelJeu());
-        ViewBoss viewboss = new ViewBoss(controllerBoss);
-        controllerGame.getModelJeu().getBoss().setPositionListener(viewboss);
-        getChildren().add(viewboss);
     }
 
     @Override
@@ -259,8 +262,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
 
     private void addDragAndDropToImageKey() {
         imageKey.setOnMouseDragged(event -> {
-            System.out.println("x = " + event.getX() + " y = " + event.getY());
-            System.out.println("x2 = "+event.getSceneX() + " y2 = " + event.getSceneY());
             imageKey.setX(event.getX() - imageKey.getFitWidth() / 2);
             imageKey.setY(event.getY() - imageKey.getFitHeight() / 2);
             event.consume();

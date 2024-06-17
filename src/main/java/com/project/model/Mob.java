@@ -29,6 +29,9 @@ public class Mob extends Entity {
         super.setY(y);
     }
 
+    public void setSpeed(float speed) {
+        this.speed = speed;
+    }
     public int distance(Entity mob){
         return Math.abs(mob.getX()-getX())+Math.abs(mob.getY()-getY());
     }
