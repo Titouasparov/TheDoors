@@ -8,10 +8,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.transform.Rotate;
-import javafx.scene.transform.Scale;
-
-import java.io.File;
 
 public class ViewPlayerWithHat extends Pane implements InvicibilityListener, PositionListener, LunettesListener {
     private ControllerGame controllerGame;
@@ -20,69 +16,86 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
     private Circle invincibleCircle;
     private ImageView lunetteImage;
 
+    /**
+     * Constructeur de ViewPlayerWithHat.
+     *
+     * @param controllerGame Le contrôleur de jeu associé.
+     */
     public ViewPlayerWithHat(ControllerGame controllerGame) {
         this.controllerGame = controllerGame;
 
-        // Configure the player image
+        // Configuration de l'image du joueur
         playerImage = new ImageView(new Image("file:src/main/resources/" + controllerGame.getPlayerSkin()));
-        playerImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10);
-        playerImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10);
+        playerImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 10);
+        playerImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 10);
 
-        // Configure the hat image
-        System.out.println(controllerGame.getPlayer().getSkinHat());
-        hatImage = new ImageView(new Image("file:src/main/resources/"+controllerGame.getPlayer().getSkinHat()));
-        hatImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-13); // Adjust the size as necessary
-        hatImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-13); // Adjust the size as necessary
-        hatImage.setLayoutY(-13); // Adjust the position as necessary to sit on top of the player's head
+        // Configuration de l'image du chapeau
+        hatImage = new ImageView(new Image("file:src/main/resources/" + controllerGame.getPlayer().getSkinHat()));
+        hatImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 13);
+        hatImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 13);
+        hatImage.setLayoutY(-13); // Ajuster la position pour que le chapeau soit sur la tête du joueur
 
-        //Creation d'un cercle
+        // Création d'un cercle pour représenter l'invincibilité
         invincibleCircle = new Circle(12); // Rayon du cercle (à ajuster selon vos besoins)
         invincibleCircle.setFill(Color.rgb(255, 0, 0, 0.5)); // Rouge avec opacité 50%
         invincibleCircle.setStroke(Color.RED); // Couleur de la bordure du cercle
         invincibleCircle.setStrokeWidth(1.5); // Épaisseur de la bordure du cercle
-        invincibleCircle.setVisible(false); // Rendre le cercle invisible
+        invincibleCircle.setVisible(false); // Rendre le cercle invisible par défaut
 
-        //ajout des lunettes
+        // Configuration de l'image des lunettes
         lunetteImage = new ImageView(new Image("file:src/main/resources/texture/lunette.png"));
-        lunetteImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10);
-        lunetteImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize()-10);
-        lunetteImage.setVisible(false);
-        // Apply horizontal flip to lunetteImage by adjusting its scaleX property
+        lunetteImage.setFitWidth(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 10);
+        lunetteImage.setFitHeight(controllerGame.getGrilles().get(controllerGame.getLevel() - 1).getCaseSize() - 10);
+        lunetteImage.setVisible(false); // Rendre l'image des lunettes invisible par défaut
+
+        // Appliquer un retournement horizontal à lunetteImage en ajustant sa propriété scaleX
         lunetteImage.setScaleX(-1);
 
-
-
-        // Add both images to the Pane
+        // Ajouter les images à la vue
         getChildren().addAll(playerImage, hatImage, invincibleCircle, lunetteImage);
-
     }
 
+    /**
+     * Méthode pour définir la position du joueur et des éléments associés (chapeau, cercle d'invincibilité, lunettes).
+     *
+     * @param x Position en X du joueur.
+     * @param y Position en Y du joueur.
+     */
     public void setPlayerPosition(double x, double y) {
         playerImage.setX(x);
         playerImage.setY(y);
         hatImage.setX(x);
-        hatImage.setY(y - 5); // Adjust the position as necessary to sit on top of the player's head
-        invincibleCircle.setCenterX(x + 12); // Position du cercle en x (à ajuster selon vos besoins)
-        invincibleCircle.setCenterY(y + 12); // Position du cercle en y (à ajuster selon vos besoins)
+        hatImage.setY(y - 5); // Ajuster la position pour que le chapeau soit sur la tête du joueur
+        invincibleCircle.setCenterX(x + 12); // Position du cercle d'invincibilité en X (à ajuster selon vos besoins)
+        invincibleCircle.setCenterY(y + 12); // Position du cercle d'invincibilité en Y (à ajuster selon vos besoins)
         lunetteImage.setX(x);
-        lunetteImage.setY(y-4);
+        lunetteImage.setY(y - 4); // Ajuster la position des lunettes (à ajuster selon vos besoins)
     }
 
+    /**
+     * Méthode appelée lorsqu'il y a un changement d'invincibilité du joueur.
+     *
+     * @param event Événement d'invincibilité contenant l'état d'invincibilité du joueur.
+     */
     @Override
     public void invicibilityChanged(InvicibilityEvent event) {
-        if(event.isInvincible()){
-            if (event.isCamouflage()){
-                playerImage.setImage(new Image("file:src/main/resources/texture/mob2.png"));
-            }
-            else{
-                invincibleCircle.setVisible(true);
+        if (event.isInvincible()) {
+            if (event.isCamouflage()) {
+                playerImage.setImage(new Image("file:src/main/resources/texture/mob2.png")); // Changer l'image du joueur en mode camouflage
+            } else {
+                invincibleCircle.setVisible(true); // Afficher le cercle d'invincibilité
             }
         } else {
-            playerImage.setImage(new Image("file:src/main/resources/" + controllerGame.getPlayerSkin()));
-            invincibleCircle.setVisible(false);
+            playerImage.setImage(new Image("file:src/main/resources/" + controllerGame.getPlayerSkin())); // Rétablir l'image normale du joueur
+            invincibleCircle.setVisible(false); // Cacher le cercle d'invincibilité
         }
     }
 
+    /**
+     * Méthode appelée lorsqu'il y a un changement de position du joueur.
+     *
+     * @param event Événement de changement de position contenant les nouvelles coordonnées du joueur.
+     */
     @Override
     public void positionChanged(PositionEvent event) {
         Grille grille = controllerGame.getGrilles().get(controllerGame.getLevel() - 1);
@@ -90,12 +103,19 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
         setPlayerPosition(event.getNew_x() * caseSize, event.getNew_y() * caseSize);
     }
 
-
+    /**
+     * Méthode appelée lorsqu'il y a un changement d'état des lunettes du joueur.
+     *
+     * @param event Événement de changement d'état des lunettes contenant l'état des lunettes du joueur.
+     */
     @Override
     public void lunettesChanged(LunettesEvent event) {
-        System.out.println("Lunettes changed: " + event.isLunettes());
-        lunetteImage.setVisible(event.isLunettes());
-        // Apply horizontal flip to lunetteImage
-
+        lunetteImage.setVisible(event.isLunettes()); // Afficher ou cacher l'image des lunettes en fonction de l'état des lunettes
+        // Appliquer un retournement horizontal à lunetteImage si nécessaire
+        if (event.isLunettes()) {
+            lunetteImage.setScaleX(-1); // Appliquer un retournement horizontal
+        } else {
+            lunetteImage.setScaleX(1); // Rétablir l'échelle normale
+        }
     }
 }

@@ -20,6 +20,10 @@ import javafx.util.Duration;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * La classe ControllerGameContext gère le contexte du jeu, y compris l'interface utilisateur,
+ * les événements du joueur et les mises à jour de l'état du jeu.
+ */
 public class ControllerGameContext {
 
     @FXML
@@ -46,32 +50,37 @@ public class ControllerGameContext {
     private Timeline timeline;
     private ControllerGame controllerGame;
 
+    /**
+     * Méthode appelée automatiquement après le chargement du fichier FXML.
+     * Elle initialise le minuteur.
+     */
     @FXML
     public void initialize() {
         startTimer();
     }
 
-    public void setModel (Jeu modelJeu){
+    /**
+     * Définit le modèle de jeu et initialise la vue.
+     *
+     * @param modelJeu Le modèle de jeu.
+     */
+    public void setModel(Jeu modelJeu) {
         this.modelJeu = modelJeu;
         controllerGame = new ControllerGame(modelJeu);
         initializeView();
     }
 
-    private void updateBoard() {
-        board.getChildren().clear();
-        ViewGame viewGame = new ViewGame(controllerGame);
-        board.getChildren().add(viewGame);
-    }
 
+    /**
+     * Initialise la vue du jeu en ajoutant les composants nécessaires.
+     */
     private void initializeView() {
-
         board.getChildren().clear();
-        //On crée la vue qui va contenir le labyrinthe, joueurs, mobs et items
         ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         board.getChildren().add(viewGame);
 
-        //On affiche les vies
+        // Afficher les vies du joueur
         int nbrVies = modelJeu.getPlayer().getHealth();
         switch (nbrVies) {
             case 1 -> afficherVie1();
@@ -86,9 +95,7 @@ public class ControllerGameContext {
             }
         };
 
-        //Ajout des listeners
-
-        //Image indiquant si le joueur a les lunettes
+        // Ajout des écouteurs pour les changements d'état du joueur
         modelJeu.getPlayer().addLunettesListener(lunettesEvent -> {
             if (lunettesEvent.isLunettes()) {
                 Image image = new Image("file:src/main/resources/texture/lunette.png");
@@ -97,7 +104,7 @@ public class ControllerGameContext {
                 lunetteImage.setImage(null);
             }
         });
-        //Image indiquant si le joueur a la glue
+
         modelJeu.getPlayer().addGlueListener(glueEvent -> {
             if (glueEvent.isGlue()) {
                 Image image = new Image("file:src/main/resources/texture/colle.png");
@@ -107,22 +114,20 @@ public class ControllerGameContext {
             }
         });
 
-        //Image indiquant si le joueur a le jack
         modelJeu.getPlayer().addJackListener(jackEvent -> {
             if (jackEvent.isJack()) {
-                Image image = new Image( "file:src/main/resources/texture/Jack-Daniels-PNG-Isolated-Photo.png");
+                Image image = new Image("file:src/main/resources/texture/Jack-Daniels-PNG-Isolated-Photo.png");
                 jackImage.setImage(image);
             } else {
                 jackImage.setImage(null);
             }
         });
-        //Ajout ecouteurs changement de vie
-        modelJeu.getPlayer().addHealthListener(healthEvent -> {
-            if (healthEvent.getOld_health() > healthEvent.getNew_health() && modelJeu.getPlayer().isInvincible() == false) {
-                switch (healthEvent.getNew_health()) {
-                    case 2 -> {retirerVie1();
-                    }
 
+        // Ajout des écouteurs pour les changements de vie du joueur
+        modelJeu.getPlayer().addHealthListener(healthEvent -> {
+            if (healthEvent.getOld_health() > healthEvent.getNew_health() && !modelJeu.getPlayer().isInvincible()) {
+                switch (healthEvent.getNew_health()) {
+                    case 2 -> retirerVie1();
                     case 1 -> retirerVie2();
                     case 0 -> {
                         retirerVie3();
@@ -143,7 +148,7 @@ public class ControllerGameContext {
                         }
                     }
                 }
-                modelJeu.getPlayer().setInvincibilite(3,false);
+                modelJeu.getPlayer().setInvincibilite(3, false);
             } else if (healthEvent.getOld_health() < healthEvent.getNew_health()) {
                 switch (healthEvent.getNew_health()) {
                     case 1 -> afficherVie1();
@@ -153,20 +158,13 @@ public class ControllerGameContext {
             }
         });
 
-        //Ajout ecouteurs changement de niveau
+        // Ajout des écouteurs pour les changements de niveau
         modelJeu.addLevelListener(levelEvent -> {
             int level = levelEvent.getNew_level();
-            if (level == 1) {
-                levelLabel.setText("Niveau 1");
-
-            } else if (level == 2) {
-                levelLabel.setText("Niveau 2");
-
-            } else if (level == 3) {
-                levelLabel.setText("Niveau 3");
-            }
+            levelLabel.setText("Niveau " + level);
         });
 
+        // Ajout des écouteurs pour la victoire du joueur
         modelJeu.addVictoryListener(victoryEvent -> {
             if (victoryEvent.getVictory()) {
                 FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewFin.fxml"));
@@ -186,59 +184,84 @@ public class ControllerGameContext {
     }
 
 
-    public void updateTimer() {
-        modelJeu.updateTimer();
-    }
-
-    public String getTime() {
-        return modelJeu.getTime();
-    }
-
+    /**
+     * Retourne le niveau actuel du jeu.
+     *
+     * @return Le niveau actuel.
+     */
     public int getLevel() {
         return modelJeu.getLevel();
     }
 
+    /**
+     * Démarre le minuteur pour mettre à jour le temps de jeu toutes les secondes.
+     */
     private void startTimer() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             modelJeu.updateTimer();
-            timer.setText("Temps : "+formatTime(modelJeu.getSecondsElapsed()));
+            timer.setText("Temps : " + formatTime(modelJeu.getSecondsElapsed()));
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
-
     }
 
+    /**
+     * Formate le temps en secondes en format mm:ss.
+     *
+     * @param seconds Le temps en secondes.
+     * @return Le temps formaté en mm:ss.
+     */
     private String formatTime(int seconds) {
         int minutes = seconds / 60;
         int secs = seconds % 60;
         return String.format("%02d:%02d", minutes, secs);
     }
 
-    private void afficherVie1(){
+    /**
+     * Affiche la première vie du joueur.
+     */
+    private void afficherVie1() {
         String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
         Image image = new Image(new File(imagePath).toURI().toString());
         imageVie1.setImage(image);
     }
-    private void afficherVie2(){
+
+    /**
+     * Affiche la deuxième vie du joueur.
+     */
+    private void afficherVie2() {
         String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
         Image image = new Image(new File(imagePath).toURI().toString());
         imageVie2.setImage(image);
     }
-    private void afficherVie3(){
+
+    /**
+     * Affiche la troisième vie du joueur.
+     */
+    private void afficherVie3() {
         String imagePath = "src\\main\\resources\\texture\\coeur_pixel.png";
         Image image = new Image(new File(imagePath).toURI().toString());
         imageVie3.setImage(image);
     }
 
-    private void retirerVie1(){
+    /**
+     * Retire la première vie du joueur.
+     */
+    private void retirerVie1() {
         imageVie3.setImage(null);
     }
-    private void retirerVie2(){
+
+    /**
+     * Retire la deuxième vie du joueur.
+     */
+    private void retirerVie2() {
         imageVie2.setImage(null);
     }
-    private void retirerVie3(){
+
+    /**
+     * Retire la troisième vie du joueur.
+     */
+    private void retirerVie3() {
         imageVie1.setImage(null);
     }
-
-
 }
