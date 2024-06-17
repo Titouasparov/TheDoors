@@ -50,7 +50,8 @@ public class ControllerSkinSelection {
     private String[] hats = {
             "hatNoel.png",
             "hatDetective.png",
-            "hatSam.png"
+            "hatSam.png",
+            "couronne.png"
     };
 
     private String[] skins = {
@@ -59,6 +60,7 @@ public class ControllerSkinSelection {
             "ours.png",
             "titouan.png",
             "nassim.png",
+            "Valentin.png"
     };
 
     public void setModelJeu(Jeu modelJeu) {

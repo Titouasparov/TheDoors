@@ -9,19 +9,22 @@ import com.project.model.modelItems.*;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Classe Jeu représente le jeu principal avec toutes ses fonctionnalités.
+ */
 public class Jeu {
-    private ArrayList<Grille> grilles;
-    private Player player;
-    private ArrayList<Mob> mobs;
-    private int secondsElapsed;
-    private int level;
-    private Difficulty difficulty;
-    private ArrayList<LevelListener> levelListeners;
-    private ArrayList<VictoryListener> victoryListeners;
-    private ArrayList<Key> keys;
-    private ArrayList<ArrayList<Door>> doors;
-    private boolean victoire;
-    private Boss boss;
+    private ArrayList<Grille> grilles; // Liste des grilles du jeu
+    private Player player; // Joueur principal
+    private ArrayList<Mob> mobs; // Liste des ennemis
+    private int secondsElapsed; // Temps écoulé en secondes
+    private int level; // Niveau actuel du joueur
+    private Difficulty difficulty; // Difficulté du jeu
+    private ArrayList<LevelListener> levelListeners; // Liste des écouteurs de changement de niveau
+    private ArrayList<VictoryListener> victoryListeners; // Liste des écouteurs de victoire
+    private ArrayList<Key> keys; // Clés nécessaires pour ouvrir les portes
+    private ArrayList<ArrayList<Door>> doors; // Listes des portes sur chaque niveau
+    private boolean victoire; // Indicateur de victoire
+    private Boss boss; // Boss du jeu (si présent)
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -51,6 +54,11 @@ public class Jeu {
         EASY, MEDIUM, HARD
     }
 
+    /**
+     * Constructeur initialisant le jeu avec des grilles et un joueur.
+     * @param grilles Liste des grilles à utiliser dans le jeu.
+     * @param player Joueur principal du jeu.
+     */
     public Jeu(ArrayList<Grille> grilles, Player player) {
         this.grilles = grilles;
         this.player = player;
@@ -67,6 +75,9 @@ public class Jeu {
         return boss;
     }
 
+    /**
+     * Constructeur par défaut initialisant les paramètres du jeu sans joueur ni grilles.
+     */
     public Jeu() {
         this.mobs = new ArrayList<>();
         this.secondsElapsed = 0;
@@ -83,21 +94,34 @@ public class Jeu {
         secondsElapsed++;
     }
 
-    public void setVictoire(boolean victoire){
+    /**
+     * Définit l'état de victoire du jeu et notifie tous les auditeurs enregistrés.
+     *
+     * @param victoire true si le jeu est victorieux, false sinon
+     */
+    public void setVictoire(boolean victoire) {
+
         this.victoire = victoire;
         for (VictoryListener listener : victoryListeners) {
             listener.victory(new VictoryEvent(this, victoire));
         }
     }
 
+
     public boolean getVictoire(){
         return this.victoire;
     }
+    /**
+     * Retourne le temps écoulé sous forme de chaîne de caractères au format "minutes:secondes".
+     *
+     * @return temps écoulé au format "mm:ss"
+     */
     public String getTime() {
         int minutes = secondsElapsed / 60;
         int seconds = secondsElapsed % 60;
         return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
     }
+
 
     public int getLevel(){
         return level;
@@ -106,15 +130,20 @@ public class Jeu {
     public void setGrilles(ArrayList<Grille> grilles) {
         this.grilles = grilles;
     }
-    public void setLevel(int level){
-        if (level >=0 && level <= 3){
+    /**
+     * Définit le niveau du jeu et notifie tous les auditeurs enregistrés du changement de niveau.
+     *
+     * @param level nouveau niveau à définir
+     */
+    public void setLevel(int level) {
+        if (level >= 0 && level <= 3) {
             this.level = level;
             for (LevelListener listener : levelListeners) {
                 listener.levelChanged(new LevelEvent(this, this.level, level));
             }
         }
-
     }
+
     public ArrayList<Grille> getGrilles() {
         return grilles;
     }
@@ -142,7 +171,10 @@ public class Jeu {
         levelListeners.add(listener);
     }
 
-
+    /**
+     * Initialise le jeu en créant tous les éléments nécessaires comme le joueur, les grilles, les portes, etc.
+     * Initialise également les éléments spécifiques en fonction de la difficulté et force le niveau à 3.
+     */
     public void init(){
         if(this.player == null){
             this.createPlayer();
@@ -161,8 +193,15 @@ public class Jeu {
         this.createJack();
         this.createlunnette();
         this.createShield();
+        this.level=3;
     }
 
+    /**
+     * Réinitialise tous les éléments du jeu à leur état initial.
+     * Cela inclut la suppression des auditeurs de niveau et de victoire,
+     * la réinitialisation de la position du joueur et des valeurs associées,
+     * ainsi que la remise à zéro des listes d'objets comme les mobs, les clés et les portes.
+     */
     public void reset(){
         this.removeLevelListener();
         this.removeVictoryListeners();
@@ -191,10 +230,22 @@ public class Jeu {
         this.levelListeners.clear();
     }
 
+    /**
+     * Vérifie si la position spécifiée dans la grille est libre, c'est-à-dire qu'aucun item n'est présent à cette position.
+     *
+     * @param grille La grille dans laquelle vérifier la position.
+     * @param x      La coordonnée x de la position à vérifier.
+     * @param y      La coordonnée y de la position à vérifier.
+     * @return true si la position est libre (aucun item présent), false sinon.
+     */
     public boolean isPositionFree(Grille grille, int x, int y) {
         return grille.getCase(x, y).getItems().isEmpty();
     }
 
+    /**
+     * Crée les grilles pour chaque niveau et les initialise.
+     * Les grilles sont ensuite ajoutées à la liste des grilles de jeu.
+     */
     public void createGrille( ) {
         //Création des grilles
         Grille niv1 = new Grille(20, 26, 35);
@@ -209,11 +260,14 @@ public class Jeu {
 
     public void createPlayer() {
         // Création du joueur
-
         Player player = new Player(0, 0, 3, "texture/shrek.png");
         this.setPlayer(player);
     }
 
+    /**
+     * Crée et place aléatoirement des portes de différentes couleurs sur chaque grille du jeu.
+     * Les positions des portes sont déterminées aléatoirement et vérifiées pour s'assurer qu'elles sont libres.
+     */
     public void createPortes() {
         Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
@@ -253,7 +307,11 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Crée et place aléatoirement des portails sur chaque grille du jeu.
+     * Les portails sont liés deux à deux pour permettre le téléportation entre eux.
+     * La position des portails est déterminée aléatoirement et vérifiée pour s'assurer qu'elle est libre.
+     */
     public void createPortails() {
         Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
@@ -298,7 +356,10 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Génère des ennemis (mobs) en fonction du niveau de difficulté du jeu.
+     * Les ennemis sont placés aléatoirement sur la grille, en évitant la proximité avec le joueur et entre eux.
+     */
     public  void generateMobs() {
         int nbMobs = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
@@ -331,21 +392,27 @@ public class Jeu {
         this.setMobs(mobs);
     }
 
-
+    /**
+     * Génère un boss si le niveau du jeu est égal à 3, en fonction de la difficulté du jeu.
+     * Le boss est positionné à une position fixe sur la grille.
+     */
     public void generateBoss() {
         if (this.getLevel() == 3){
-            Boss boss= new Boss(25, 19, 100, "texture/boss.png", 200, 1);
+            Boss boss= new Boss(13, 12, 100, "texture/boss.png", 200, 1);
             Jeu.Difficulty difficulty = this.getDifficulty();
             switch (difficulty) {
                 case EASY -> boss.setSpeed(300);
                 case MEDIUM -> boss.setSpeed(250);
-                case HARD -> boss.setSpeed(200);
+                case HARD -> boss.setSpeed(130);
             }
             this.boss = boss;
         }
     }
 
-
+    /**
+     * Génère une clé de couleur aléatoire sur chaque grille du jeu.
+     * Les clés peuvent être de couleur bleue, rouge ou violette.
+     */
     public void createKey() {
         Random random = new Random();
         int randomNumber = random.nextInt(3); // Génère un nombre entre 0 et 2 (inclus)
@@ -378,7 +445,10 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Génère un objet de type Life sur chaque grille du jeu à une position aléatoire libre.
+     * Life est un élément représentant des vies supplémentaires.
+     */
     public void createLife() {
         Random random = new Random();
         ArrayList<Grille> grilles = this.getGrilles();
@@ -398,7 +468,10 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Génère un nombre spécifique d'objets Glue sur chaque grille du jeu en fonction de la difficulté.
+     * Glue est un élément représentant une substance collante dans le jeu.
+     */
     public void createGlue() {
         int nbGlues = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
@@ -431,7 +504,10 @@ public class Jeu {
     }
 
 
-
+    /**
+     * Génère un nombre spécifique de "lunettes" sur chaque grille du jeu
+     * en fonction du niveau de difficulté actuel.
+     */
     public void createlunnette() {
         int nblunnettes = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
@@ -463,7 +539,10 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Génère un nombre spécifique de boucliers sur chaque grille du jeu
+     * en fonction du niveau de difficulté actuel.
+     */
     public void createShield() {
         int nbshields = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
@@ -495,7 +574,10 @@ public class Jeu {
         }
     }
 
-
+    /**
+     * Génère un nombre spécifique de "Jack" sur chaque grille du jeu
+     * en fonction du niveau de difficulté actuel.
+     */
     public void createJack() {
         int nbrJacks = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
