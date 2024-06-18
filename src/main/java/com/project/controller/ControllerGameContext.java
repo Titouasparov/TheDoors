@@ -140,8 +140,6 @@ public class ControllerGameContext {
                             TimelineManager.stopMovementTimeLines();
                             TimelineManager.removeTimelines();
                             timeline.stop();
-                            Media.stopMainTheme();
-                            Media.playGameOver();
                             Scene scene = new Scene(fxmlLoader.load(), 1000, 800);
                             ControllerEnd controllerEnd = fxmlLoader.getController();
                             controllerEnd.setModelJeu(modelJeu);

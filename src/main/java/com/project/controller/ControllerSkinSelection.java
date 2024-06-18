@@ -59,7 +59,8 @@ public class ControllerSkinSelection {
             "ours.png",
             "titouan.png",
             "nassim.png",
-            "Valentin.png"
+            "Valentin.png",
+            "robin.png"
     };
 
     /**

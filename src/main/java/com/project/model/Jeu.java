@@ -213,6 +213,7 @@ public class Jeu {
         this.player.removeLunettesListeners();
         this.player.removeGlueListeners();
         this.player.removeJackListeners();
+        this.player.removeJackListeners();
 
         this.level = 1;
         this.secondsElapsed = 0;

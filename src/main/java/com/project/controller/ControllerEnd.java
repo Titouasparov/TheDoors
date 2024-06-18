@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import com.project.Main;
+import com.project.audio.Media;
 import com.project.model.Jeu;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -50,8 +51,12 @@ public class ControllerEnd {
     private void init() {
         // Affiche "Victoire !" si le joueur a gagné, sinon "Défaite !"
         if (modelJeu.getLevel() == 3 && modelJeu.getPlayer().getHealth() > 0) {
+            Media.stopMainTheme();
+            Media.playVictory();
             victory.setText("Victoire !");
         } else {
+            Media.stopMainTheme();
+            Media.playGameOver();
             victory.setText("Défaite !");
         }
 
@@ -60,6 +65,8 @@ public class ControllerEnd {
 
         // Action du bouton Rejouer
         buttonRejouer.setOnAction(e -> {
+            Media.stopLoseTheme();
+            Media.playClick();
             modelJeu.reset();
             modelJeu.init();
             modelJeu.generateMobs();
@@ -78,6 +85,8 @@ public class ControllerEnd {
 
         // Action du bouton Menu
         buttonMenu.setOnAction(e -> {
+            Media.stopLoseTheme();
+            Media.playClick();
             modelJeu.reset();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewMenu.fxml"));
             Scene scene = null;

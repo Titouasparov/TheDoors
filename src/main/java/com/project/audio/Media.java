@@ -19,6 +19,8 @@ public class Media {
     private static MediaPlayer shieldMediaPlayer;
     private static MediaPlayer portalMediaPlayer;
     private static MediaPlayer keyMediaPlayer;
+    private static MediaPlayer victoryMediaPlayer;
+    private static MediaPlayer LoseThemeMediaPlayer;
 
     // Bloc statique pour initialiser les MediaPlayer
     static {
@@ -80,6 +82,16 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/key.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         keyMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le son de victoire
+        musicFilePath = Media.class.getResource("/music/victory.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        victoryMediaPlayer = new MediaPlayer(sound);
+
+        // Initialisation du MediaPlayer pour le thème de défaite
+        musicFilePath = Media.class.getResource("/music/lose.mp3").toString();
+        sound = new javafx.scene.media.Media(musicFilePath);
+        LoseThemeMediaPlayer = new MediaPlayer(sound);
     }
 
     /**
@@ -136,7 +148,23 @@ public class Media {
     public static void playGameOver() {
         game_overMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
         game_overMediaPlayer.seek(game_overMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+
+        // Ajouter un écouteur pour l'événement de fin de média
+        game_overMediaPlayer.setOnEndOfMedia(new Runnable() {
+            @Override
+            public void run() {
+                // Jouer la musique de fond après la fin du son de game over
+                playLoseTheme();
+            }
+        });
+
         game_overMediaPlayer.play();
+    }
+
+    private static void playLoseTheme() {
+        LoseThemeMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        LoseThemeMediaPlayer.seek(LoseThemeMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        LoseThemeMediaPlayer.play();
     }
 
     /**
@@ -200,4 +228,20 @@ public class Media {
     public static void stopMainTheme() {
         mainThemeMediaPlayer.stop();
     }
+
+    /**
+     * Joue le son de victoire.
+     * Arrête et réinitialise le MediaPlayer avant de jouer le son.
+     */
+    public static void playVictory() {
+        victoryMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
+        victoryMediaPlayer.seek(victoryMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
+        victoryMediaPlayer.play();
+    }
+
+    public static void stopLoseTheme() {
+        LoseThemeMediaPlayer.stop();
+    }
+
+
 }
