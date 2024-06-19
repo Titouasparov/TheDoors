@@ -92,6 +92,9 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/lose.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         LoseThemeMediaPlayer = new MediaPlayer(sound);
+        LoseThemeMediaPlayer.setVolume(0.3); // Réglage du volume
+
+
     }
 
     /**
@@ -154,7 +157,9 @@ public class Media {
             @Override
             public void run() {
                 // Jouer la musique de fond après la fin du son de game over
-                playLoseTheme();
+                if (!(mainThemeMediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)) {
+                    playLoseTheme();
+                }
             }
         });
 
