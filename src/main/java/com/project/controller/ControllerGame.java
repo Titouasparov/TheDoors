@@ -275,6 +275,9 @@ public class ControllerGame {
                             Media.playDoor();
                             door.setIsOpen(true);
                         }
+                        else {
+                            Media.playDoorRefused();
+                        }
                     }
                 }
             }
