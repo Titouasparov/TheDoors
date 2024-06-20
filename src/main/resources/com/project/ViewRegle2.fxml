@@ -1,14 +1,189 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.project.ViewRegle2"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerRegle">
+    <children>
+        <ImageView fitHeight="800.0" fitWidth="1000.0" pickOnBounds="true">
+            <image>
+                <Image url="@../../texture/MenuImage.jpg" />
+            </image>
+        </ImageView>
+        <VBox layoutX="23.0" prefHeight="800.0" prefWidth="977.0">
+            <children>
+                <Label alignment="CENTER" prefHeight="61.0" prefWidth="161.0" text="Règles" textFill="#6ec1eb">
+                    <font>
+                        <Font name="Wide Latin" size="28.0" />
+                    </font>
+                    <effect>
+                        <Glow level="0.71" />
+                    </effect>
+                    <VBox.margin>
+                        <Insets left="410.0" />
+                    </VBox.margin>
+                </Label>
+                <Label prefHeight="24.0" prefWidth="227.0" text="Dangers :" textFill="#6ec1eb">
+                    <font>
+                        <Font name="Wide Latin" size="20.0" />
+                    </font>
+                    <effect>
+                        <Glow level="0.71" />
+                    </effect>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <HBox prefHeight="50.0" prefWidth="1000.0">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                            <HBox.margin>
+                                <Insets left="15.0" />
+                            </HBox.margin>
+                            <image>
+                                <Image url="@../../texture/mob1.png" />
+                            </image>
+                        </ImageView>
+                        <Label prefHeight="17.0" prefWidth="821.0" text="Ces ennemis se déplacent aléatoirement et retire une vie au joueur" textFill="WHITE">
+                            <HBox.margin>
+                                <Insets left="22.0" top="16.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.71" />
+                            </effect>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="25.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox prefHeight="50.0" prefWidth="1000.0">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                            <HBox.margin>
+                                <Insets left="20.0" />
+                            </HBox.margin>
+                            <image>
+                                <Image url="@../../texture/boss.png" />
+                            </image>
+                        </ImageView>
+                        <Label prefHeight="50.0" prefWidth="800.0" text="Le Boss est présent dans le niveau 3 et se dirige en direction du joueur" textFill="WHITE">
+                            <HBox.margin>
+                                <Insets left="18.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.71" />
+                            </effect>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox prefHeight="50.0" prefWidth="1000.0">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                            <HBox.margin>
+                                <Insets left="20.0" />
+                            </HBox.margin>
+                            <image>
+                                <Image url="@../../texture/colle.png" />
+                            </image>
+                        </ImageView>
+                        <Label prefHeight="50.0" prefWidth="800.0" text="Les glues ralentissent le joueur" textFill="WHITE">
+                            <HBox.margin>
+                                <Insets left="20.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.71" />
+                            </effect>
+                        </Label>
+                    </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+                </HBox>
+                <HBox prefHeight="50.0" prefWidth="1000.0">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                            <HBox.margin>
+                                <Insets left="38.0" />
+                            </HBox.margin>
+                            <image>
+                                <Image url="@../../texture/Jack-Daniels-PNG-Isolated-Photo.png" />
+                            </image>
+                        </ImageView>
+                        <Label prefHeight="50.0" prefWidth="800.0" text="Les bouteilles de Jack inversent les déplacement du joueur" textFill="#f7f7f7">
+                            <HBox.margin>
+                                <Insets left="36.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.71" />
+                            </effect>
+                        </Label>
+                    </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+                </HBox>
+                <HBox prefHeight="50.0" prefWidth="1000.0">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                            <HBox.margin>
+                                <Insets left="30.0" />
+                            </HBox.margin>
+                            <image>
+                                <Image url="@../../texture/lunette.png" />
+                            </image>
+                        </ImageView>
+                        <Label prefHeight="50.0" prefWidth="800.0" text="Les lunnette empêchent le joueur de voir les autres items" textFill="WHITE">
+                            <HBox.margin>
+                                <Insets left="23.0" />
+                            </HBox.margin>
+                            <font>
+                                <Font name="Wide Latin" size="13.0" />
+                            </font>
+                            <effect>
+                                <Glow level="0.71" />
+                            </effect>
+                        </Label>
+                    </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+                </HBox>
+                <Button id="buttonMenu" fx:id="buttonMenu" mnemonicParsing="false" opacity="0.58" prefHeight="56.0" prefWidth="122.0" text="Menu" textFill="#632772">
+                    <font>
+                        <Font name="Wide Latin" size="18.0" />
+                    </font>
+                    <effect>
+                        <Glow level="0.82" />
+                    </effect>
+                    <VBox.margin>
+                        <Insets left="425.0" top="50.0" />
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </children>
 </AnchorPane>

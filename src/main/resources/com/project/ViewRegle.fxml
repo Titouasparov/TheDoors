@@ -41,22 +41,56 @@
             </Label>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/cle-rouge.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/porte_rouge.png" />
-                     </image>
-                  </ImageView>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/cle_violette.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/porte_violette_1.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/cle_bleue.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/porte_bleue_1.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/porte_ouverte.png" />
+                           </image>
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </ImageView>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="295.0" prefWidth="41.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/cle-rouge.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/porte_rouge.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </VBox>
                   <VBox prefHeight="100.0" prefWidth="838.0">
                      <children>
                         <Label prefHeight="50.0" prefWidth="837.0" text="Trouver la clé cachée dans le labyrinthe des 3 niveaux " textFill="WHITE">
@@ -67,13 +101,24 @@
                               <Glow level="0.71" />
                            </effect>
                         </Label>
-                        <Label text="Une fois la clé récupérée ,il faut la drop sur la porte pour l'ouvrir" textFill="WHITE">
+                        <Label text="Une fois la clé récupérée ,il faut chercher la porte de même couleur" textFill="WHITE">
                            <effect>
                               <Glow level="0.71" />
                            </effect>
                            <font>
                               <Font name="Wide Latin" size="12.0" />
                            </font>
+                        </Label>
+                        <Label text="Il faut ensuite utiliser la souris pour faire coulisser la clé sur la bonne porte" textFill="WHITE">
+                           <effect>
+                              <Glow level="0.71" />
+                           </effect>
+                           <font>
+                              <Font name="Wide Latin" size="12.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="74.0" />
+                           </VBox.margin>
                         </Label>
                      </children>
                      <HBox.margin>
@@ -84,138 +129,6 @@
                <VBox.margin>
                   <Insets top="15.0" />
                </VBox.margin>
-            </HBox>
-            <Label prefHeight="24.0" prefWidth="227.0" text="Dangers :" textFill="#6ec1eb">
-               <font>
-                  <Font name="Wide Latin" size="20.0" />
-               </font>
-               <effect>
-                  <Glow level="0.71" />
-               </effect>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </Label>
-            <HBox prefHeight="50.0" prefWidth="1000.0">
-               <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="15.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/mob1.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="17.0" prefWidth="821.0" text="Ces ennemis se déplacent aléatoirement et retire une vie au joueur" textFill="WHITE">
-                     <HBox.margin>
-                        <Insets left="22.0" top="16.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font name="Wide Latin" size="13.0" />
-                     </font>
-                     <effect>
-                        <Glow level="0.71" />
-                     </effect>
-                  </Label>
-               </children>
-               <VBox.margin>
-                  <Insets top="25.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox prefHeight="50.0" prefWidth="1000.0">
-               <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="20.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/boss.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="50.0" prefWidth="800.0" text="Le Boss est présent dans le niveau 3 et se dirige en direction du joueur" textFill="WHITE">
-                     <HBox.margin>
-                        <Insets left="18.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font name="Wide Latin" size="13.0" />
-                     </font>
-                     <effect>
-                        <Glow level="0.71" />
-                     </effect>
-                  </Label>
-               </children>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </HBox>
-            <HBox prefHeight="50.0" prefWidth="1000.0">
-               <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="20.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/colle.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="50.0" prefWidth="800.0" text="Les glues ralentissent le joueur" textFill="WHITE">
-                     <HBox.margin>
-                        <Insets left="20.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font name="Wide Latin" size="13.0" />
-                     </font>
-                     <effect>
-                        <Glow level="0.71" />
-                     </effect>
-                  </Label>
-               </children>
-            </HBox>
-            <HBox prefHeight="50.0" prefWidth="1000.0">
-               <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="38.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/Jack-Daniels-PNG-Isolated-Photo.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="50.0" prefWidth="800.0" text="Les bouteilles de Jack inversent les déplacement du joueur" textFill="#f7f7f7">
-                     <HBox.margin>
-                        <Insets left="36.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font name="Wide Latin" size="13.0" />
-                     </font>
-                     <effect>
-                        <Glow level="0.71" />
-                     </effect>
-                  </Label>
-               </children>
-            </HBox>
-            <HBox prefHeight="50.0" prefWidth="1000.0">
-               <children>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                     <HBox.margin>
-                        <Insets left="30.0" />
-                     </HBox.margin>
-                     <image>
-                        <Image url="@../../texture/lunette.png" />
-                     </image>
-                  </ImageView>
-                  <Label prefHeight="50.0" prefWidth="800.0" text="Les lunnette empêchent le joueur de voir les autres items" textFill="WHITE">
-                     <HBox.margin>
-                        <Insets left="23.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font name="Wide Latin" size="13.0" />
-                     </font>
-                     <effect>
-                        <Glow level="0.71" />
-                     </effect>
-                  </Label>
-               </children>
             </HBox>
             <Label prefHeight="50.0" prefWidth="153.0" text="Boost :" textFill="#6ec1eb">
                <font>
@@ -276,9 +189,110 @@
                         </Label>
                      </children>
                   </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/portail_pixel.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets left="26.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <Label prefHeight="50.0" prefWidth="800.0" text="Les portails permettent de se téléporter entre eux" textFill="WHITE">
+                           <font>
+                              <Font name="Wide Latin" size="13.0" />
+                           </font>
+                           <effect>
+                              <Glow level="0.71" />
+                           </effect>
+                           <HBox.margin>
+                              <Insets left="25.0" />
+                           </HBox.margin>
+                        </Label>
+                     </children>
+                  </HBox>
                </children>
             </VBox>
-            <Button id="buttonMenu" fx:id="buttonMenu" mnemonicParsing="false" opacity="0.58" prefHeight="56.0" prefWidth="122.0" text="Menu" textFill="#632772">
+            <HBox prefHeight="105.0" prefWidth="977.0">
+               <children>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../texture/q.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets top="49.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <VBox prefHeight="200.0" prefWidth="50.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/z.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/s.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </VBox>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../texture/d.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets top="49.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../texture/fleche.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="25.0" top="50.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <VBox prefHeight="200.0" prefWidth="49.0">
+                     <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/flecheh.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../texture/flecheb.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </VBox>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../texture/fleched.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets top="50.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="50.0" prefWidth="800.0" text="utiliser les flèches ou zqsd pour se déplacer" textFill="WHITE">
+                     <font>
+                        <Font name="Wide Latin" size="13.0" />
+                     </font>
+                     <effect>
+                        <Glow level="0.71" />
+                     </effect>
+                     <HBox.margin>
+                        <Insets left="30.0" top="23.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+            </HBox>
+            <Button id="buttonSuivant" fx:id="buttonSuivant" mnemonicParsing="false" opacity="0.58" prefHeight="56.0" prefWidth="122.0" text="==&gt;" textFill="#632772">
                <font>
                   <Font name="Wide Latin" size="18.0" />
                </font>
