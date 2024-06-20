@@ -163,6 +163,16 @@ public class ControllerSkinSelection {
         player.setSkinHat("texture/" + newHat); // Modifie le skin du chapeau du joueur via le setter
     }
 
+    private void setRandomSkin(){
+        int randomHat = (int) (Math.random() * hats.length);
+        int randomSkin = (int) (Math.random() * skins.length);
+        String newSkin = skins[randomSkin]; // Obtient le nouveau skin à partir du tableau skins
+        player.setSkinBody("texture/" + newSkin); // Modifie le skin du corps du joueur via le setter
+
+        String newHat = hats[randomHat]; // Obtient le nouveau chapeau à partir du tableau hats
+        player.setSkinHat("texture/" + newHat); // Modifie le skin du chapeau du joueur via le setter
+    }
+
     /**
      * Méthode privée pour retourner au menu principal.
      */
