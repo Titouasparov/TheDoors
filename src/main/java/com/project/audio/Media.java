@@ -1,6 +1,5 @@
 package com.project.audio;
 
-import javafx.scene.control.Slider;
 import javafx.scene.media.MediaPlayer;
 
 /**
@@ -22,8 +21,6 @@ public class Media {
     private static MediaPlayer keyMediaPlayer;
     private static MediaPlayer victoryMediaPlayer;
     private static MediaPlayer LoseThemeMediaPlayer;
-    private static MediaPlayer doorRefusedMediaPlayer;
-
 
     // Bloc statique pour initialiser les MediaPlayer
     static {
@@ -95,11 +92,8 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/lose.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         LoseThemeMediaPlayer = new MediaPlayer(sound);
+        LoseThemeMediaPlayer.setVolume(0.3); // Réglage du volume
 
-        // Initialisation du MediaPlayer pour le son de porte refusée
-        musicFilePath = Media.class.getResource("/music/non.mp3").toString();
-        sound = new javafx.scene.media.Media(musicFilePath);
-        doorRefusedMediaPlayer = new MediaPlayer(sound);
 
     }
 
@@ -108,7 +102,6 @@ public class Media {
      */
     public static void playMainTheme() {
         mainThemeMediaPlayer.play();
-
     }
 
     /**
@@ -164,7 +157,9 @@ public class Media {
             @Override
             public void run() {
                 // Jouer la musique de fond après la fin du son de game over
-                playLoseTheme();
+                if (!(mainThemeMediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)) {
+                    playLoseTheme();
+                }
             }
         });
 
@@ -253,10 +248,5 @@ public class Media {
         LoseThemeMediaPlayer.stop();
     }
 
-    public static void playDoorRefused() {
-        doorRefusedMediaPlayer.stop(); // Arrêter le MediaPlayer actuel
-        doorRefusedMediaPlayer.seek(doorRefusedMediaPlayer.getStartTime()); // Remettre le MediaPlayer au début
-        doorRefusedMediaPlayer.play();
-    }
 
 }
