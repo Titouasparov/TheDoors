@@ -94,11 +94,22 @@
                     </children>
                 </HBox>
                 <Separator prefWidth="200.0" />
+            <Button id="buttonAleatoire" fx:id="buttonAleatoire" minHeight="-Infinity" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="140.0" text="Aléatoire" textFill="#632772">
+               <font>
+                  <Font name="Wide Latin" size="14.0" />
+               </font>
+               <effect>
+                  <Glow level="0.64" />
+               </effect>
+               <VBox.margin>
+                  <Insets left="427.0" top="30.0" />
+               </VBox.margin>
+            </Button>
                 <HBox prefHeight="175.0" prefWidth="1000.0">
                     <children>
                         <Button id="ButtonValider" fx:id="ButtonValider" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="140.0" text="Valider" textFill="#632772">
                             <HBox.margin>
-                                <Insets left="325.0" top="65.0" />
+                                <Insets left="325.0" top="30.0" />
                             </HBox.margin>
                             <font>
                                 <Font name="Wide Latin" size="14.0" />
@@ -109,7 +120,7 @@
                         </Button>
                         <Button id="ButtonMenu" fx:id="ButtonMenu" mnemonicParsing="false" opacity="0.71" prefHeight="45.0" prefWidth="140.0" text="Menu" textFill="#632772">
                             <HBox.margin>
-                                <Insets left="60.0" top="65.0" />
+                                <Insets left="60.0" top="30.0" />
                             </HBox.margin>
                             <font>
                                 <Font name="Wide Latin" size="14.0" />
