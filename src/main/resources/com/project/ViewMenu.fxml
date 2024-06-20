@@ -15,14 +15,14 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@../../css/buttons.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@../../css/buttons.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
     <children>
-        <ImageView fitHeight="851.0" fitWidth="1000.0" pickOnBounds="true">
+        <ImageView fitHeight="851.0" fitWidth="1000.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <image>
                 <Image url="@../../texture/MenuImage.jpg" />
             </image>
         </ImageView>
-        <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="800.0" prefWidth="1000.0">
+        <VBox alignment="TOP_CENTER" layoutX="-1.0" prefHeight="800.0" prefWidth="1000.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
             <children>
                 <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="122.0" prefWidth="500.0" text="Menu Principal" textAlignment="CENTER" textFill="#6ec1eb">
                     <font>
@@ -35,7 +35,7 @@
                   <Insets top="100.0" />
                </VBox.margin>
                 </Label>
-                <Button id="ButtonJouer" fx:id="buttonJouer" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Jouer" textAlignment="CENTER" textFill="#632772">
+                <Button id="ButtonJouer" fx:id="buttonJouer" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="359.0" styleClass="futuristic-button" text="Jouer" textAlignment="CENTER" textFill="#632772">
                     <font>
                         <Font name="Wide Latin" size="30.0" />
                     </font>
@@ -57,7 +57,7 @@
                   <Glow level="0.84" />
                </effect>
             </Button>
-                <Button id="ButtonSkin" fx:id="buttonSkin" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Changer de Skin" textFill="#632772">
+                <Button id="ButtonSkin" fx:id="buttonSkin" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Changer de Skin" textFill="#632772">
                     <font>
                         <Font name="Wide Latin" size="30.0" />
                     </font>
@@ -68,7 +68,7 @@
                         <Glow level="0.9" />
                     </effect>
                 </Button>
-                <VBox prefHeight="533.0" prefWidth="1000.0">
+                <VBox prefHeight="533.0" prefWidth="1000.0" VBox.vgrow="ALWAYS">
                     <children>
                         <Label alignment="CENTER" layoutX="60.0" prefHeight="39.0" prefWidth="600.0" text="Choisir la difficulté :" textAlignment="CENTER" textFill="#6ec1eb">
                             <font>

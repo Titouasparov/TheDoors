@@ -118,8 +118,4 @@
 .radio-button .radio {
     -fx-opacity: 0; /* Rend l'indicateur de sélection invisible */
     -fx-padding: 0; /* Assure qu'aucun espace n'est réservé pour l'indicateur */
-    -fx-shape: ""; /* Forme de carré */
-    -fx-background-color: transparent; /* Fond transparent */
-    -fx-border-color: #9b59b6; /* Couleur de la bordure */
-    -fx-border-width: 2px; /* Largeur de la bordure */
 }
