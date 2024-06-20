@@ -1,0 +1,125 @@
+/* Bouton en forme de flèche vers la gauche */
+.left-arrow-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 0;
+    -fx-shape: "M 25 0 L 0 25 L 25 50 Z"; /* Forme de flèche vers la gauche */
+    -fx-background-color: #8e44ad; /* Couleur de fond violette */
+    -fx-border-color: #FFFF; /* Couleur de la bordure plus foncée */
+    -fx-border-width: 2px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-min-width: 50px; /* Largeur minimale */
+    -fx-min-height: 50px; /* Hauteur minimale */
+    -fx-pref-width: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-width: 50px; /* Largeur maximale */
+    -fx-max-height: 50px; /* Hauteur maximale */
+    -fx-cursor: hand; /* Curseur lors du survol */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0.5, 0, 1); /* Ombre */
+}
+
+/* Effet au survol */
+.left-arrow-button:hover {
+    -fx-background-color: #9b59b6; /* Couleur de fond au survol */
+}
+
+/* Effet lors de l'appui */
+.left-arrow-button:pressed {
+    -fx-background-color: #732d91; /* Couleur de fond lors de l'appui */
+    -fx-effect: none; /* Supprimer l'ombre lors de l'appui */
+}
+
+/* Bouton en forme de flèche vers la droite */
+.right-arrow-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 0;
+    -fx-shape: "M 0 0 L 25 25 L 0 50 Z"; /* Forme de flèche vers la droite */
+    -fx-background-color: #8e44ad; /* Couleur de fond violette */
+    -fx-border-color: #FFFF; /* Couleur de la bordure plus foncée */
+    -fx-border-width: 2px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-min-width: 50px; /* Largeur minimale */
+    -fx-min-height: 50px; /* Hauteur minimale */
+    -fx-pref-width: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-width: 50px; /* Largeur maximale */
+    -fx-max-height: 50px; /* Hauteur maximale */
+    -fx-cursor: hand; /* Curseur lors du survol */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0.5, 0, 1); /* Ombre */
+}
+
+/* Effet au survol */
+.right-arrow-button:hover {
+    -fx-background-color: #9b59b6; /* Couleur de fond au survol */
+}
+
+/* Effet lors de l'appui */
+.right-arrow-button:pressed {
+    -fx-background-color: #732d91; /* Couleur de fond lors de l'appui */
+    -fx-effect: none; /* Supprimer l'ombre lors de l'appui */
+}
+
+.futuristic-button {
+    -fx-text-fill: #FFFF; /* Couleur du texte en violet */
+    -fx-padding: 12px 24px; /* Espacement intérieur */
+    -fx-border-color: #9b59b6; /* Couleur de la bordure en violet */
+    -fx-border-width: 2px; /* Largeur de la bordure */
+    -fx-cursor: hand; /* Curseur lors du survol */
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+
+    -fx-background-color: transparent; /* Fond transparent */
+    -fx-effect: dropshadow(gaussian, #9b59b6, 10, 0.5, 0, 0); /* Effet de halo autour du texte */
+}
+
+.futuristic-button:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.7); /* Couleur de fond noir plus intense au survol */
+}
+
+.futuristic-button:pressed {
+    -fx-background-color: rgba(0, 0, 0, 0.9); /* Couleur de fond noir encore plus intense lorsqu'appuyé */
+}
+
+/* Style de base pour les radio buttons */
+.radio-button {
+    -fx-cursor: hand; /* Curseur lors du survol */
+    -fx-padding: 8px 12px; /* Espacement intérieur */
+    -fx-background-color: transparent; /* Fond transparent */
+    -fx-border-width: 2px; /* Largeur de la bordure */
+    -fx-border-color: #9b59b6; /* Couleur de la bordure */
+    -fx-text-fill: white; /* Couleur du texte */
+    -fx-font-size: 14px; /* Taille du texte */
+    -fx-font-weight: bold; /* Texte en gras */
+}
+
+/* Bouton radio personnalisé */
+.radio-button:selected {
+    -fx-border-color: #9b59b6; /* Couleur de la bordure lorsque sélectionné */
+    -fx-mark-color: #9b59b6; /* Couleur de la croix violette */
+    -fx-background-color: rgba(155, 89, 182, 0.3); /* Couleur de fond plus intense lors de l'appui */
+}
+
+/* Effet au survol */
+.radio-button:hover {
+    -fx-background-color: rgba(155, 89, 182, 0.1); /* Couleur de fond légèrement transparente au survol */
+}
+
+/* Effet lors de l'appui */
+.radio-button:pressed {
+    -fx-background-color: rgba(155, 89, 182, 0.3); /* Couleur de fond plus intense lors de l'appui */
+}
+
+/* Exemple de forme personnalisée pour un bouton radio */
+.radio-button .radio {
+    -fx-opacity: 0; /* Rend l'indicateur de sélection invisible */
+    -fx-padding: 0; /* Assure qu'aucun espace n'est réservé pour l'indicateur */
+    -fx-shape: ""; /* Forme de carré */
+    -fx-background-color: transparent; /* Fond transparent */
+    -fx-border-color: #9b59b6; /* Couleur de la bordure */
+    -fx-border-width: 2px; /* Largeur de la bordure */
+}

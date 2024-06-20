@@ -40,6 +40,8 @@ public class ControllerSkinSelection {
     private ImageView imageHat; // ImageView pour afficher le chapeau sélectionné
     @FXML
     private ImageView imageSkin; // ImageView pour afficher le skin sélectionné
+    @FXML
+    private Button buttonAleatoire;
 
     private int currentHatIndex = 0; // Index du chapeau actuellement sélectionné
     private int currentSkinIndex = 0; // Index du skin actuellement sélectionné
@@ -71,6 +73,10 @@ public class ControllerSkinSelection {
     public void setModelJeu(Jeu modelJeu) {
         this.modelJeu = modelJeu;
         this.player = modelJeu.getPlayer(); // Associe le joueur du modèle de jeu à ce contrôleur
+        String currentSkin = "file:src/main/resources/" + player.getSkinBody();
+        String currentHat = "file:src/main/resources/" + player.getSkinHat();
+        this.imageSkin.setImage(new Image(currentSkin));
+        this.imageHat.setImage(new Image(currentHat));
     }
 
     /**
@@ -148,6 +154,12 @@ public class ControllerSkinSelection {
         // Action lorsque le bouton Menu est cliqué
         ButtonMenu.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
+            goToMainMenu(); // Retourne au menu principal
+        });
+
+        buttonAleatoire.setOnAction(e -> {
+            Media.playClick(); // Joue un son de clic
+            setRandomSkin();
             goToMainMenu(); // Retourne au menu principal
         });
     }

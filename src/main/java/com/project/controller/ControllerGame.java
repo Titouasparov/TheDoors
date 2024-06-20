@@ -275,7 +275,7 @@ public class ControllerGame {
                             Media.playDoor();
                             door.setIsOpen(true);
                         }
-                        else {
+                        else if (item instanceof Door door && !isRightDoor((Door) item, key)) {
                             Media.playDoorRefused();
                         }
                     }

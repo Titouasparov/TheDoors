@@ -5,15 +5,17 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@../../css/buttons.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
     <children>
         <ImageView fitHeight="851.0" fitWidth="1000.0" pickOnBounds="true">
             <image>
@@ -33,7 +35,7 @@
                   <Insets top="100.0" />
                </VBox.margin>
                 </Label>
-                <Button id="ButtonJouer" fx:id="buttonJouer" minHeight="70.0" mnemonicParsing="false" opacity="0.7" prefHeight="50.0" prefWidth="550.0" text="Jouer" textAlignment="CENTER" textFill="#632772">
+                <Button id="ButtonJouer" fx:id="buttonJouer" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Jouer" textAlignment="CENTER" textFill="#632772">
                     <font>
                         <Font name="Wide Latin" size="30.0" />
                     </font>
@@ -44,7 +46,7 @@
                   <Insets top="100.0" />
                </VBox.margin>
                 </Button>
-            <Button id="buttonRegle" fx:id="buttonRegle" minHeight="70.0" minWidth="550.0" mnemonicParsing="false" opacity="0.7" prefHeight="80.0" prefWidth="550.0" text="Regles" textFill="#632772">
+            <Button id="buttonRegle" fx:id="buttonRegle" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Règles" textFill="#632772">
                <VBox.margin>
                   <Insets top="30.0" />
                </VBox.margin>
@@ -55,9 +57,9 @@
                   <Glow level="0.84" />
                </effect>
             </Button>
-                <Button id="ButtonSkin" fx:id="buttonSkin" minHeight="70.0" mnemonicParsing="false" opacity="0.7" prefHeight="100.0" prefWidth="550.0" text="Changer de Skin" textFill="#632772">
+                <Button id="ButtonSkin" fx:id="buttonSkin" minHeight="70.0" minWidth="500.0" mnemonicParsing="false" opacity="0.7" prefHeight="70.0" prefWidth="500.0" styleClass="futuristic-button" text="Changer de Skin" textFill="#632772">
                     <font>
-                        <Font name="Wide Latin" size="27.0" />
+                        <Font name="Wide Latin" size="30.0" />
                     </font>
                     <VBox.margin>
                         <Insets top="30.0" />
@@ -81,41 +83,53 @@
                         </Label>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                             <children>
-                                <RadioButton id="ButtonFacile" fx:id="buttonFacile" mnemonicParsing="false" selected="true" text="Facile" textFill="#6ec1eb">
+                                <RadioButton id="ButtonFacile" fx:id="buttonFacile" mnemonicParsing="false" prefWidth="110.0" selected="true" text="Facile" textAlignment="RIGHT" textFill="#6ec1eb">
                                     <font>
-                                        <Font name="Wide Latin" size="20.0" />
+                                        <Font name="Wide Latin" size="16.0" />
                                     </font>
                                     <HBox.margin>
-                                        <Insets left="30.0" top="20.0" />
+                                        <Insets left="100.0" top="20.0" />
                                     </HBox.margin>
-                                    <effect>
-                                        <Glow level="1.0" />
-                                    </effect>
                                     <toggleGroup>
                                         <ToggleGroup fx:id="diff" />
                                     </toggleGroup>
+                           <effect>
+                              <DropShadow>
+                                 <color>
+                                    <Color red="1.0" blue="0.9860405921936035" />
+                                 </color>
+                              </DropShadow>
+                           </effect>
                                 </RadioButton>
-                                <RadioButton id="ButtonMoyen" fx:id="buttonMoyen" mnemonicParsing="false" text="Moyen" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonMoyen" fx:id="buttonMoyen" mnemonicParsing="false" prefWidth="110.0" text="Moyen" textAlignment="RIGHT" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
-                                        <Font name="Wide Latin" size="20.0" />
+                                        <Font name="Wide Latin" size="16.0" />
                                     </font>
                                     <HBox.margin>
                                         <Insets left="30.0" top="20.0" />
                                     </HBox.margin>
-                                    <effect>
-                                        <Glow level="1.0" />
-                                    </effect>
+                           <effect>
+                              <DropShadow>
+                                 <color>
+                                    <Color red="1.0" blue="0.9860405921936035" />
+                                 </color>
+                              </DropShadow>
+                           </effect>
                                 </RadioButton>
-                                <RadioButton id="ButtonDIfficile" fx:id="buttonDifficile" mnemonicParsing="false" text="Difficile" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonDIfficile" fx:id="buttonDifficile" mnemonicParsing="false" prefHeight="42.0" prefWidth="110.0" text="Difficile" textAlignment="RIGHT" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
-                                        <Font name="Wide Latin" size="20.0" />
+                                        <Font name="Wide Latin" size="16.0" />
                                     </font>
                                     <HBox.margin>
                                         <Insets left="30.0" top="20.0" />
                                     </HBox.margin>
-                                    <effect>
-                                        <Glow level="1.0" />
-                                    </effect>
+                           <effect>
+                              <DropShadow>
+                                 <color>
+                                    <Color red="1.0" blue="0.9860405921936035" />
+                                 </color>
+                              </DropShadow>
+                           </effect>
                                 </RadioButton>
                             </children>
                      <VBox.margin>

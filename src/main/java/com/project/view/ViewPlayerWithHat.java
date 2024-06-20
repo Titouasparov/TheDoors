@@ -54,6 +54,8 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
 
         // Ajouter les images à la vue
         getChildren().addAll(playerImage, hatImage, invincibleCircle, lunetteImage);
+
+        this.setPlayerPosition(0, 0); // Définir la position initiale du joueur
     }
 
     /**
