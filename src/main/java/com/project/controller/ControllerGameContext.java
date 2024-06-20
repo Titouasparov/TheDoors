@@ -47,6 +47,8 @@ public class ControllerGameContext {
     ImageView lunetteImage;
     @FXML
     ImageView glueImage;
+    @FXML
+    ImageView bg;
 
     private Timeline timeline;
     private ControllerGame controllerGame;
@@ -77,8 +79,9 @@ public class ControllerGameContext {
      * Initialise la vue du jeu en ajoutant les composants nécessaires.
      */
     private void initializeView() {
+        bg.fitHeightProperty().bind(timer.getScene().heightProperty());
+        bg.fitWidthProperty().bind(timer.getScene().widthProperty());
         board.getChildren().clear();
-        ControllerGame controllerGame = new ControllerGame(modelJeu);
         ViewGame viewGame = new ViewGame(controllerGame);
         board.getChildren().add(viewGame);
 

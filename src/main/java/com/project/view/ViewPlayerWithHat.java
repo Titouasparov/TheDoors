@@ -123,4 +123,5 @@ public class ViewPlayerWithHat extends Pane implements InvicibilityListener, Pos
             lunetteImage.setScaleX(1); // Rétablir l'échelle normale
         }
     }
+
 }

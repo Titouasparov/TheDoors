@@ -248,9 +248,9 @@ public class Jeu {
      */
     public void createGrille( ) {
         //Création des grilles
-        Grille niv1 = new Grille(20, 26, 35);
-        Grille niv2 = new Grille(20, 26, 35);
-        Grille niv3 = new Grille(20, 26, 35);
+        Grille niv1 = new Grille(20, 26, 30);
+        Grille niv2 = new Grille(20, 26, 30);
+        Grille niv3 = new Grille(20, 26, 30);
         ArrayList<Grille> grilles = new ArrayList<>();
         grilles.add(niv1);
         grilles.add(niv2);

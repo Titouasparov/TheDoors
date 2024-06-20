@@ -12,6 +12,7 @@ import com.project.model.*;
 import com.project.model.modelItems.Door;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -113,6 +114,7 @@ public class ViewGame extends AnchorPane implements ItemListener {
                 controllerGame.getPlayer().resetPosition(); // Réinitialise la position du joueur
             }
         });
+
 
         addDragAndDropToImageKey(); // Ajoute la fonctionnalité de drag-and-drop à l'image de la clé
     }
@@ -244,6 +246,8 @@ public class ViewGame extends AnchorPane implements ItemListener {
         Line line = new Line(startX, startY, endX, endY);
         line.setStroke(wallColor);
         line.setStrokeWidth(2);
+
+
         wallLines.add(line);
         getChildren().add(line);
     }
