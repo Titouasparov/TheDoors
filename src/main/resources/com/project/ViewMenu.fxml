@@ -80,12 +80,33 @@
                   <Insets top="30.0" />
                </VBox.margin>
             </Label>
-            <HBox prefHeight="100.0" prefWidth="200.0" />
-            <Slider maxWidth="400.0">
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="39.0" prefWidth="200.0" text="Petite" textAlignment="CENTER" textFill="#6ec1eb">
+                     <font>
+                        <Font name="Wide Latin" size="20.0" />
+                     </font>
+                     <effect>
+                        <Glow level="1.0" />
+                     </effect>
+                     <HBox.margin>
+                        <Insets left="73.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Slider maxWidth="400.0" prefWidth="400.0" />
+                  <Label alignment="CENTER" prefHeight="39.0" prefWidth="200.0" text="Grande" textAlignment="CENTER" textFill="#6ec1eb">
+                     <font>
+                        <Font name="Wide Latin" size="20.0" />
+                     </font>
+                     <effect>
+                        <Glow level="1.0" />
+                     </effect>
+                  </Label>
+               </children>
                <VBox.margin>
-                  <Insets top="30.0" />
+                  <Insets top="40.0" />
                </VBox.margin>
-            </Slider>
+            </HBox>
                 <VBox prefHeight="533.0" prefWidth="1000.0" VBox.vgrow="ALWAYS">
                     <children>
                         <Label alignment="CENTER" layoutX="60.0" prefHeight="39.0" prefWidth="600.0" text="Choisir la difficulté :" textAlignment="CENTER" textFill="#6ec1eb">
@@ -156,7 +177,7 @@
                         </HBox>
                     </children>
                <VBox.margin>
-                  <Insets left="200.0" top="60.0" />
+                  <Insets left="200.0" top="45.0" />
                </VBox.margin>
                 </VBox>
             </children>
