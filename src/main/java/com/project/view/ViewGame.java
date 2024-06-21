@@ -74,7 +74,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
         imageKey.setX(controllerGame.getXKey()); // Définit la position initiale en X de l'image de la clé
         imageKey.setY(controllerGame.getYKey()); // Définit la position initiale en Y de l'image de la clé
 
-        System.out.println("Niveau : " + controllerGame.getLevel());
         updateBoard(); // Met à jour le plateau de jeu initial
         getChildren().add(imageKey); // Ajoute l'image de la clé à la vue principale
         getChildren().add(player); // Ajoute la vue du joueur à la vue principale
