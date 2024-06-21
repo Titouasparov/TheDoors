@@ -125,3 +125,45 @@
 .radio-button .text {
     -fx-translate-x: -8px; /* Ajustez cette valeur pour décaler le texte davantage ou moins */
 }
+
+/* Style de base pour le slider */
+.slider {
+    -fx-padding: 12px; /* Espacement intérieur */
+    -fx-background-color: transparent; /* Fond transparent */
+}
+
+/* Style pour le tracé du slider */
+.slider .track {
+    -fx-background-color: #9b59b6; /* Couleur de la piste en violet */
+    -fx-border-color: #9b59b6; /* Couleur de la bordure en violet */
+    -fx-border-width: 2px; /* Largeur de la bordure */
+    -fx-effect: dropshadow(gaussian, rgba(155, 89, 182, 0.5), 5, 0.5, 0, 0); /* Effet de halo */
+}
+
+/* Style pour le bouton du slider (thumb) */
+.slider .thumb {
+    -fx-background-color: #8e44ad; /* Couleur de fond violette */
+    -fx-border-color: #FFFF; /* Couleur de la bordure plus foncée */
+    -fx-border-width: 2px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-cursor: hand; /* Curseur lors du survol */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 5, 0.5, 0, 1); /* Ombre */
+    -fx-shape: "M 0 0 L 16 0 L 8 16 Z"; /* Forme personnalisée */
+}
+
+/* Effet au survol pour le bouton du slider */
+.slider .thumb:hover {
+    -fx-background-color: #9b59b6; /* Couleur de fond au survol */
+}
+
+/* Effet lors de l'appui pour le bouton du slider */
+.slider .thumb:pressed {
+    -fx-background-color: #732d91; /* Couleur de fond lors de l'appui */
+    -fx-effect: none; /* Supprimer l'ombre lors de l'appui */
+}
+
+/* Style pour la barre de progression du slider */
+.slider .track .progress-bar {
+    -fx-background-color: #9b59b6; /* Couleur de la barre de progression en violet */
+}
