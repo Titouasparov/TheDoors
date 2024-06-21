@@ -27,7 +27,7 @@ public class Jeu {
     private Boss boss; // Boss du jeu (si présent)
     private int nbLines;
     private int nbColumns;
-
+    private int equi;
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
     }
@@ -35,6 +35,7 @@ public class Jeu {
     public Difficulty getDifficulty() {
         return difficulty;
     }
+
 
     public Key getKey() {
         return keys.get(this.level-1);
@@ -56,6 +57,22 @@ public class Jeu {
         EASY, MEDIUM, HARD
     }
 
+    private int equi(){
+        switch (this.nbLines) {
+            case 10 -> equi=3;
+            case 11 -> equi=3;
+            case 12 -> equi=3;
+            case 13 -> equi=2;
+            case 14 -> equi=2;
+            case 15 -> equi=2;
+            case 16 -> equi=1;
+            case 17 -> equi=1;
+            case 18 -> equi=0;
+            case 19 -> equi=0;
+            case 20 -> equi=0;
+        }
+        return equi;
+    }
     /**
      * Constructeur initialisant le jeu avec des grilles et un joueur.
      * @param grilles Liste des grilles à utiliser dans le jeu.
@@ -100,6 +117,7 @@ public class Jeu {
         this.victoryListeners = new ArrayList<>();
         this.nbLines = 20;
         this.nbColumns = 27;
+
     }
 
     public void updateTimer() {
@@ -396,6 +414,8 @@ public class Jeu {
         }
     }
 
+
+
     /**
      * Génère des ennemis (mobs) en fonction du niveau de difficulté du jeu.
      * Les ennemis sont placés aléatoirement sur la grille, en évitant la proximité avec le joueur et entre eux.
@@ -404,10 +424,11 @@ public class Jeu {
         int nbMobs = 0;
         Grille grille = this.getGrilles().get(this.getLevel() - 1);
         Jeu.Difficulty difficulty = this.getDifficulty();
+
         switch (difficulty) {
-            case EASY -> nbMobs = 5 + this.getLevel() * 3;
-            case MEDIUM -> nbMobs = 8 + this.getLevel() * 3;
-            case HARD -> nbMobs = 12 + this.getLevel() * 4;
+            case EASY -> nbMobs = 5 + this.getLevel() * 3 - equi();
+            case MEDIUM -> nbMobs = 8 + this.getLevel() * 3 - 2* equi();
+            case HARD -> nbMobs = 12 + this.getLevel() * 4 - 3*equi();
         }
         ;
         // Création des mobs
@@ -518,9 +539,9 @@ public class Jeu {
         int nbGlues = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbGlues = 6;
-            case MEDIUM -> nbGlues = 9;
-            case HARD -> nbGlues = 12;
+            case EASY -> nbGlues = 6-equi();
+            case MEDIUM -> nbGlues = 9-2*equi();
+            case HARD -> nbGlues = 12-2*equi();
         }
 
         ArrayList<Glue> glues = new ArrayList<>();
@@ -554,9 +575,9 @@ public class Jeu {
         int nblunnettes = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
-            case EASY -> nblunnettes = 6;
-            case MEDIUM -> nblunnettes = 4;
-            case HARD -> nblunnettes = 2;
+            case EASY -> nblunnettes = 4-equi();
+            case MEDIUM -> nblunnettes = 6-2*equi();
+            case HARD -> nblunnettes = 8-2*equi();
         }
 
         ArrayList<lunette> lunnettes = new ArrayList<>();
@@ -589,9 +610,9 @@ public class Jeu {
         int nbshields = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbshields = 6;
-            case MEDIUM -> nbshields = 4;
-            case HARD -> nbshields = 2;
+            case EASY -> nbshields = 8-equi();
+            case MEDIUM -> nbshields = 6-equi();
+            case HARD -> nbshields = 4-equi();
         }
 
         ArrayList<Shield> shields = new ArrayList<>();
@@ -624,9 +645,9 @@ public class Jeu {
         int nbrJacks = 0;
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
-            case EASY -> nbrJacks = 6;
-            case MEDIUM -> nbrJacks = 9;
-            case HARD -> nbrJacks = 12;
+            case EASY -> nbrJacks = 6-equi();
+            case MEDIUM -> nbrJacks = 9-2*equi();
+            case HARD -> nbrJacks = 12-2*equi();
         }
 
         ArrayList<Jack> jacks = new ArrayList<>();
