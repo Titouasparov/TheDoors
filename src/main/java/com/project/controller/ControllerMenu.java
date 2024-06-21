@@ -167,9 +167,9 @@ public class ControllerMenu {
 
         slider.setMajorTickUnit(2);
         slider.setMinorTickCount(1);
-        slider.setSnapToTicks(true);
-        slider.setShowTickMarks(true);
-        slider.setShowTickLabels(true);
+        slider.setSnapToTicks(false);
+        slider.setShowTickMarks(false);
+        slider.setShowTickLabels(false);
 
 
         if (modelJeu.getNbLines() != 0) {
