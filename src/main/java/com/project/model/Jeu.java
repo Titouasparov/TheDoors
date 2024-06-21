@@ -266,7 +266,7 @@ public class Jeu {
      */
     public void createGrille(int nbLines, int nbColumns) {
         //Création des grilles
-        Grille niv1 = new Grille(nbLines, nbColumns, 30);
+        Grille niv1 = new Grille(nbLines, nbColumns, 25* (2-nbLines/26));
         Grille niv2 = new Grille(nbLines, nbColumns, 30);
         Grille niv3 = new Grille(nbLines, nbColumns, 30);
         ArrayList<Grille> grilles = new ArrayList<>();

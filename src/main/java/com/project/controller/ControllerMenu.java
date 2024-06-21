@@ -43,8 +43,6 @@ public class ControllerMenu {
      */
     public void initialize() throws IOException {
         Media.playMainTheme();
-        slider.setMax(40);
-        slider.setMin(10);
     }
 
     /**
@@ -58,6 +56,7 @@ public class ControllerMenu {
         } else {
             diff.selectToggle(diff.getToggles().get(2));
         }
+        initSlider();
         initButtons();
     }
 
@@ -157,5 +156,13 @@ public class ControllerMenu {
     public void setModel(Jeu modelJeu) {
         this.modelJeu = modelJeu;
         init(); // Appel de la méthode d'initialisation des actions des boutons
+    }
+
+    private void initSlider(){
+        slider.setMax(30);
+        slider.setMin(10);
+        if (modelJeu.getNbLines() != 0){
+            slider.setValue(modelJeu.getNbLines());
+        }
     }
 }
