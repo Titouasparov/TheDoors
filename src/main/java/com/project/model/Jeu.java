@@ -286,12 +286,12 @@ public class Jeu {
 
             do {
                 x2 = random.nextInt(15, 18);; // Range 15 to 18
-                y2 = random.nextInt(20, 25);; // Range 20 to 26
+                y2 = random.nextInt(grille.getNbColonnes()-4, grille.getNbColonnes());; // Range 20 to 26
             } while (!isPositionFree(grille, x2, y2));
 
             do {
                 x3 = random.nextInt(0, 4); // Range 0 to 4
-                y3 = random.nextInt(20, 25); // Range 20 to 26
+                y3 = random.nextInt(grille.getNbColonnes()-4, grille.getNbColonnes()); // Range 20 to 26
             } while (!isPositionFree(grille, x3, y3));
 
             grille.getCase(x1, y1).getItems().add(door1);
@@ -327,23 +327,23 @@ public class Jeu {
 
             if (nord) {
                 do {
-                    x1 = random.nextInt(15, 19); // Range 15 to 19
-                    y1 = random.nextInt(25); // Range 0 to 24
+                    x1 = random.nextInt(grille.getNbLignes()-5, grille.getNbLignes()); // Range 15 to 19
+                    y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 24
                 } while (!isPositionFree(grille, x1, y1));
 
                 do {
                     x2 = random.nextInt(5); // Range 0 to 4
-                    y2 = random.nextInt(25); // Range 0 to 24
+                    y2 = random.nextInt(grille.getNbColonnes()); // Range 0 to 24
                 } while (!isPositionFree(grille, x2, y2));
             } else {
                 do {
-                    x1 = random.nextInt(19); // Range 0 to 19
+                    x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
                     y1 = random.nextInt(6); // Range 0 to 5
                 } while (!isPositionFree(grille, x1, y1));
 
                 do {
-                    x2 = random.nextInt(19); // Range 0 to 19
-                    y2 = random.nextInt(21, 25); // Range 21 to 26
+                    x2 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                    y2 = random.nextInt(grille.getNbColonnes()-4, grille.getNbColonnes()); // Range 21 to 26
                 } while (!isPositionFree(grille, x2, y2));
             }
 
@@ -362,6 +362,7 @@ public class Jeu {
      */
     public  void generateMobs() {
         int nbMobs = 0;
+        Grille grille = this.getGrilles().get(this.getLevel() - 1);
         Jeu.Difficulty difficulty = this.getDifficulty();
         switch (difficulty) {
             case EASY -> nbMobs = 5 + this.getLevel() * 3;
@@ -373,11 +374,11 @@ public class Jeu {
         ArrayList<Mob> mobs = new ArrayList<>();
         for (int i = 0; i < nbMobs; i++) {
             Mob mob = new Mob(0, 0, 100, "texture/mob1.png", 500, 1);
-            mob.setRandomPosition(4, 19, 4, 19);
+            mob.setRandomPosition(4, grille.getNbLignes(), 4, grille.getNbColonnes());
             for (int j = 0; i < mobs.size(); i++) {
                 Mob mob2 = mobs.get(j);
                 while (mob.distance(mob2) < 15 && mob.distance(this.getPlayer()) < 6) {
-                    mob.setRandomPosition(1, 19, 1, 19);
+                    mob.setRandomPosition(1, grille.getNbLignes(), 1, grille.getNbColonnes());
                     j = 0;
                 }
                 j++;
@@ -398,7 +399,8 @@ public class Jeu {
      */
     public void generateBoss() {
         if (this.getLevel() == 3){
-            Boss boss= new Boss(13, 12, 100, "texture/boss.png", 200, 1);
+            Grille grille = this.getGrilles().get(this.getLevel() - 1);
+            Boss boss= new Boss(grille.getNbLignes()/2, grille.getNbColonnes()/2, 100, "texture/boss.png", 200, 1);
             Jeu.Difficulty difficulty = this.getDifficulty();
             switch (difficulty) {
                 case EASY -> boss.setSpeed(300);
@@ -421,8 +423,8 @@ public class Jeu {
         for (Grille grille : grilles) {
             int x1, y1;
             do {
-                x1 = random.nextInt(19); // Range 0 to 19
-                y1 = random.nextInt(25); // Range 0 to 26
+                x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
             } while (!isPositionFree(grille, x1, y1));
 
             switch (randomNumber) {
@@ -458,8 +460,8 @@ public class Jeu {
             int x1, y1;
 
             do {
-                x1 = random.nextInt(19); // Range 0 to 19
-                y1 = random.nextInt(25); // Range 0 to 26
+                x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
             } while (!isPositionFree(grille, x1, y1));
 
             grille.getCase(x1, y1).getItems().add(vie);
@@ -491,8 +493,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(19); // Range 0 to 19
-                    y1 = random.nextInt(25); // Range 0 to 26
+                    x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                    y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(glue);
@@ -527,8 +529,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(19); // Range 0 to 19
-                    y1 = random.nextInt(25); // Range 0 to 26
+                    x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                    y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(lunnette);
@@ -562,8 +564,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(19); // Range 0 to 19
-                    y1 = random.nextInt(25); // Range 0 to 26
+                    x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                    y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(shield);
@@ -597,8 +599,8 @@ public class Jeu {
                 int x1, y1;
 
                 do {
-                    x1 = random.nextInt(19); // Range 0 to 19
-                    y1 = random.nextInt(25); // Range 0 to 26
+                    x1 = random.nextInt(grille.getNbLignes()); // Range 0 to 19
+                    y1 = random.nextInt(grille.getNbColonnes()); // Range 0 to 26
                 } while (!isPositionFree(grille, x1, y1));
 
                 grille.getCase(x1, y1).getItems().add(jack);
