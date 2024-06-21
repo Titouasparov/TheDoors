@@ -193,7 +193,7 @@ public class Jeu {
         if(this.player == null){
             this.createPlayer();
         }
-        this.createGrille(this.nbColumns, this.nbColumns);
+        this.createGrille(this.nbLines, this.nbColumns);
         this.generateItems();
     }
 

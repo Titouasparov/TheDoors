@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -29,6 +30,8 @@ public class ControllerMenu {
     Button buttonRegle;
     @FXML
     ImageView bg;
+    @FXML
+    Slider slider;
 
     private Jeu modelJeu;
 
@@ -40,6 +43,8 @@ public class ControllerMenu {
      */
     public void initialize() throws IOException {
         Media.playMainTheme();
+        slider.setMax(40);
+        slider.setMin(10);
     }
 
     /**
@@ -77,9 +82,8 @@ public class ControllerMenu {
             Media.playClick(); // Son de clic pour l'interaction utilisateur
 
             applyDifficulty();
-
             // Initialisation du modèle de jeu et génération des ennemis
-            modelJeu.init();
+            modelJeu.init((int) Math.round(slider.getValue()), (int) Math.round(slider.getValue())+6);
             modelJeu.generateMobs();
 
             // Chargement de la vue du jeu
