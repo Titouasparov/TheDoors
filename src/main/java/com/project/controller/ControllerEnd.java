@@ -26,12 +26,7 @@ public class ControllerEnd {
     private Label timer; // Label pour afficher le temps écoulé
     @FXML
     private Label victory; // Label pour afficher "Victoire !" ou "Défaite !"
-    @FXML
-    private Label best1; // Label pour le meilleur temps 1 (non utilisé ici)
-    @FXML
-    private Label best2; // Label pour le meilleur temps 2 (non utilisé ici)
-    @FXML
-    private Label best3; // Label pour le meilleur temps 3 (non utilisé ici)
+
 
     private Jeu modelJeu; // Référence au modèle du jeu
 

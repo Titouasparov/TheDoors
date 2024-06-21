@@ -155,21 +155,21 @@ public class ControllerMenu {
      */
     public void setModel(Jeu modelJeu) {
         this.modelJeu = modelJeu;
-        init(); // Appel de la méthode d'initialisation des actions des boutons
+        init();
     }
 
     private void initSlider() {
         slider.setMax(20);
         slider.setMin(10);
 
-        // Définir l'incrément majeur à 2
-        slider.setMajorTickUnit(2);
-        slider.setMinorTickCount(1); // Vous pouvez ajuster cela pour les ticks mineurs si nécessaire
-        slider.setSnapToTicks(true); // Assurer que le curseur s'aligne sur les ticks
-        slider.setShowTickMarks(true); // Afficher les ticks
-        slider.setShowTickLabels(true); // Afficher les labels des ticks
 
-        // Si le modèle a une valeur de lignes définie, l'utiliser comme valeur initiale du slider
+        slider.setMajorTickUnit(2);
+        slider.setMinorTickCount(1);
+        slider.setSnapToTicks(true);
+        slider.setShowTickMarks(true);
+        slider.setShowTickLabels(true);
+
+
         if (modelJeu.getNbLines() != 0) {
             slider.setValue(modelJeu.getNbLines());
         }

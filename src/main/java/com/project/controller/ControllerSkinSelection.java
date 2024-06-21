@@ -43,9 +43,8 @@ public class ControllerSkinSelection {
     @FXML
     private Button buttonAleatoire;
 
-    private int currentHatIndex = 0; // Index du chapeau actuellement sélectionné
-    private int currentSkinIndex = 0; // Index du skin actuellement sélectionné
-
+    private int currentHatIndex = 0;
+    private int currentSkinIndex = 0;
     // Tableau des noms de fichiers de chapeaux disponibles
     private String[] hats = {
             "hatNoel.png",
@@ -102,7 +101,7 @@ public class ControllerSkinSelection {
         ButtonLeft1.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
             if (currentHatIndex > 0) {
-                currentHatIndex--; // Décrémente l'index du chapeau sélectionné
+                currentHatIndex--;
                 updateHat(); // Met à jour l'affichage du nouveau chapeau
             } else {
                 currentHatIndex = hats.length - 1; // Passe au dernier chapeau si on est au premier
@@ -114,7 +113,7 @@ public class ControllerSkinSelection {
         ButtonRight1.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
             if (currentHatIndex < hats.length - 1) {
-                currentHatIndex++; // Incrémente l'index du chapeau sélectionné
+                currentHatIndex++;
                 updateHat(); // Met à jour l'affichage du nouveau chapeau
             } else {
                 currentHatIndex = 0; // Revient au premier chapeau si on est au dernier
@@ -126,7 +125,7 @@ public class ControllerSkinSelection {
         ButtonLeft2.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
             if (currentSkinIndex > 0) {
-                currentSkinIndex--; // Décrémente l'index du skin sélectionné
+                currentSkinIndex--;
                 updateSkin(); // Met à jour l'affichage du nouveau skin
             } else {
                 currentSkinIndex = skins.length - 1; // Passe au dernier skin si on est au premier
@@ -138,7 +137,7 @@ public class ControllerSkinSelection {
         ButtonRight2.setOnAction(e -> {
             Media.playClick(); // Joue un son de clic
             if (currentSkinIndex < skins.length - 1) {
-                currentSkinIndex++; // Incrémente l'index du skin sélectionné
+                currentSkinIndex++;
                 updateSkin(); // Met à jour l'affichage du nouveau skin
             } else {
                 currentSkinIndex = 0; // Revient au premier skin si on est au dernier
