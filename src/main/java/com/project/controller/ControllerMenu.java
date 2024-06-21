@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -26,6 +27,8 @@ public class ControllerMenu {
     ToggleGroup diff;
     @FXML
     Button buttonRegle;
+    @FXML
+    ImageView bg;
 
     private Jeu modelJeu;
 
@@ -138,6 +141,8 @@ public class ControllerMenu {
             Stage stage = (Stage) buttonRegle.getScene().getWindow();
             stage.setScene(scene);
         });
+        bg.fitHeightProperty().bind(buttonJouer.getScene().heightProperty());
+        bg.fitWidthProperty().bind(buttonJouer.getScene().widthProperty());
     }
 
     /**
