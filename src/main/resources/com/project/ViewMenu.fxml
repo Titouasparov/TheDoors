@@ -93,7 +93,7 @@
                         <Insets />
                      </HBox.margin>
                   </Label>
-                  <Slider fx:id="slider" blockIncrement="1.0" majorTickUnit="5.0" max="20.0" maxWidth="400.0" min="10.0" prefWidth="400.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10.0" />
+                  <Slider fx:id="slider" blockIncrement="1.0" majorTickUnit="5.0" max="20.0" maxWidth="400.0" min="10.0" prefWidth="400.0" showTickMarks="true" snapToTicks="true" value="10.0" />
                   <Label alignment="CENTER" prefHeight="39.0" prefWidth="200.0" text="Grande" textAlignment="CENTER" textFill="#6ec1eb">
                      <font>
                         <Font name="Wide Latin" size="20.0" />
