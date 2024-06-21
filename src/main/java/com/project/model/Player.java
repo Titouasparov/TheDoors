@@ -116,6 +116,7 @@ public class Player extends Entity {
         this.lunettesListeners = new ArrayList<>();
         this.glueListeners = new ArrayList<>();
         this.jackListeners = new ArrayList<>();
+        this.setSkinHat("texture/hatNoel.png");
     }
 
 

@@ -180,6 +180,10 @@ public class Jeu {
             this.createPlayer();
         }
         this.createGrille();
+        this.generateItems();
+    }
+
+    private void generateItems() {
         this.createPortes();
         this.createPortails();
         this.createKey();
@@ -248,7 +252,7 @@ public class Jeu {
      */
     public void createGrille( ) {
         //Création des grilles
-        Grille niv1 = new Grille(20, 26, 30);
+        Grille niv1 = new Grille(10, 16, 30);
         Grille niv2 = new Grille(20, 26, 30);
         Grille niv3 = new Grille(20, 26, 30);
         ArrayList<Grille> grilles = new ArrayList<>();
