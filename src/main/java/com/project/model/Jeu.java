@@ -248,6 +248,14 @@ public class Jeu {
         this.levelListeners.clear();
     }
 
+    public void setNbLines(int nbLines) {
+        this.nbLines = nbLines;
+    }
+
+    public void setNbColumns(int nbColumns) {
+        this.nbColumns = nbColumns;
+    }
+
     /**
      * Vérifie si la position spécifiée dans la grille est libre, c'est-à-dire qu'aucun item n'est présent à cette position.
      *
@@ -265,10 +273,24 @@ public class Jeu {
      * Les grilles sont ensuite ajoutées à la liste des grilles de jeu.
      */
     public void createGrille(int nbLines, int nbColumns) {
+        int caseSize = 30;
+        switch (nbLines){
+            case 10 -> caseSize = 40;
+            case 11 -> caseSize = 40;
+            case 12 -> caseSize = 40;
+            case 13 -> caseSize = 40;
+            case 14 -> caseSize = 40;
+            case 15 -> caseSize = 35;
+            case 16 -> caseSize = 35;
+            case 17 -> caseSize = 30;
+            case 18 -> caseSize = 30;
+            case 19 -> caseSize = 30;
+            case 20 -> caseSize = 30;
+        }
         //Création des grilles
-        Grille niv1 = new Grille(nbLines, nbColumns, 25* (2-nbLines/26));
-        Grille niv2 = new Grille(nbLines, nbColumns, 30);
-        Grille niv3 = new Grille(nbLines, nbColumns, 30);
+        Grille niv1 = new Grille(nbLines, nbColumns, caseSize);
+        Grille niv2 = new Grille(nbLines, nbColumns, caseSize);
+        Grille niv3 = new Grille(nbLines, nbColumns, caseSize);
         ArrayList<Grille> grilles = new ArrayList<>();
         grilles.add(niv1);
         grilles.add(niv2);

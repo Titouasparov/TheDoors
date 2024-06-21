@@ -104,6 +104,7 @@ public class ControllerMenu {
         // Action du bouton "Skin"
         buttonSkin.setOnAction(e -> {
             applyDifficulty();
+            applySize();
             Media.playClick(); // Son de clic pour l'interaction utilisateur
 
             // Création du joueur s'il n'existe pas encore
@@ -129,6 +130,7 @@ public class ControllerMenu {
         buttonRegle.setOnAction(e -> {
             Media.playClick(); // Son de clic pour l'interaction utilisateur
             applyDifficulty();
+            applySize();
             // Chargement de la vue des règles du jeu
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewRegle.fxml"));
             Scene scene;
@@ -175,4 +177,8 @@ public class ControllerMenu {
         }
     }
 
+    private void applySize(){
+        modelJeu.setNbLines((int) Math.round(slider.getValue()));
+        modelJeu.setNbColumns((int) Math.round(slider.getValue())+6);
+    }
 }
