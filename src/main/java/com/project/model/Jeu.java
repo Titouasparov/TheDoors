@@ -98,8 +98,8 @@ public class Jeu {
         this.doors = new ArrayList<>();
         this.victoire = false;
         this.victoryListeners = new ArrayList<>();
-        this.nbLines = 20;
-        this.nbColumns = 27;
+        this.nbLines = 10;
+        this.nbColumns = 26;
     }
 
     public void updateTimer() {

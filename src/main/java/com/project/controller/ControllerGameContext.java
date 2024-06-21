@@ -79,6 +79,7 @@ public class ControllerGameContext {
      * Initialise la vue du jeu en ajoutant les composants nécessaires.
      */
     private void initializeView() {
+
         bg.fitHeightProperty().bind(timer.getScene().heightProperty());
         bg.fitWidthProperty().bind(timer.getScene().widthProperty());
         board.getChildren().clear();
