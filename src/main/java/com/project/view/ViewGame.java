@@ -59,10 +59,6 @@ public class ViewGame extends AnchorPane implements ItemListener {
      * @param controllerGame Le contrôleur principal du jeu.
      */
     public ViewGame(ControllerGame controllerGame) {
-        // Définir une taille fixe pour l'AnchorPane
-        this.setPrefSize(800, 600); // Ajustez ces valeurs en fonction de votre application
-        this.setMaxSize(800, 600);
-        this.setMinSize(800, 600);
 
         itemsMap = new HashMap<>();
         wallLines = new ArrayList<>();
