@@ -152,13 +152,25 @@ public class ViewGame extends AnchorPane implements ItemListener {
      * Réinitialise les lignes de mur, les mobs, et les items sur le plateau.
      */
     private void updateBoard() {
-        clearWallLines(); // Efface toutes les lignes de mur
-        removeMobs(); // Supprime toutes les vues des mobs
-        removeItems(); // Supprime toutes les vues des items
-        this.grille = controllerGame.getGrilles().get(controllerGame.getLevel() - 1); // Récupère la grille actuelle
+        clearWallLines();
+        removeMobs();
+        removeItems();
+        this.grille = controllerGame.getGrilles().get(controllerGame.getLevel() - 1);
         int nbLignes = grille.getNbLignes();
         int nbColonnes = grille.getNbColonnes();
         int caseSize = grille.getCaseSize();
+
+        // Calcul de la taille nécessaire pour l'AnchorPane
+        double width = nbColonnes * caseSize;
+        double height = nbLignes * caseSize;
+
+        // Définition de la taille de l'AnchorPane
+        setPrefWidth(width);
+        setPrefHeight(height);
+        setMaxWidth(width);
+        setMaxHeight(height);
+        setMinWidth(width);
+        setMinHeight(height);
 
         this.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
 
