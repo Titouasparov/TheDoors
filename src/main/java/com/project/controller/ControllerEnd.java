@@ -68,7 +68,7 @@ public class ControllerEnd {
             Media.stopLoseTheme();
             Media.playClick();
             modelJeu.reset();
-            modelJeu.init();
+            modelJeu.init(modelJeu.getNbLines(), modelJeu.getNbColumns());
             modelJeu.generateMobs();
             FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("ViewGameContext.fxml"));
             Scene scene = null;

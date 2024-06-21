@@ -25,6 +25,8 @@ public class Jeu {
     private ArrayList<ArrayList<Door>> doors; // Listes des portes sur chaque niveau
     private boolean victoire; // Indicateur de victoire
     private Boss boss; // Boss du jeu (si présent)
+    private int nbLines;
+    private int nbColumns;
 
     public void setMobs(ArrayList<Mob> mobs) {
         this.mobs = mobs;
@@ -75,6 +77,14 @@ public class Jeu {
         return boss;
     }
 
+    public int getNbLines() {
+        return nbLines;
+    }
+
+    public int getNbColumns() {
+        return nbColumns;
+    }
+
     /**
      * Constructeur par défaut initialisant les paramètres du jeu sans joueur ni grilles.
      */
@@ -88,6 +98,8 @@ public class Jeu {
         this.doors = new ArrayList<>();
         this.victoire = false;
         this.victoryListeners = new ArrayList<>();
+        this.nbLines = 20;
+        this.nbColumns = 27;
     }
 
     public void updateTimer() {
@@ -175,11 +187,17 @@ public class Jeu {
      * Initialise le jeu en créant tous les éléments nécessaires comme le joueur, les grilles, les portes, etc.
      * Initialise également les éléments spécifiques en fonction de la difficulté et force le niveau à 3.
      */
-    public void init(){
+    public void init(int nbLines, int nbColumns){
+        this.nbLines = nbLines;
+        this.nbColumns = nbColumns;
         if(this.player == null){
             this.createPlayer();
         }
-        this.createGrille();
+        this.createGrille(this.nbColumns, this.nbColumns);
+        this.generateItems();
+    }
+
+    private void generateItems() {
         this.createPortes();
         this.createPortails();
         this.createKey();
@@ -246,11 +264,11 @@ public class Jeu {
      * Crée les grilles pour chaque niveau et les initialise.
      * Les grilles sont ensuite ajoutées à la liste des grilles de jeu.
      */
-    public void createGrille( ) {
+    public void createGrille(int nbLines, int nbColumns) {
         //Création des grilles
-        Grille niv1 = new Grille(20, 26, 30);
-        Grille niv2 = new Grille(20, 26, 30);
-        Grille niv3 = new Grille(20, 26, 30);
+        Grille niv1 = new Grille(nbLines, nbColumns, 30);
+        Grille niv2 = new Grille(nbLines, nbColumns, 30);
+        Grille niv3 = new Grille(nbLines, nbColumns, 30);
         ArrayList<Grille> grilles = new ArrayList<>();
         grilles.add(niv1);
         grilles.add(niv2);
@@ -374,11 +392,11 @@ public class Jeu {
         ArrayList<Mob> mobs = new ArrayList<>();
         for (int i = 0; i < nbMobs; i++) {
             Mob mob = new Mob(0, 0, 100, "texture/mob1.png", 500, 1);
-            mob.setRandomPosition(4, grille.getNbLignes(), 4, grille.getNbColonnes());
+            mob.setRandomPosition(4, grille.getNbColonnes(), 4, grille.getNbLignes());
             for (int j = 0; i < mobs.size(); i++) {
                 Mob mob2 = mobs.get(j);
                 while (mob.distance(mob2) < 15 && mob.distance(this.getPlayer()) < 6) {
-                    mob.setRandomPosition(1, grille.getNbLignes(), 1, grille.getNbColonnes());
+                    mob.setRandomPosition(1, grille.getNbColonnes(), 1,grille.getNbLignes() );
                     j = 0;
                 }
                 j++;
