@@ -95,6 +95,8 @@
     -fx-text-fill: white; /* Couleur du texte */
     -fx-font-size: 14px; /* Taille du texte */
     -fx-font-weight: bold; /* Texte en gras */
+    -fx-text-alignment: center;
+    -fx-alignment: center;
 }
 
 /* Bouton radio personnalisé */
@@ -118,4 +120,8 @@
 .radio-button .radio {
     -fx-opacity: 0; /* Rend l'indicateur de sélection invisible */
     -fx-padding: 0; /* Assure qu'aucun espace n'est réservé pour l'indicateur */
+}
+
+.radio-button .text {
+    -fx-translate-x: -8px; /* Ajustez cette valeur pour décaler le texte davantage ou moins */
 }

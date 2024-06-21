@@ -15,7 +15,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@../../css/buttons.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" stylesheets="@../../css/buttons.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.controller.ControllerMenu">
     <children>
         <ImageView fx:id="bg" fitHeight="851.0" fitWidth="1000.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <image>
@@ -83,9 +83,9 @@
                         </Label>
                         <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="60.0">
                             <children>
-                                <RadioButton id="ButtonFacile" fx:id="buttonFacile" mnemonicParsing="false" prefWidth="110.0" selected="true" text="Facile" textAlignment="RIGHT" textFill="#6ec1eb">
+                                <RadioButton id="ButtonFacile" fx:id="buttonFacile" mnemonicParsing="false" prefWidth="110.0" selected="true" text="Facile" textAlignment="CENTER" textFill="#6ec1eb">
                                     <font>
-                                        <Font name="Wide Latin" size="16.0" />
+                                        <Font name="Wide Latin" size="12.0" />
                                     </font>
                                     <HBox.margin>
                                         <Insets />
@@ -101,9 +101,9 @@
                               </DropShadow>
                            </effect>
                                 </RadioButton>
-                                <RadioButton id="ButtonMoyen" fx:id="buttonMoyen" mnemonicParsing="false" prefWidth="110.0" text="Moyen" textAlignment="RIGHT" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonMoyen" fx:id="buttonMoyen" mnemonicParsing="false" prefWidth="110.0" text="Moyen" textAlignment="CENTER" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
-                                        <Font name="Wide Latin" size="16.0" />
+                                        <Font name="Wide Latin" size="12.0" />
                                     </font>
                                     <HBox.margin>
                                         <Insets />
@@ -116,9 +116,9 @@
                               </DropShadow>
                            </effect>
                                 </RadioButton>
-                                <RadioButton id="ButtonDIfficile" fx:id="buttonDifficile" mnemonicParsing="false" prefHeight="42.0" prefWidth="110.0" text="Difficile" textAlignment="RIGHT" textFill="#6ec1eb" toggleGroup="$diff">
+                                <RadioButton id="ButtonDIfficile" fx:id="buttonDifficile" mnemonicParsing="false" prefHeight="42.0" prefWidth="110.0" text="Difficile" textAlignment="CENTER" textFill="#6ec1eb" toggleGroup="$diff">
                                     <font>
-                                        <Font name="Wide Latin" size="16.0" />
+                                        <Font name="Wide Latin" size="12.0" />
                                     </font>
                                     <HBox.margin>
                                         <Insets />

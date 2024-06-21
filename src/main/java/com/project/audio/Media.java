@@ -29,7 +29,7 @@ public class Media {
         String musicFilePath = Media.class.getResource("/music/main_theme.mp3").toString();
         javafx.scene.media.Media sound = new javafx.scene.media.Media(musicFilePath);
         mainThemeMediaPlayer = new MediaPlayer(sound);
-        mainThemeMediaPlayer.setVolume(0.1); // Réglage du volume
+        mainThemeMediaPlayer.setVolume(0.2); // Réglage du volume
         mainThemeMediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
 
         // Initialisation du MediaPlayer pour le son de coup
@@ -46,7 +46,7 @@ public class Media {
         musicFilePath = Media.class.getResource("/music/click.mp3").toString();
         sound = new javafx.scene.media.Media(musicFilePath);
         clickMediaPlayer = new MediaPlayer(sound);
-        clickMediaPlayer.setVolume(0.1); // Réglage du volume
+        clickMediaPlayer.setVolume(0.2); // Réglage du volume
 
         // Initialisation du MediaPlayer pour le son de montée de niveau
         musicFilePath = Media.class.getResource("/music/lvlup.mp3").toString();
