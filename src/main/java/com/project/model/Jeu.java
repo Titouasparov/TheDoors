@@ -280,12 +280,12 @@ public class Jeu {
             int x1, y1, x2, y2, x3, y3;
 
             do {
-                x1 = random.nextInt(15, 19);; // Range 15 to 18
+                x1 = random.nextInt(grille.getNbLignes()-4, grille.getNbLignes());; // Range 15 to 18
                 y1 = random.nextInt(0, 5); // Range 0 to 5
             } while (!isPositionFree(grille, x1, y1));
 
             do {
-                x2 = random.nextInt(15, 18);; // Range 15 to 18
+                x2 = random.nextInt(grille.getNbLignes()-4, grille.getNbLignes());; // Range 15 to 18
                 y2 = random.nextInt(grille.getNbColonnes()-4, grille.getNbColonnes());; // Range 20 to 26
             } while (!isPositionFree(grille, x2, y2));
 
