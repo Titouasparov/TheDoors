@@ -69,7 +69,12 @@
                         <Glow level="0.9" />
                     </effect>
                 </Button>
-            <Slider max="40.0" min="10.0" />
+            <Label text="Label" />
+            <Slider max="40.0" maxWidth="400.0" min="10.0" prefWidth="400.0">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Slider>
                 <VBox prefHeight="533.0" prefWidth="1000.0" VBox.vgrow="ALWAYS">
                     <children>
                         <Label alignment="CENTER" layoutX="60.0" prefHeight="39.0" prefWidth="600.0" text="Choisir la difficulté :" textAlignment="CENTER" textFill="#6ec1eb">
